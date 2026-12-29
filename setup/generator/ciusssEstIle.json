@@ -1,0 +1,60 @@
+{
+    "name": "CUISSS Est de l'Ile",
+    "timezone": "America/New_York",
+    "locale": "fr",
+    "userDomain": "est.logibec.com",
+    "excludeRoles": ["triageReadOnly"],
+    "users": [
+        {"role": "gestEtablissement", "nbr": 4, "placeType": "ciusss"},
+        {"role": "gestInstallation", "nbr": 2, "placeType": "hospital"},
+        {"role": "infTriage", "nbr": 4, "placeType": "hospital"},
+        {"role": "infSearch", "nbr": 1, "placeType": "hospital"},
+        {"role": "gestClinic", "nbr": 1, "placeType": "clinic"},
+        {"role": "agtClinic", "nbr": 1, "placeType": "clinic"}
+    ],
+    "sectors": [
+        {
+            "id": 160,
+            "name": "1",
+            "clinicIds": ["163", "164", "165"]
+        }
+    ],
+    "institutions": [
+        {
+            "placeId": "160",
+            "address": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4",
+            "formattedAddress": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4, Canada"
+        }
+    ],
+    "hospitals": [
+        {
+            "placeId": "161",
+            "sectorIds": [160],
+            "address": "5655 rue Saint-Zotique Est, Montréal, Québec H1T 1P7",
+            "formattedAddress": "5655 rue Saint-Zotique Est, Montréal, Québec H1T 1P7, Canada"
+        },
+        {
+            "placeId": "162",
+            "sectorIds": [160],
+            "address": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4",
+            "formattedAddress": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4, Canada"
+        }
+    ],
+    "clinics": [
+        {
+            "placeId": "163",
+            "address": "5345 Boulevard de l'Assomption #RC-60, Montréal, Québec H1T 4B3",
+            "formattedAddress": "5345 Boulevard de l'Assomption #RC-60, Montréal, Québec H1T 4B3, Canada"
+        },
+        {
+            "placeId": "164",
+            "address": "5700 rue Saint-Zotique Est, Montréal, Québec H1T 3Y7",
+            "formattedAddress": "5700 rue Saint-Zotique Est, Montréal, Québec H1T 3Y7, Canada"
+        },
+        {
+            "placeId": "165",
+            "address": "6455 rue Beaubien Est, 2e Étage, Montréal, Québec H1M 1B1",
+            "formattedAddress": "6455 rue Beaubien Est, 2e Étage, Montréal, Québec H1M 1B1, Canada"
+        }
+    ]
+}

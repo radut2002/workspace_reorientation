@@ -1,0 +1,9 @@
+{
+    "_MODALCONFIRMDELETE_TITLE": "Accès à la page de confirmation (pour réimpression) ou suppression",
+    "_MODALCONFIRMDELETE_SELECTED_PATIENT_ID": "Numéro du rendez-vous sélectionné :",
+    "_MODALCONFIRMDELETE_SCHEDULED_DATE": "Date prévue du rendez-vous :",
+    "_MODALCONFIRMDELETE_WARNING": "Attention, la suppression est irréversible!",
+    "_MODALCONFIRMDELETE_RDV_BUTTON": "Supprimer le rendez-vous",
+    "_MODALCONFIRMDELETE_ACCESS_TICKET_BUTTON": "Accéder à la page de confirmation",
+    "_MODALCONFIRMDELETE_ACCESS_TICKET_TITLE": "Accès à la page de confirmation (pour réimpression)"
+}

@@ -1,0 +1,10 @@
+{
+    "_PLACESTATUSHELP_TITLE": "Guide des statuts",
+    "_STATUSHELP_HDR_DESCRIPTION": "Description du statut",
+    "_STATUSHELP_HDR_ICON": "Icône",
+    "_STATUSHELP_NOT_STARTED": "Étape non débutée ",
+    "_STATUSHELP_SKIPPED": "Étape sautée ",
+    "_STATUSHELP_ACTIVE": "Étape en cours d'édition ",
+    "_STATUSHELP_WITHOUT_MODIFICATION": "Étape complétée sans modification ",
+    "_STATUSHELP_WITH_MODIFICATION": "Étape complétée avec modifications "
+}

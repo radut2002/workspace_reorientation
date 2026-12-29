@@ -1,0 +1,77 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "160 Av Stillview Suite 1297, Pointe-Claire, QC H9R 2Y2",
+    "formattedAddress": "160 Av Stillview Suite 1297, Pointe-Claire, QC H9R 2Y2, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "144",
+      "145",
+      "146"
+    ],
+    "parentPlaces": [
+      "140"
+    ],
+    "sectorIds": [
+      30
+    ],
+    "name": "Hôpital CISSS Ouest de l'Ile 141",
+    "description": "Hôpital CISSS Ouest de l'Ile 141",
+    "placeId": "141"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "305 Boul des Anciens-Combattants, Sainte-Anne-de-Bellevue, QC H9X 1Y9",
+    "formattedAddress": "305 Boul des Anciens-Combattants, Sainte-Anne-de-Bellevue, QC H9X 1Y9, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "144",
+      "145",
+      "146"
+    ],
+    "parentPlaces": [
+      "140"
+    ],
+    "sectorIds": [
+      30
+    ],
+    "name": "Hôpital CISSS Ouest de l'Ile 142",
+    "description": "Hôpital CISSS Ouest de l'Ile 142",
+    "placeId": "142"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "650 16e Avenue, Lachine, QC H8S 3N5",
+    "formattedAddress": "650 16e Avenue, Lachine, QC H8S 3N5, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "144",
+      "145",
+      "146"
+    ],
+    "parentPlaces": [
+      "140"
+    ],
+    "sectorIds": [
+      30
+    ],
+    "name": "Hôpital CISSS Ouest de l'Ile 143",
+    "description": "Hôpital CISSS Ouest de l'Ile 143",
+    "placeId": "143"
+  }
+]

@@ -1,0 +1,19 @@
+.row#missing-steps-row
+    .col-md-11.col-md-offset-1
+        h4.red-color.bold#missing-steps-message
+.row.form-group.margin-top-40
+    .col-md-11.col-md-offset-1.form-inline
+        label.font-lg.font-blue-hoki(style="margin-left: 30px")= __('_PLACEMANAGEMENT_BASE_SCHEDULES_START_DATE')
+        .input-group.date.date-picker.date-picker-effective-date-group(style="width: 180px")
+            input.date-picker-effective-date.form-control(type="text", size="16", readonly, name="dateEffective", value="")
+            span.input-group-btn.date-picker-calendar-button
+                button.btn.default(type="button")
+                    i.fa.fa-calendar
+.row
+    .col-md-12
+        .btn-group.pull-left.padding-top-15
+            button.place-reload-page-btn.btn.btn-lg.btn-default
+                i.fa.fa-arrow-left
+                | &nbsp; #{ __('_PLACEMANAGEMENT_RETURN_TO_PENDING_CLINIC_LIST') }
+        .btn-group.pull-right.padding-top-15
+            button#approval-save-button.btn.btn-lg.green-haze= __('_PLACEMANAGEMENT_CREATE_APPROVAL_SAVE_BUTTON')

@@ -1,0 +1,9 @@
+{
+    "_MODAL_CONFIRM_DELETE_USER_TITLE": "Suppression d'un utilisateur",
+    "_MODAL_CONFIRM_DELETE_USER_SELECTED_USERNAME": "Nom de l'utilisateur :",
+    "_MODAL_CONFIRM_DELETE_USER_SELECTED_USEREMAIL": "Courriel de l'utilisateur :",
+    "_MODAL_CONFIRM_DELETE_USER_DELETE_BUTTON": "Supprimer l'utilisateur",
+    "_MODAL_CONFIRM_DELETE_USER_WARNING_1": "Attention, la suppression est irréversible!",
+    "_MODAL_CONFIRM_DELETE_USER_WARNING_2": "Notez que la même adresse courriel <b>ne pourra pas</b> être utilisée pour un nouvel utilisateur.",
+    "_MODAL_CONFIRM_DELETE_USER_MESSAGE": "Si l’utilisateur a inscrit le mauvais lieu de pratique lors de la création de son compte, utilisez plutôt l’option de transfert à partir du tableau des utilisateurs."
+}

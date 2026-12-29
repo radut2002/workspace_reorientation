@@ -1,0 +1,6 @@
+{
+    "_CONFIRMRDV_LBL_TICKET": "Bon de rendez-vous",
+    "_CONFIRMRDV_INFO_QRCODE": "Scannez ce code avec votre téléphone intelligent pour obtenir le chemin depuis votre position vers le cabinet de votre rendez-vous.",
+    "_CONFIRMRDV_LBL_QR_CODE_NOTIF": "Ce code s’affichera sur le bon de rendez-vous du patient lui permettant de le scanner de n'importe où.",
+    "_CONFIRMRDV_LBL_COMPLAINT": "Motif de réorientation : "
+}

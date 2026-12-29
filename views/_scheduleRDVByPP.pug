@@ -1,0 +1,40 @@
+.portlet.light.col-lg-10.col-lg-offset-1.col-xl-8.col-xl-offset-2
+    .portlet-title 
+        .caption 
+            i.fa.fa-user-md.font-green-sharp
+            span.caption-subject.font-green-sharp.bold.uppercase
+                span &nbsp; #{ __('_SCHEDULE_APPOINTMENT_WITH_PARTNER_PROFESSIONAL_TITLE') }
+    .portlet-body.form
+        p.font-size-14 #{ __('_SCHEDULE_PP_APPT_INTRO') }
+        p.font-size-14.bold #{ __('_EXT_SYS_REDIRECTION_PARA_3')}
+        .form-horizontal
+            label.font-lg.font-blue-hoki= __('_SCHEDULE_PP_APPT_COMPLAINT_MOTIVE_LABEL')
+            p.font-size-14 #{ selectedComplaint.name }
+            if(suspectedCovid)
+                p#suspected-covid.custom-pandemic-text-color.bold.font-size-14= __('_CONFIRMRDV_PATIENT_COVID_MSG')
+        form.rdv-doctor-form(action="" method="POST")
+            .form-group
+                label.font-lg.font-blue-hoki= __('_SCHEDULE_PP_APPT_DOCTOR_LABBEL')
+                #doctor-lookup
+                    input#doctor-id(type="hidden")
+                    input#doctor-name.form-control.typeahead.margin-bottom-15(type="text" name="doctor-name" autocomplete="off" placeholder=__('_SCHEDULE_PP_APPT_DOCTOR_PLACEHOLDER') )
+            .form-group
+                label.font-lg.font-blue-hoki= __('_SCHEDULE_PP_APPT_ADDRESS_LABEL')
+                #address-lookup
+                    input#doctor-address.form-control.typeahead.margin-bottom-15(type="text" name="doctor-address" autocomplete="off" disabled)
+                    input#doctor-formatted-address(type="hidden")
+            .form-group.margin-bottom-15
+                label.font-lg.font-blue-hoki= __('_SCHEDULE_PP_APPT_PHONE_LABEL')
+                input.input-medium#doctor-phone.form-control(type="text" name="doctor-phone" autocomplete="off" disabled)
+            .form-group.margin-bottom-15
+                label.font-lg.font-blue-hoki= __('_SCHEDULE_PP_APPT_DATE_TIME_LABEL')
+                .input-group.time-picker-preview-group(style="width: 200px")
+                    input.form-control.datetimepicker#date-time-picker-rdv(type="text", size="16", name="rdvDate", value="" data-qa="doctor-rdv-date-picker-preview-date")
+                    span.input-group-btn#date-time-picker-btn
+                        button.btn.default(type="button")
+                            i.fa.fa-calendar
+        .row.form-actions
+            .col-lg-12.text-align-right
+                button.btn.btn-success(type="submit" data-qa="doctor-rdv-button-submit")#doctor-rdv-submit-btn
+                    | #{ __('_SCHEDULE_PP_APPT_TAKE_APPT_BTN_LABEL') }
+                    

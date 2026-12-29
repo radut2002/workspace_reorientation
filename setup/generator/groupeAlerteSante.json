@@ -1,0 +1,71 @@
+{
+    "name": "Groupe Alerte Santé",
+    "timezone": "America/New_York",
+    "locale": "fr",
+    "userDomain": "alerteSante.logibec.com",
+    "excludeRoles": ["infSearch", "gestInstallation"],
+    "sectors": [
+        {
+            "id": 40,
+            "name": "1",
+            "clinicIds": ["132", "133"]
+        },
+        {
+            "id": 41,
+            "name": "2",
+            "clinicIds": ["134", "135"]
+        },
+        {
+            "id": 42,
+            "name": "3",
+            "clinicIds": ["136", "137"]
+        }
+    ],
+    "institutions": [
+        {
+            "placeId": "130",
+            "address": "440 Boulevard Sainte-Foy, Longueuil, QC J4J 5G5",
+            "formattedAddress": "440 Boulevard Sainte-Foy, Longueuil, QC J4J 5G5, Canada"
+        }
+    ],
+    "hospitals": [
+        {
+            "placeId": "131",
+            "sectorIds": [40, 41, 42],
+            "address": "1200 Chemin du Tremblay, Longueuil, QC J4N 1A2",
+            "formattedAddress": "1200 Chemin du Tremblay, Longueuil, QC J4N 1A2, Canada"
+        }
+    ],
+    "clinics": [
+        {
+            "placeId": "132",
+            "addess": "1225 Rue Saint-Charles Ouest #250, Longueuil, QC J4K 0B9",
+            "formattedAddess": "1225 Rue Saint-Charles Ouest #250, Longueuil, QC J4K 0B9, Canada"
+        },
+        {
+            "placeId": "133",
+            "address": "780, boul Sainte-Foy, Longueuil, Quebec J4J 1Z3",
+            "formattedAddress": "780, boul Sainte-Foy, Longueuil, Quebec J4J 1Z3, Canada"
+        },
+        {
+            "placeId": "134",
+            "address": "1260 Rue Sainte-Hélène, Longueuil, QC J4K 3S6",
+            "formattedAddress": "1260 Rue Sainte-Hélène, Longueuil, QC J4K 3S6, Canada"
+        },
+        {
+            "placeId": "135",
+            "address": "433 Rue Sainte-Hélène, Longueuil, QC J4K 3R3",
+            "formattedAddress": "433 Rue Sainte-Hélène, Longueuil, QC J4K 3R3, Canada"
+        },
+        {
+            "placeId": "136",
+            "address": "1615 Boulevard Jacques-Cartier E, Longueuil, QC J4M 2X1",
+            "formattedAddress": "1615 Boulevard Jacques-Cartier E, Longueuil, QC J4M 2X1, Canada"
+        },
+        {
+            "placeId": "137",
+            "address": "50 Rue Saint-Charles Ouest Suite 200, Longueuil, QC J4H 1C6",
+            "formattedAddress": "50 Rue Saint-Charles Ouest Suite 200, Longueuil, QC J4H 1C6, Canada"
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+extends _layout
+block topPageScripts
+block vars
+
+block content
+    div.page-content
+        div.container-fluid
+            div.row
+                div.col-md-12.col-lg-10.col-lg-offset-1
+                    div.portlet.light(style="min-height: 180px; height: 100%;")
+                        div.portlet-title
+                            h2.bold= __('_SELECTINIT_TITLE')
+                            i.h4= __('_COMMON_EXCLUSION_EXPLANATION')
+                        div.portlet-body
+                            div.row
+                                ul.h4.exclusion-list
+                                    -
+                                        var exclusions = [
+                                        __('_SELECTINIT_EXCLUSION_CHILD_6_MONTHS_LESS'),
+                                        __('_SELECTINIT_EXCLUSION_MENTAL_HEALTH'),
+                                        __('_SELECTINIT_EXCLUSION_CHEST_PAIN'),
+                                        __('_SELECTINIT_EXCLUSION_FALL'),
+                                        __('_SELECTINIT_EXCLUSION_CHRONIC_ILLNESS_HISTORY'),
+                                        __('_SELECTINIT_EXCLUSION_DIALYSIS'),
+                                        __('_SELECTINIT_EXCLUSION_ACTIVE_NEOPLASIA'),
+                                        __('_SELECTINIT_EXCLUSION_SICKLE_CELL_ANEMIA'),
+                                        __('_SELECTINIT_EXCLUSION_IMMUNO_SUPPRESSED'),
+                                        __('_SELECTINIT_EXCLUSION_TRANSPLANT'),
+                                        __('_SELECTINIT_EXCLUSION_RECENT_INTRA_HOSPITAL_PROCEDURE'),
+                                        __(reorPandemicMode ? '_SELECTINIT_EXCLUSION_MEDICAL_REFERRAL' : '_SELECTINIT_EXCLUSION_MEDICAL_REFERRAL_NO_COVID'),
+                                        __('_SELECTINIT_EXCLUSION_DETENTION_CENTER'),
+                                        __('_SELECTINIT_EXCLUSION_PATIENT_REFUSAL'),
+                                        __('_SELECTINIT_EXCLUSION_PATIENT_INCAPACITY'),
+                                        __('_SELECTINIT_EXCLUSION_PATIENT_LANGUAGE_BARRIER'),
+                                        __('_SELECTINIT_EXCLUSION_CONSIDERED_AT_RISK')
+                                        ];
+                                    each exclusion in exclusions
+                                        li!= exclusion
+
+                                    li
+                                        | !{ __('_SELECTINIT_EXCLUSION_CLINICAL_CONDITION') }
+                                        span.displaySV-container
+                                            a.btn.blue-hoki.inline-block.displaySV
+                                                i.fa.fa-list
+                                                | &nbsp;
+                                                span#displaySV-text= __('_SELECTINIT_EXCLUSION_DISPLAY_UNSTABLE_VITAL_SIGNS')
+                                                span#hideSV-text.hidden= __('_SELECTINIT_EXCLUSION_HIDE_UNSTABLE_VITAL_SIGNS')
+                            div.row#signesVitaux(style="display: none;")
+                                div.col-md-6.col-md-offset-1
+                                    div.note.note-info
+                                        h4.bold= __('_SELECTINIT_UNSTABLE_VITAL_SIGNS')
+                                        ul
+                                            -
+                                                var unstableVitals = [
+                                                __('_SELECTINIT_UNSTABLE_VITALS_HEART_RATE'),
+                                                __('_SELECTINIT_UNSTABLE_VITALS_RESPIRATORY_RATE'),
+                                                __('_SELECTINIT_UNSTABLE_VITALS_SYSTOLIC_BLOOD_PRESSURE'),
+                                                __('_SELECTINIT_UNSTABLE_VITALS_DIASTOLIC_BLOOD_PRESSURE'),
+                                                __('_SELECTINIT_UNSTABLE_VITALS_TEMPERATURE'),
+                                                __('_SELECTINIT_UNSTABLE_VITALS_SATURATION'),
+                                                __('_SELECTINIT_UNSTABLE_VITALS_LEVEL_OF_CONSCIOUSNESS'),
+                                                __('_SELECTINIT_UNSTABLE_VITALS_BLOOD_SUGAR'),
+                                                ];
+                                            each unstableVital in unstableVitals
+                                                li!= unstableVital
+
+                                            br
+                                            li
+                                                span.bold= __('_SELECTINIT_PEDIATRICS')
+                                                ul
+                                                    li
+                                                        | #{ __('_SELECTINIT_SYSTOLIC_BLOOD_PRESSURE') }
+                                                        ul
+                                                            li!= __('_SELECTINIT_PED_UNSTABLE_VITALS_BLOOD_PRESSURE')
+                                                    li
+                                                        | #{ __('_SELECTINIT_HEART_RATE') }
+                                                        ul
+                                                            li!= __('_SELECTINIT_PED_UNSTABLE_HEART_RATE_1_3')
+                                                            li!= __('_SELECTINIT_PED_UNSTABLE_HEART_RATE_3_12')
+                                                    li
+                                                        | #{ __('_SELECTINIT_RESPIRATORY_RATE') }
+                                                        ul
+                                                            li!= __('_SELECTINIT_PED_UNSTABLE_VITALS_RESPIRATORY_RATE_1_3')
+                                                            li!= __('_SELECTINIT_PED_UNSTABLE_VITALS_RESPIRATORY_RATE_3_12')
+
+                            div.row(style="border-top: 1px solid #eee; padding-top: 15px;")
+                                div.col-md-12
+                                    h3.inline-block= __('_SELECTINIT_CRITERIA_DO_NOT_APPLY')
+                                    a.btn.btn-lg.green-haze.inline-block.pull-right(href="/select/Category" data-qa='home-page-button-continue')
+                                        i(class="fa fa-arrow-right")
+                                        | &nbsp;#{ __('_SELECTINIT_CONTINUE') }
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src = getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/criteriaController.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

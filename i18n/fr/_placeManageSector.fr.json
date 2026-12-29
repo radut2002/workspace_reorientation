@@ -1,0 +1,14 @@
+{
+    "_PLACEMANAGESECTOR_CONFIGURATION_ADD_SECTOR_PORTLET_TITLE": "Nouveau secteur",
+    "_PLACEMANAGESECTOR_CONFIGURATION_MODIFY_SECTOR_PORTLET_TITLE": "Configuration",
+    "_PLACEAMANAGESECTOR_NAME_HEADER": "Nom abrégé du secteur",
+    "_PLACEMANAGESECTOR_DESCRIPTION_HEADER": "Nom complet du secteur",
+    "_PLACEMANAGESECTOR_NAME_PLACEHOLDER":"Entrez le nom abrégé du secteur",
+    "_PLACEMANAGESECTOR_DESCRIPTION_PLACEHOLDER":"Entrez le nom complet du secteur",
+    "_PLACEMANAGESECTOR_NAME_TOO_LONG_VALIDATION": "Le nom abrégé du secteur est trop long (maximum de 40 caractères).",
+    "_PLACEMANAGESECTOR_DESCRIPTION_TOO_LONG_VALIDATION": "Le nom complet du secteur est trop long (maximum de 256 caractères).",
+    "_PLACEMANAGESECTOR_MANDATORY_VALIDATION": "Ce champ est obligatoire.",
+    "_PLACEMANAGESECTOR_NEW_SECTOR_SUCCESS_SAVE": "Le nouveau secteur «&nbsp;%s&nbsp;» a été enregistré avec succès.",
+    "_PLACEMANAGESECTOR_MODIFY_SECTOR_SUCCESS_SAVE_MESSAGE": "Le secteur «&nbsp;%s&nbsp;» a été mis à jour avec succès.",
+    "_PLACEMANAGESECTOR_MODIFY_SECTOR_SUCCESS_SAVE_TITLE": "Secteur mis à jour"
+}

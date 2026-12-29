@@ -1,0 +1,394 @@
+[
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346f3debfafc21b8cfe774"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "31 Rue Lionnois, 54000 Nancy, France",
+    "formattedAddress": "31 Rue Lionnois, 54000 Nancy, France",
+    "phone": "755-5545-75",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 110",
+    "description": "Clinique 110",
+    "placeId": "110"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346f3debfafc21b8cfe774"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "65 bis Boulevard Lobau, 54000 Nancy, France",
+    "formattedAddress": "65 bis Boulevard Lobau, 54000 Nancy, France",
+    "phone": "755-5545-01",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 111",
+    "description": "Clinique 111",
+    "placeId": "111"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346f3debfafc21b8cfe774"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "10 Place Carnot, 54000 Nancy, France",
+    "formattedAddress": "10 Place Carnot, 54000 Nancy, France",
+    "phone": "755-5545-93",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 112",
+    "description": "Clinique 112",
+    "placeId": "112"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346f3debfafc21b8cfe774"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "6 Rue Desilles, 54000 Nancy, France",
+    "formattedAddress": "6 Rue Desilles, 54000 Nancy, France",
+    "phone": "755-5545-64",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 113",
+    "description": "Clinique 113",
+    "placeId": "113"
+  }
+]

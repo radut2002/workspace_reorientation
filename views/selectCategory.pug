@@ -1,0 +1,557 @@
+extends _layout
+block topPageStyles
+    link(href=getVersionedPath('/stylesheets/icons/bodyParts/flaticon.css') rel="stylesheet" type="text/css")
+    link(href=getVersionedPath('/stylesheets/icons/missingIcons/reor-mi.css') rel="stylesheet" type="text/css")
+block vars
+
+block content
+    div.page-content
+        div.container-fluid
+            if (licenseType === licenseTypes.TRIAL)
+                .row
+                    .col-md-12
+                        h4.alert.alert-danger
+                            i.fa.fa-info-circle
+                            | &nbsp; #{ __('_SELECTCATEGORY_TRIAL_MODE_LABEL_TITLE') }
+            div.row
+                div.col-xl-10.col-xl-offset-1.col-md-12
+                    div.row
+                        //Dermato
+                        div.col-md-4.col-sm-4
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_DERMATOLOGICAL')
+                                div.portlet-body
+                                    if (complaintMap['101'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('101'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/101")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-hand69
+                                                span.custom-nameItem= complaintMap['101'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['102'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('102'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/102")
+                                                span.custom-iconItem
+                                                    i.custom-otherIcon.custom-reorIcon.reoricon-abcess-mod
+                                                span.custom-nameItem= complaintMap['102'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['103'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('103'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/103")
+                                                span.custom-iconItem
+                                                    i.custom-otherIconGlyph.glyphicon-fire
+                                                span.custom-nameItem= complaintMap['103'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['104'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('104'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/104")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-hand54
+                                                span.custom-nameItem= complaintMap['104'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['105'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('105'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/105")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-skin1
+                                                span.custom-nameItem= complaintMap['105'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['106'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('106'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/106")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-hand68
+                                                span.custom-nameItem= complaintMap['106'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['107'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('107'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/107")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-footprints14
+                                                span.custom-nameItem= complaintMap['107'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['108'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('108'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/108")
+                                                span.custom-iconItem
+                                                    i.custom-otherIcon.custom-reorIcon.reoricon-phlyc-mod
+                                                span.custom-nameItem= complaintMap['108'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['109'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('109'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/109")
+                                                span.custom-iconItem
+                                                    i.custom-otherIcon.fa-bug
+                                                span.custom-nameItem= complaintMap['109'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['110'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('110'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/110")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-short3
+                                                span.custom-nameItem= complaintMap['110'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['111'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('111'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/111")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-hand59
+                                                span.custom-nameItem= complaintMap['111'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+
+                            //Gastro
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_GASTROINTESTINAL')
+                                div.portlet-body
+                                    if (complaintMap['201'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('201'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/201")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-large14
+                                                span.custom-nameItem= complaintMap['201'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['202'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('202'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/202")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-upper2
+                                                span.custom-nameItem= complaintMap['202'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['203'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('203'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/203")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-human60
+                                                span.custom-nameItem= complaintMap['203'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['204'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('204'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/204")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-butt
+                                                span.custom-nameItem= complaintMap['204'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['205'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('205'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/205")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-male149
+                                                span.custom-nameItem= complaintMap['205'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['206'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('206'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/206")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-stomach
+                                                span.custom-nameItem= complaintMap['206'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //Gynéco - Obstétrique
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_OBSTETRIC')
+                                div.portlet-body
+                                    if (complaintMap['301'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('301'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/301")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-sperm
+                                                span.custom-nameItem= complaintMap['301'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['302'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('302'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/302")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-female118
+                                                span.custom-nameItem= complaintMap['302'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['303'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('303'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/303")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-uterus1
+                                                span.custom-nameItem= complaintMap['303'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['304'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('304'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/304")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-fetus
+                                                span.custom-nameItem= complaintMap['304'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //Microbio
+                            if (complaintMap['401'])
+                                div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                    div.portlet-title
+                                        h3.custom-nameCategory= __('_SELECTCATEGORY_MICROBIOLOGY')
+                                    div.portlet-body
+                                        if (complaintMap['401'])
+                                            if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('401'))
+                                                a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/401")
+                                                    span.custom-iconItem
+                                                        i.font-face.flaticon-body3
+                                                    span.custom-nameItem= complaintMap['401'].name
+                                            else
+                                                a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                        div.col-md-4.col-sm-4
+                            //Musculo squeletique
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_MUSCULOSKELETAL')
+                                div.portlet-body
+                                    if (complaintMap['501'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('501'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/501")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-brain3
+                                                span.custom-nameItem= complaintMap['501'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['502'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('502'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/502")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-muscular2
+                                                span.custom-nameItem= complaintMap['502'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['503'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('503'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/503" data-qa='select-category-button-lower-back-pain')
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-column1
+                                                span.custom-nameItem= complaintMap['503'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['504'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('504'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/504")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-ball15
+                                                span.custom-nameItem= complaintMap['504'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['505'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('505'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/505")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-human54
+                                                span.custom-nameItem= complaintMap['505'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //Néphrologie
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_NEPHROLOGY')
+                                div.portlet-body
+                                    if (complaintMap['601'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('601'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/601")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-heart104
+                                                span.custom-nameItem= complaintMap['601'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['602'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('602'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/602")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-kidney
+                                                span.custom-nameItem= complaintMap['602'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //Ophtalmo
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_OPHTHALMOLOGY')
+                                div.portlet-body
+                                    if (complaintMap['701'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('701'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/701")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-eye63
+                                                span.custom-nameItem= complaintMap['701'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['702'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('702'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/702")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-eyeball1
+                                                span.custom-nameItem= complaintMap['702'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //ORL
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_EAR_NOSE_THROAT')
+                                div.portlet-body
+                                    if (complaintMap['801'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('801'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/801")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-ear
+                                                span.custom-nameItem= complaintMap['801'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['802'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('802'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/802")
+                                                span.custom-iconItem
+                                                    i.custom-otherIcon.custom-reorIcon.reoricon-allergy-mod
+                                                span.custom-nameItem= complaintMap['802'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['803'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('803'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/803")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-ear1
+                                                span.custom-nameItem= complaintMap['803'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['804'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('804'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/804")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-tooth7
+                                                span.custom-nameItem= complaintMap['804'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['805'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('805'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/805")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-male115
+                                                span.custom-nameItem= complaintMap['805'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['806'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('806'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/806")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-nose
+                                                span.custom-nameItem= complaintMap['806'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['807'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('807'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/807")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-smiling5
+                                                span.custom-nameItem= complaintMap['807'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['808'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('808'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/808")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-human60
+                                                span.custom-nameItem= complaintMap['808'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['809'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('809'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/809")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-ear1
+                                                span.custom-nameItem= complaintMap['809'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['810'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('810'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/810")
+                                                span.custom-iconItem
+                                                    i.custom-otherIcon.custom-reorIcon.reoricon-tissue
+                                                span.custom-nameItem= complaintMap['810'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['811'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('811'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/811")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-body5
+                                                span.custom-nameItem= complaintMap['811'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                        div.col-md-4.col-sm-4
+                            //Pulmonaire
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_RESPIRATORY')
+                                div.portlet-body
+                                    if (complaintMap['901'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('901'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/901")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-lungs3
+                                                span.custom-nameItem= complaintMap['901'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['401'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('401'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/401")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-body3
+                                                span.custom-nameItem= complaintMap['401'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['902'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('902'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/902")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-lungs
+                                                span.custom-nameItem= complaintMap['902'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //Psy
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_PSYCHIATRIC')
+                                div.portlet-body
+                                    if (complaintMap['1004'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1004'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1004")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-male128
+                                                span.custom-nameItem= complaintMap['1004'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1002'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1002'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1002")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-female113
+                                                span.custom-nameItem= complaintMap['1002'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1003'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1003'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1003")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-male119
+                                                span.custom-nameItem= complaintMap['1003'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1001'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1001'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1001")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-male128
+                                                span.custom-nameItem= complaintMap['1001'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //Uro
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_GENITOURINARY')
+                                div.portlet-body
+                                    if (complaintMap['1101'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1101'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1101")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-liquid4
+                                                span.custom-nameItem= complaintMap['1101'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['602'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('602'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/602")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-kidney
+                                                span.custom-nameItem= complaintMap['602'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                            //Autre
+                            div.portlet.light.bg-blue-hoki.custom-categoryContainer
+                                div.portlet-title
+                                    h3.custom-nameCategory= __('_SELECTCATEGORY_MISCELLANEOUS')
+                                div.portlet-body
+                                    if (complaintMap['1201'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1201'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1201")
+                                                span.custom-iconItem
+                                                    i.custom-otherIcon.fa-file-text-o
+                                                span.custom-nameItem= complaintMap['1201'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1202'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1202'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1202")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-wound
+                                                span.custom-nameItem= complaintMap['1202'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1203'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1203'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1203")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-standing58
+                                                span.custom-nameItem= complaintMap['1203'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1204'])
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1204'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1204")
+                                                span.custom-iconItem
+                                                    i.font-face.flaticon-tablet51
+                                                span.custom-nameItem= complaintMap['1204'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1301'])
+                                        br
+                                        br
+                                        if (licenseType === licenseTypes.FULL || licenseType === licenseTypes.TRIAL && trialPathologies.includes('1301'))
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1301")
+                                                span.custom-iconItem
+                                                    p.custom-P5(style="display: inline-block;") P
+                                                span.custom-nameItem= complaintMap['1301'].name
+                                        else
+                                            a.btn.btn-block.custom-btnItemContainer.trial-license-type-complaint
+                                    if (complaintMap['1302'])
+                                        if (licenseType === licenseTypes.TRIAL && trialPathologies.includes('1302'))
+                                            br
+                                            br
+                                            a.btn.btn-block.custom-btnItemContainer.grey-steel(href="/select/Specific/1302")
+                                                span.custom-iconItem.custom-pathology-icon-other
+                                                    i.fa.fa-ellipsis-h
+                                                span.custom-nameItem= complaintMap['1302'].name
+                                                
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src = getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/selectCategoryController.js'))
+    script.
+        var __i18n = {
+            trialModeComplaintTooltip: "#{ __( '_SELECTCATEGORY_TRIAL_MODE_COMPLAINT_TOOLTIP' )}",
+            trialModeLabelTitle: "#{ __( '_SELECTCATEGORY_TRIAL_MODE_LABEL_TITLE' )}"
+        };
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

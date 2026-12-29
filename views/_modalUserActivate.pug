@@ -1,0 +1,62 @@
+<!-- Modal Activation/role -->
+.hidden
+    .row#activation-modal-body
+        .col-md-12
+            h3.text-center.margin-bottom-25#activation-modal-request-change-type-title
+            h4#activation-modal-current-location-label= __('_USERMANAGEMENT_MODAL_CURRENTPLACE')
+                span.bold#activation-modal-current-location-value
+            span#activation-modal-request-transfer-warning-icon.fa.fa-exclamation-triangle.font-yellow-lemon
+            span#activation-modal-request-transfer-warning-message= __('_USERMANAGEMENT_MODAL_TRANSFER_WARNING')
+            h4= __('_USERMANAGEMENT_MODAL_USER')
+                span.bold#activation-modal-email-value
+            h4= __('_USERMANAGEMENT_MODAL_PLACE')
+                span.bold#activation-modal-requested-location-value
+            .row
+                .col-md-8.col-md-offset-2
+                    h3.text-center= __('_USERMANAGEMENT_MODAL_SELECT_TITLE')
+                    .btn-group.col-md-12(data-toggle="buttons")
+                        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-etablissement
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.GESTIONNAIREETABLISSEMENT autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_GEST_ETAB') }
+                        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-etablissement
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.PROFILSTATISTICS autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_PROFIL_STATS') }
+                        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION )
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-installation
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.GESTIONNAIREINSTALLATION autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_GEST_INST') }
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-installation
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.INFSEARCH autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_INF_SEARCH') }
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-installation
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.INFTRIAGE autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_INF_TRIAGE') }
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-installation
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.TRIAGEREADONLY autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_TRIAGE_READ_ONLY') }
+                        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || roleTypes.GESTIONNAIRECLINIC )
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-clinic
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.GESTIONNAIRECLINIC autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_GEST_CLINIC') }
+                            label.bold.btn.btn-default.btn-custom-active.btn-block.block-role-clinic
+                                input.toggle(type="radio" name="selectedRole" value=roleTypes.AGENTCLINIC autocomplete="off")
+                                | #{ __('_USERMANAGEMENT_MODAL_AGT_CLINIC') }
+            #activation-modal-downgrade-group.hidden
+                label.margin-top-20#activation-modal-downgrade-warning-msg
+                    i.fa.fa-exclamation-triangle.font-yellow-lemon
+                    | &nbsp;#{ __('_USERMANAGEMENT_MODAL_ACTIVATE_USER_DOWNGRADE_WARNING_MESSAGE') }
+                .row 
+                    .col-md-2
+                        h4= __('_COMMON_HOSPITAL')
+                    .col-md-10
+                        select#activation-modal-downgrade-hospital-select.margin-top-20
+                            option
+            if (sendEmail)
+                .row
+                    .col-md-8.col-md-offset-2
+                        .icheck-list.margin-top-10.text-center
+                            label
+                                input#email-checkbox.icheck(type="checkbox" checked data-checkbox="icheckbox_square-grey" name="cbxEmail")
+                                | #{ __('_USERMANAGEMENT_CHK_SEND_EMAIL') }

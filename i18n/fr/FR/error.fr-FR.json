@@ -1,0 +1,5 @@
+{
+    "_ERR_PLACE_DUPLICATED_KEY": "Le cabinet avec l'identifiant « %s » existe déjà. Veuillez entrer une valeur différente.",
+    "_ERR_PLACE_NOT_FOUND": "Impossible de trouver un cabinet ayant l'identifiant « %s ».",
+    "_ERR_PARENT_PLACES_NOT_FOUND": "Impossible de trouver les places parentes au cabinet ayant l'identifiant « %s »."
+}

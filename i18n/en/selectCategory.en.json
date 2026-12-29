@@ -1,0 +1,18 @@
+{
+  "_SELECTCATEGORY_TITLE": "Categories and pathology selection",
+  "_SELECTCATEGORY_DERMATOLOGICAL": "Skin",
+  "_SELECTCATEGORY_GASTROINTESTINAL": "Gastrointestinal",
+  "_SELECTCATEGORY_OBSTETRIC": "Obstetrics/Gynecology",
+  "_SELECTCATEGORY_MICROBIOLOGY": "Infectious disease",
+  "_SELECTCATEGORY_MUSCULOSKELETAL": "Musculoskeletal",
+  "_SELECTCATEGORY_NEPHROLOGY": "Nephrology",
+  "_SELECTCATEGORY_OPHTHALMOLOGY": "Eyes",
+  "_SELECTCATEGORY_EAR_NOSE_THROAT": "Ear, Nose and Throat",
+  "_SELECTCATEGORY_RESPIRATORY": "Respiratory",
+  "_SELECTCATEGORY_PSYCHIATRIC": "Psychiatry",
+  "_SELECTCATEGORY_GENITOURINARY": "Urology",
+  "_SELECTCATEGORY_MISCELLANEOUS": "Miscellaneous",
+  "_SELECTCATEGORY_P5": "P5",
+  "_SELECTCATEGORY_TRIAL_MODE_COMPLAINT_TOOLTIP": "This complaint is not available with your current license plan",
+"_SELECTCATEGORY_TRIAL_MODE_LABEL_TITLE": "The available complaints are limited due to your institution's trial license."
+}

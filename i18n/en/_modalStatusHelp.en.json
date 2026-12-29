@@ -1,0 +1,11 @@
+{
+    "_STATUSHELP_TITLE": "Status and Color Guide",
+    "_STATUSHELP_HDR_DESCRIPTION": "Status Description",
+    "_STATUSHELP_HDR_ICON_AND_COLOR": "Icon and Color",
+    "_STATUSHELP_CLOSED_CLINIC": "Time slot unavailable",
+    "_STATUSHELP_BLOCKED_CLINIC": "Time slot blocked: pathology excluded",
+    "_STATUSHELP_LOCKED_CLINIC": "Time slot blocked: patient limit reached",
+    "_STATUSHELP_TAKE_RDV": "Time slot available",
+    "_STATUSHELP_TAKE_RDV_PATIENT_ONLY": "Time slot available: Patient with a physician at the clinic",
+    "_STATUSHELP_WAITING_RDV": "First contact made (e.g., patient arrived, waiting)"
+}

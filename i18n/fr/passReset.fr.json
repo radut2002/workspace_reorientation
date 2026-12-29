@@ -1,0 +1,8 @@
+{
+    "_PASSRESET_TITLE" : "Changement de votre mot de passe",
+    "_PASSRESET_NEW_PASSWORD" : "Nouveau mot de passe",
+    "_PASSRESET_NEW_PASSWORD_CONFIRM" : "Nouveau mot de passe (confirmation)",
+    "_PASSRESET_SUBMIT_TITLE" : "Changer le mot de passe",
+    "_PASSRESET_PASSWORD_VALIDATION": "Vous devez saisir un mot de passe d'au moins 8 caractères, sans caractères d'espacement.",
+    "_PASSRESET_PASSWORD_EQUAL_TO": "Les deux mots de passe doivent être identiques."
+}

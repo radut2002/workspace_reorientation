@@ -1,0 +1,15 @@
+{
+    "_FOOTER_ABOUT_TITLE": "À propos de Logibec Réorientation",
+    "_FOOTER_ABOUT_TEXT": "Bienvenue sur <strong class=\"font-green-haze\">Logibec Réorientation</strong>, un système permettant de soutenir le professionnel du triage à l’urgence dans le processus de réorientation des patients. Grâce à un algorithme médical unique et éprouvé, notre outil permet d’identifier les patients pouvant être dirigés de façon sécuritaire vers les cliniques réseau de leur choix.",
+    "_FOOTER_VISION_TITLE": "Vision",
+    "_FOOTER_VISION_TEXT": "Créer les conditions propices pour désengorger et réduire le temps d’attente dans les urgences des hôpitaux.",
+    "_FOOTER_MISSION_TITLE": "Mission",
+    "_FOOTER_MISSION_TEXT": "Offrir un outil fonctionnel <em>24 h/24</em>, <em>7 j/7</em>, afin de mettre en relation les établissements et les cliniques réseau et diriger le patient vers l’endroit le plus approprié à sa condition.",
+    "_FOOTER_WHO_ARE_WE_TITLE": "Qui sommes-nous ?",
+    "_FOOTER_WHO_ARE_WE_TEXT": "Logibec offre depuis 35 ans une expertise et des solutions innovatrices pour ce qui touche l’optimisation des processus et la gestion de la performance clinique et financière des établissements de soins de santé. <span class=\"font-green-haze\">info@logibec.com</span>",
+    "_FOOTER_COPYRIGHT": "© D<sup>r</sup> Alexandre Messier 2015",
+    "_FOOTER_VERSION": "Logibec Réorientation &mdash; %s &mdash; v%s",
+    "_FOOTER_INSTANCE_EU": "Europe",
+    "_FOOTER_INSTANCE_NA": "Amérique du Nord",
+    "_FOOTER_ABOUT_LINK": "À propos de cette application"
+}

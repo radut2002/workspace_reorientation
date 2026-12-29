@@ -1,0 +1,27 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "8 Rue Etienne Gascon, 35600 Redon",
+    "formattedAddress": "8 Rue Etienne Gascon, 35600 Redon, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "172",
+      "173",
+      "174"
+    ],
+    "parentPlaces": [
+      "170"
+    ],
+    "sectorIds": [
+      170
+    ],
+    "name": "Hôpital Redon 171",
+    "description": "Hôpital Redon 171",
+    "placeId": "171"
+  }
+]

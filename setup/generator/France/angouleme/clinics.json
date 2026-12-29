@@ -1,0 +1,374 @@
+[
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346ee6aaa0c71994b1443e"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "51 Avenue du Président Wilson, 16000 Angoulême, France",
+    "formattedAddress": "51 Avenue du Président Wilson, 16000 Angoulême, France",
+    "phone": "755-5545-49",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "91"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 92",
+    "description": "Clinique 92",
+    "placeId": "92"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346ee6aaa0c71994b1443e"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "151 Rue de Paris, 16000 Angoulême, France",
+    "formattedAddress": "151 Rue de Paris, 16000 Angoulême, France",
+    "phone": "755-5545-50",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "91"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 93",
+    "description": "Clinique 93",
+    "placeId": "93"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346ee6aaa0c71994b1443e"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "38 Rue de l'Arsenal, 16000 Angoulême, France",
+    "formattedAddress": "38 Rue de l'Arsenal, 16000 Angoulême, France",
+    "phone": "755-5545-15",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "91"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 94",
+    "description": "Clinique 94",
+    "placeId": "94"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e346ee6aaa0c71994b1443e"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "169 Rue Saint-Roch, 16000 Angoulême, France",
+    "formattedAddress": "169 Rue Saint-Roch, 16000 Angoulême, France",
+    "phone": "755-5545-88",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "91"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 95",
+    "description": "Clinique 95",
+    "placeId": "95"
+  }
+]

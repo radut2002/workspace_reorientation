@@ -1,0 +1,336 @@
+extends _layout
+block topPageStyles
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2-bootstrap.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datepaginator/bootstrap-datepaginator.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-editable/bootstrap-editable/css/bootstrap-editable.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/icheck/skins/all.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/ion.rangeslider/css/ion.rangeSlider.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/other/typeahead.js-0.10.4/css/typeahead.css'))
+
+block vars
+
+block content
+	<!-- BEGIN PAGE CONTAINER -->
+	.page-container
+		<!-- BEGIN PAGE HEAD -->
+		.page-head
+			.container-fluid
+				<!-- BEGIN PAGE TITLE -->
+				.page-title
+					h1= title
+					small #{ __('_PLACEMANAGEMENT_CREATE_DESCRIPTION') }
+				.page-toolbar
+				<!-- END PAGE TITLE -->
+		<!-- END PAGE HEAD -->
+		<!-- BEGIN PAGE CONTENT -->
+		.page-content
+			.container-fluid
+				.row#place-create-panel
+					.col-md-12
+						.portlet.light
+							.portlet-title.portlet-title-clickable
+								.caption
+									i.fa.fa-bank.font-green-sharp
+									span.caption-subject.font-green-sharp.bold.uppercase= __('_PLACEMANAGEMENT_CREATE_CREATE_PANEL_TITLE')
+								.tools
+									a#place-create-toggle.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+							.portlet-body
+								.row
+									.col-md-12
+										h4.text-justify= __('_PLACEMANAGEMENT_CREATE_CREATE_INFORMATION')
+								.row
+									.col-md-12.text-center
+										a#place-create-button.btn.btn-lg.green-haze.inline-block(href="javascript:;" data-qa='place-management-create-page-button-create')
+											i(class="fa fa-plus")
+											| &nbsp;#{ __('_PLACEMANAGEMENT_CREATE_CREATE_BUTTON_TITLE') }
+				.row#place-pending-panel
+					.col-md-12
+						.portlet.light
+							.portlet-title.portlet-title-clickable
+								.caption
+									i.fa.fa-bank.font-green-sharp
+									span.caption-subject.font-green-sharp.bold.uppercase= __('_PLACEMANAGEMENT_CREATE_LIST_PANEL_TITLE')
+								.tools
+									a#place-pending-toggle.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+							.portlet-body
+								.row
+									.col-md-12.text-right
+										a#place-help-modal-btn.btn.default.btn-s.green-sharp.margin-left-20.margin-bottom-10
+											i(class="fa fa-question-circle")
+											| &nbsp;#{ __('_PLACEMANAGEMENT_BTN_HELP_STATUS') }
+								if (pendingPlaces.length === 0)
+									.row#no-results-row
+										.col-md-12.center-text
+											span.bold.caption(style="font-size:25px;")= __('_PLACEMANAGEMENT_CREATE_NO_PENDING_CLINIC_FOUND')
+								else
+									mixin getBasicStatusState(value, stepClass)
+										if (value === 'done')
+											a.done-status(class=stepClass)
+												i.fa.fa-check
+										else if (value === 'doneEmpty')
+											a.done-status(class=stepClass)
+												i.fa.fa-minus
+										else if (value === 'error')
+											a.error-status(class=stepClass)
+												i.fa.fa-share
+										else if (value === 'empty')
+											a.empty-status(class=stepClass)
+												i.fa.fa-times
+										else if (value === 'active')
+											a.active-status(class=stepClass)
+												i.fa.fa-pencil
+
+									table.table.table-striped.table-hover.table-bordered#place-management-pending-table(data-qa="place-management-pending-clinics-information")
+										thead
+											tr.blue-soft
+												th.text-align-right #{ __('_PLACEMANAGEMENT_PLACE_TABLE_ID') }
+												th #{ __('_PLACEMANAGEMENT_PLACE_TABLE_NAME') }
+												th.no-sort.center-text #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_INFO') }
+												th.no-sort.center-text #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_SCHEDULE') }
+												th.no-sort.center-text #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_EXCLUSIONS') }
+												th.no-sort.center-text.hidden #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_SECTOR_ASS') }
+												th.no-sort.center-text #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_APPROVAL') }
+												th.no-sort.center-text #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_CONTINUE') }
+												th.no-sort.center-text #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_REMOVE') }
+										tbody
+											each clinic, index in pendingPlaces
+												tr
+													td.text-align-right #{ clinic.placeId }
+													td #{ clinic.name }
+													td.center-text
+														+getBasicStatusState(clinic.creationStatuses.stepOne, 'stepOne')
+													td.center-text
+														+getBasicStatusState(clinic.creationStatuses.stepTwo, 'stepTwo')
+													td.center-text
+														+getBasicStatusState(clinic.creationStatuses.stepThree, 'stepThree')
+													td.center-text.hidden
+														+getBasicStatusState(clinic.creationStatuses.stepFour, 'stepFour')
+													td.center-text
+														+getBasicStatusState(clinic.creationStatuses.stepFive, 'stepFive')
+													td.center-text
+														a.continueCreation
+															i.fa.fa-arrow-right
+													td.center-text
+														a.deleteCreation
+															i.fa.fa-trash
+
+				include _placeCreateSteps
+		include _modalSavePlannedHours
+		include _modalRemoveActiveExclusionBlock
+		include _modalPlacesStatusHelp
+block pageScripts
+	<!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+	<!-- BEGIN PAGE LEVEL PLUGINS -->
+	script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.full.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/jquery.pulsate.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+	if (locale !== 'en')
+		script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/localization/messages_' + locale + '.min.js'))
+	if(locale !== 'en')
+		script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/i18n/' + locale + '.js'))
+	script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+	script(src=getVersionedPath('/assets/other/moment.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/ion.rangeslider/js/ion.rangeSlider.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-editable/bootstrap-editable/js/bootstrap-editable.js'))
+	script(src=getVersionedPath('https://maps.googleapis.com/maps/api/js?key=' + gmapsApiKey + '&libraries=places'))
+	script(src=getVersionedPath('/assets/other/typeahead.js-0.10.4/dist/typeahead.bundle.min.js'))
+	script(src=getVersionedPath('/assets/other/typeahead-addresspicker-0.1.4/dist/typeahead-addresspicker.min.js'))
+	script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+	script(src=getVersionedPath('/scripts/utilsDate.js'))
+	script(src=getVersionedPath('/assets/other/linq.min.js'))
+	script(src=getVersionedPath('/assets/other/bootstrap-datepaginator.custom.js'))
+	script(src=getVersionedPath('/assets/global/plugins/icheck/icheck.js'))
+	script(src=getVersionedPath('/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js'))
+
+	<!-- END PAGE LEVEL PLUGINS -->
+	<!-- BEGIN PAGE LEVEL SCRIPTS -->
+	script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+	script(src=getVersionedPath('/scripts/utils.js'))
+	script(src=getVersionedPath('/scripts/services/placeService.js'))
+	script(src=getVersionedPath('/scripts/services/exclusionBlockService.js'))
+	script(src=getVersionedPath('/scripts/services/scheduleService.js'))
+	script(src=getVersionedPath('/scripts/utilsPlacesCommon.js'))
+	script(src=getVersionedPath('/scripts/scheduleCommon.js'))
+	script(src=getVersionedPath('/scripts/placesHolidaysPunctualsController.js'))
+	script(src=getVersionedPath('/scripts/placesPreviewController.js'))
+	script(src=getVersionedPath('/scripts/placesCommonController.js'))
+	script(src=getVersionedPath('/scripts/placesInstitutionController.js'))
+	script(src=getVersionedPath('/scripts/placesConfigBasicInfoController.js'))
+	script(src=getVersionedPath('/scripts/placesConfigBaseScheduleController.js'))
+	script(src=getVersionedPath('/scripts/placesConfigExclusionsController.js'))
+	script(src=getVersionedPath('/scripts/placesSchedulesListController.js'))
+	script(src=getVersionedPath('/scripts/placesCreateApprovalController.js'))
+	script(src=getVersionedPath('/scripts/placesCreateController.js'))
+	script(src=getVersionedPath('/scripts/placesHospitalConfigAssSectorsController.js'))
+	script.
+		var __reorPandemicMode = #{ reorPandemicMode };
+		var __countryRestrictions = "#{ countryRestrictions }";
+		var __preventReload = true;
+		var __isClinicCreation = true;
+		var __canConfigurePatientLimit = JSON.parse("#{ canConfigurePatientLimit }");
+		var __rdvTypes = !{ JSON.stringify( rdvTypes ) };
+		var __sisterClinicTypes = !{ JSON.stringify( sisterClinicTypes ) };
+		var __automaticClosureDelayValues = [ "!{ automaticClosureDelayValues.join('", "') }" ];
+		for (var i = 0; i < __automaticClosureDelayValues.length; i++) {
+			__automaticClosureDelayValues[i] = parseInt(__automaticClosureDelayValues[i]);
+		}
+		var __userRole = "#{ user.role }";
+		var __roleTypes = !{ JSON.stringify(roleTypes) };
+		var __userLieuPratique = "#{ user.lieuPratique }";
+		var __sisterClinicTypes = !{ JSON.stringify(sisterClinicTypes) };
+		var __phoneNumberRegex = !{ phoneNumber.regex };
+		var __phoneNumberMask = '#{ phoneNumber.mask }';
+		var __max64RegEx = !{ max64RegEx };
+		var __max256RegEx = !{ max256RegEx };
+		var __xssPreventionRegEx = !{ xssPreventionRegEx };
+		var __regionList = !{ JSON.stringify(regions) };
+		var __gmapsApiKey = '#{ gmapsApiKey }';
+		var __i18n = {
+			locale: "#{ locale }",
+			cancelBtn: "#{ __('_COMMON_CANCEL') }",
+			okBtn: "#{ __('_COMMON_OK')}",
+			deleteBtn: "#{ __('_COMMON_DELETE')}",
+			commonDelete: "#{ __('_COMMON_DELETE') }",
+			commonTo: "#{ __('_COMMON_TO') }",
+			commonCancel: "#{ __('_COMMON_CANCEL') }",
+			commonYes: "#{ __('_COMMON_YES') }",
+			commonSubmit: "#{ __('_COMMON_SUBMIT') }",
+			commonActivated: "#{ __('_COMMON_ACTIVATED') }",
+			commonDeactivated: "#{ __('_COMMON_DEACTIVATED') }",
+			step: "#{ __('_PLACEMANAGEMENT_CREATE_STEP') }",
+			modalDeletePendingPlaceConfirmationTitle: "#{ __('_PLACEMANAGEMENT_MODAL_DELETE_PENDING_PLACE_CONFIRMATION_TITLE') }",
+			modalDeletePendingPlaceConfirmationMsg: "!{ __('_PLACEMANAGEMENT_MODAL_DELETE_PENDING_PLACE_CONFIRMATION_MSG') }",
+			modalStatusHelpTitle: "#{ __('_PLACESTATUSHELP_TITLE')}",
+			toastDeletePendingPlaceSuccessMsg: "!{ __('_PLACEMANAGEMENT_TOAST_DELETE_PENDING_PLACE_SUCCESS_MSG') }",
+			loadingPlaceListMessage: "#{ __('_PLACEMANAGEMENT_LOADING_PLACE_LIST_MESSAGE') }",
+			step: "#{ __('_PLACEMANAGEMENT_CREATE_STEP') }",
+			editablePhoneNumberTooltip: "#{ __('_PLACEMANAGEMENT_EDITABLE_PHONE_NUMBER_TOOLTIP')}",
+			editablePhoneNumberPlaceHolder: "#{ __('_PLACEMANAGEMENT_EDITABLE_PHONE_NUMBER_PLACEHOLDER')}",
+			regionPlaceholder: "!{ __('_PLACEMANAGEMENT_EDITABLE_REGION_PLACEHOLDER')}",
+			authPhoneNumberValidation: "#{ __('_AUTH_PHONE_NUMBER_VALIDATION')}",
+			editableClinicAddressTooltip: "#{ __('_PLACEMANAGEMENT_EDITABLE_ADDRESS_TOOLTIP')}",
+			clinicAddressPlaceHolder: "#{ __('_PLACEMANAGEMENT_ADDRESS_PLACEHOLDER')}",
+			editableClinicAddressPlaceHolder: "#{ __('_PLACEMANAGEMENT_EDITABLE_ADDRESS_PLACEHOLDER')}",
+			configurationBasicInfoAddressSuccessUpdateMsg: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ADDRESS_MESSAGE')}",
+			addressValidation: "#{ __('_PLACEMANAGEMENT_ADDRESS_VALIDATION')}",
+			editableNamePlaceHolder: "#{ __('_PLACEMANAGEMENT_EDITABLE_NAME_PLACEHOLDER')}",
+			editablePersonalizedSpecificationPlaceholder: "#{ __('_PLACEMANAGEMENT_PERSONALIZED_SPECIFICATION_PLACEHOLDER') }",
+			editablePersonalizedSpecificationTooltip: "#{ __('_PLACEMANAGEMENT_PERSONALIZED_SPECIFICATION_TOOLTIP') }",
+			editablePersonalizedSpecificationTooLongValidation: "#{ __('_PLACEMANAGEMENT_PERSONALIZED_SPECIFICATION_TOO_LONG_VALIDATION') }",
+			editableDescriptionPlaceHolder: "#{ __('_PLACEMANAGEMENT_EDITABLE_DESCRIPTION_PLACEHOLDER')}",
+			editableNameTooltip: "#{ __('_PLACEMANAGEMENT_EDITABLE_NAME_TOOLTIP')}",
+			editableDescriptionTooltip: "#{ __('_PLACEMANAGEMENT_EDITABLE_DESCRIPTION_TOOLTIP')}",
+			configurationBasicInfoRegionSuccessMsg: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REGION_MESSAGE_SUCCESS')}",
+			editableNameTooLongValidation: "#{ __('_PLACEMANAGEMENT_EDITABLE_NAME_TOO_LONG_VALIDATION')}",
+			editableDescriptionTooLongValidation: "#{ __('_PLACEMANAGEMENT_EDITABLE_DESCRIPTION_TOO_LONG_VALIDATION')}",
+			editableMandatoryValidation: "#{ __('_PLACEMANAGEMENT_EDITABLE_MANDATORY_VALIDATION')}",
+			configurationBasicInfoUpdatedNotificationTitle: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_UPDATED_NOTIFICATION_TITLE')}",
+			configurationBasicInfoNameSuccessUpdateMsg: "!{ __('_PLACEMANAGEMENT_CREATE_BASIC_INFO_NAME_SUCCESS_UPDATE_MESSAGE')}",
+			configurationBasicInfoDescriptionSuccessUpdateMsg: "!{ __('_PLACEMANAGEMENT_CREATE_BASIC_INFO_DESCRIPTION_SUCCESS_UPDATE_MESSAGE')}",
+			configurationBasicInfoPhoneSuccessUpdateMsg: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_PHONE_SUCCESS_UPDATE_MESSAGE')}",
+			configurationBasicInfoAddressSuccessUpdateMsg: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ADDRESS_MESSAGE')}",
+			configurationBasicInfoPersonalizedSpecificationSuccessUpdateMsg: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_PERSONALIZED_SPECIFICATION_MESSAGE_SUCCESS') }",
+			configurationBasicInfoOwnPatientOnlyStatusMessage: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_OWN_PATIENT_ONLY_STATUS_MESSAGE')}",
+			configurationBasicInfoOwnPatientOnlyStatusTitle: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_COVID_STATUS_TITLE')}",
+			configurationBasicInfoCovidNotActiveTooltip: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_COVID_NOT_ACTIVE_TOOLTIP')}",
+			configurationBasicInfoCovidStatusMessage: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_COVID_STATUS_MESSAGE')}",
+			configurationBasicInfoCovidStatusTitle: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_COVID_STATUS_TITLE')}",
+			configurationBasicInfoReorTypeRegularOptionGroupLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_CATEGORY_PHYSICAL')}",
+			configurationBasicInfoReorTypeRegularLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR')}",
+			configurationBasicInfoReorTypeRegularPossiblePhoneLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_POSSIBLE_PHONE')}",
+			configurationBasicInfoReorTypePhoneOptionGroupLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_CATEGORY_PHONE')}",
+			configurationBasicInfoReorTypePhoneFollowingLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_RDV_TYPE_PHONE_AFTER_SCHEDULING')}",
+			configurationBasicInfoReorTypePhoneScheduledLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AT_SCHEDULED')}",
+			configurationBasicInfoReorTypeOtherOptionGroupLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_CATEGORY_OTHER')}",
+			configurationBasicInfoReorTypeOtherDirectivesLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_OTHER_DIRECTIVES')}",
+			configurationBasicInfoActiveStateMsg: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE')}",
+			configurationBasicInfoInactiveStateMsg: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_INACTIVE_STATE')}",
+			configurationBasicInfoClosureDelayMessage: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLOSURE_DELAY_MESSAGE')}",
+			configurationBasicInfoReorTypeSuccessUpdateMsg: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_SUCCESS_UPDATE_MESSAGE')}",
+			configurationBasicInfoHospitalStatusMessage: "!{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_HOSPITAL_SUCCESS_UPDATE_MESSAGE')}",
+			configurationBaseSchedulePatientNoLimitLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_NO_LIMIT_LABEL')}",
+			configurationBaseScheduleKnownPatientOnlyLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_KNOWN_PATIENT_ONLY_LABEL')}",
+			configurationCreationStatusesMessage: "!{ __('_PLACEMANAGEMENT_CREATE_CREATION_STATUSES_SUCCESS_UPDATE_MESSAGE')}",
+			btnSavePlaceSuccessMessage: "#{ __('_PLACEMANAGEMENT_CREATE_SAVE_SUCCESS_MESSAGE')}",
+			btnSaveSuccessTitle: "#{ __('_PLACEMANAGEMENT_CREATE_SAVE_SUCCESS_TITLE')}",
+			configurationBaseScheduleCurrentLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_CURRENT_LABEL')}",
+			configurationBaseScheduleProposedLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_PROPOSED_LABEL')}",
+			configurationBaseScheduleMondayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_MONDAY_LABEL')}",
+			configurationBaseScheduleThursdayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_THURSDAY_LABEL')}",
+			configurationBaseScheduleWednesdayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_WEDNESDAY_LABEL')}",
+			configurationBaseScheduleTuesdayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_TUESDAY_LABEL')}",
+			configurationBaseScheduleFridayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_FRIDAY_LABEL')}",
+			configurationBaseScheduleSaturdayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_SATURDAY_LABEL')}",
+			configurationBaseScheduleSundayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_SUNDAY_LABEL')}",
+			configurationBaseScheduleHolidayLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_HOLIDAY_LABEL')}",
+			configurationBaseSchedulePatientLimitTooltip: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_PATIENT_LIMIT_TOOTLIP')}",
+			configurationBaseScheduleUnknownPatientLimitTooltip: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_UNKNOWN_PATIENT_LIMIT_TOOTLIP')}",
+			configurationBaseSchedulePatientLimitChangesLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_PATIENT_LIMIT_CHANGES_LABEL')}",
+			configurationBaseScheduleUnknownPatientLimitChangesLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_UNKNOWN_PATIENT_LIMIT_CHANGES_LABEL')}",
+			configurationBaseScheduleOpenSlotsAgreementChangesLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_OPEN_SLOTS_AGREEMENT_LIMIT_CHANGES_LABEL')}",
+			configurationBaseScheduleDisplayModeDisabledTooltipMsg: "#{ __('_PLACEMANAGEMENT_BASE_SCHEDULES_DISPLAY_MODE_DISABLED_TOOLTIP_MSG')}",
+			configurationBaseSchedulePatientNoLimitLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_NO_LIMIT_LABEL')}",
+			configurationBaseScheduleAddSlotMaxLimitWarningTitle: "#{ __('_PLACEMANAGEMENT_CONFIG_BASE_SCHEDULE_ADD_SLOT_MAX_LIMIT_WARNING_TITLE')}",
+			configurationBaseScheduleAddSlotMaxLimitWarningMessage: "#{ __('_PLACEMANAGEMENT_CONFIG_BASE_SCHEDULE_ADD_SLOT_MAX_LIMIT_WARNING_MESSAGE')}",
+			configurationBaseScheduleAddSlotMinLimitWarningTitle: "#{ __('_PLACEMANAGEMENT_CONFIG_BASE_SCHEDULE_ADD_SLOT_MIN_LIMIT_WARNING_TITLE')}",
+			configurationBaseScheduleAddSlotMinLimitWarningMessage: "#{ __('_PLACEMANAGEMENT_CONFIG_BASE_SCHEDULE_ADD_SLOT_MIN_LIMIT_WARNING_MESSAGE')}",
+			configurationBaseScheduleAddSlotMaxLimitTooltipMessage: "#{ __('_PLACEMANAGEMENT_CONFIG_BASE_SCHEDULE_ADD_SLOT_MAX_LIMIT_TOOLTIP_MESSAGE')}",
+			configurationBaseScheduleAddSlotMinLimitTooltipMessage: "#{ __('_PLACEMANAGEMENT_CONFIG_BASE_SCHEDULE_ADD_SLOT_MIN_LIMIT_TOOLTIP_MESSAGE')}",
+			timeSlotIntended: "#{ __('_PLACEMANAGEMENT_TIME_SLOT_INTENDED')}",
+			timeSlotIntentedTooltip:"#{ __('_PLACEMANAGEMENT_TIME_SLOT_INTENDED_TOOLTIP')}",
+			schedulesStartDate: "#{ __('_PLACEMANAGEMENT_BASE_SCHEDULES_START_DATE')}",
+			schedulesEndDate: "#{ __('_PLACEMANAGEMENT_BASE_SCHEDULES_END_DATE')}",
+			schedulesApprovedDate: "#{ __('_PLACEMANAGEMENT_BASE_SCHEDULES_APPROVED_DATE')}",
+			schedulesPreview: "#{ __('_PLACEMANAGEMENT_BASE_SCHEDULES_PREVIEW')}",
+			modalSavePlannedHours_Title: "#{ __('_MODALSAVEPLANNEDHOURS_TITLE')}",
+			modalSavePlannedHours_Modifications_Hdr: "#{ __('_MODALSAVEPLANNEDHOURS_MODIFICATIONS_HDR')}",
+			modalSavePlannedHours_Warning_Msg: "#{ __('_MODALSAVEPLANNEDHOURS_WARNING_MSG')}",
+			savePlannedHoursSuccessMessage: "#{ __('_PLACEMANAGEMENT_PLANNED_HOURS_SUCCESS_MESSAGE') }",
+			savePlannedHoursSuccessTitle: "#{ __('_PLACEMANAGEMENT_PLANNED_HOURS_SUCCESS_TITLE') }",
+			daysBadgeTooltipSingular: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_DAYS_BADGE_TOOLTIP_SINGULAR') }",
+			daysBadgeTooltipPlural: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_DAYS_BADGE_TOOLTIP_PLURAL') }",
+			daysBadgeTooltipErrorInHours: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_DAYS_BADGE_TOOLTIP_OPENING_HOURS') }",
+			daysAGreementPopoverTitle: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_DAYS_AGREEMENT_POPOVER_TITLE') }",
+			daysBadgeTooltipErrorInHours: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_DAYS_BADGE_TOOLTIP_OPENING_HOURS') }",
+			exclusionBlocksAddToActiveSuccessMessage: "#{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_ADD_TO_ACTIVE_SUCCESS_MSG')}",
+			exclusionBlocksAddToActiveSuccessTitle: "#{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_ADD_TO_ACTIVE_SUCCESS_TITLE')}",
+			exclusionBlocksRemoveFromActiveSuccessMessage: "#{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_REMOVE_FROM_ACTIVE_SUCCESS_MSG')}",
+			exclusionBlocksRemoveFromActiveSuccessTitle: "#{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_REMOVE_FROM_ACTIVE_SUCCESS_TITLE')}",
+			exclusionBlocksRequiredRessources: "#{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_REQUIRED_RESSOURCES_TITLE')}",
+			exclusionBlocModificationSuccessTitle: "#{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCK_MODIFICATION_SUCCESS_TITLE') }",
+			exclusionBlockModificationComplaintDeactivatedSuccessMsg: "!{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCK_MODIFICATION_COMPLAINT_DEACTIVATED_SUCCESS_MSG') }",
+			exclusionBlockModificationComplaintActivatedSuccessMsg: "!{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCK_MODIFICATION_COMPLAINT_ACTIVATED_SUCCESS_MSG') }",
+			configurationExclusionBlocksApprovedBadgeMessage: "!{__('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_APPROVED_BADGE')}",
+			configurationExclusionBlocksDeclinedBadgeMessage: "!{__('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_DECLINED_BADGE')}",
+			exclusionBlockModifiedLabel: "#{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCK_MODIFIED_LABEL') }",
+			nextStep: "#{ __('_PLACEMANAGEMENT_CREATE_NEXT_BUTTON')}",
+			toastActivatePendingPlaceSuccessMsg: "#{ __('_PLACEMANAGEMENT_CREATE_ACTIVATE_PENDING_PLACE_SUCCESS_MSG')}",
+			toastActivatePendingPlaceSuccessTitle: "#{ __('_PLACEMANAGEMENT_CREATE_ACTIVATE_PENDING_PLACE_SUCESS_TITLE')}",
+			missingStepsMessageSingular: "#{ __('_PLACEMANAGEMENT_CREATE_MISSING_STEPS_MSG_SINGULAR')}",
+			missingStepsMessagePlural: "#{ __('_PLACEMANAGEMENT_CREATE_MISSING_STEPS_MSG_PLURAL')}",
+			stepTwo: "#{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_SCHEDULE')}",
+			stepThree: "#{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_EXCLUSIONS')}",
+			stepFour: "#{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_SECTOR_ASS')}",
+			disabledNewClinicButtonTooltipMsg: "#{ __('_PLACEMANAGEMENT_CREATE_DISABLED_SAVE_BUTTON_TOOLTIP_MESSAGE')}",
+			activeNewClinicButtonTooltipMsg: "#{ __('_PLACEMANAGEMENT_CREATE_ACTIVE_SAVE_BUTTON_TOOLTIP_MESSAGE')}",
+			toastNavigationWarningMessage: "#{ __('_PLACEMANAGEMENT_NAVIGATE_MESSAGE')}",
+			toastNavigationWarningTitle: "#{ __('_PLACEMANAGEMENT_NAVIGATE_TITLE')}",
+			commonXssValidation: "#{ __('_COMMON_XSS_VALIDATION')}"
+		};
+	<!-- END PAGE LEVEL SCRIPTS -->
+	<!-- END JAVASCRIPTS -->

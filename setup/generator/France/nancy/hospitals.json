@@ -1,0 +1,163 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France",
+    "formattedAddress": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "110",
+      "111",
+      "112",
+      "113"
+    ],
+    "parentPlaces": [
+      "100"
+    ],
+    "sectorIds": [
+      100,
+      101
+    ],
+    "name": "Hôpital Nancy 101",
+    "description": "Hôpital Nancy 101",
+    "placeId": "101"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "25 Rue Lionnois, 54000 Nancy, France",
+    "formattedAddress": "25 Rue Lionnois, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "110",
+      "111",
+      "112",
+      "113"
+    ],
+    "parentPlaces": [
+      "100"
+    ],
+    "sectorIds": [
+      101
+    ],
+    "name": "Hôpital Nancy 102",
+    "description": "Hôpital Nancy 102",
+    "placeId": "102"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "29 avenue du Maréchal de Lattre, Rue Charles Welche, 54000 Nancy, France",
+    "formattedAddress": "29 avenue du Maréchal de Lattre, Rue Charles Welche, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "110",
+      "111",
+      "112",
+      "113"
+    ],
+    "parentPlaces": [
+      "100"
+    ],
+    "sectorIds": [
+      100,
+      101
+    ],
+    "name": "Hôpital Nancy 103",
+    "description": "Hôpital Nancy 103",
+    "placeId": "103"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "92 rue du maréchal Tassigny, 54000 Nancy, France",
+    "formattedAddress": "92 rue du maréchal Tassigny, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "110",
+      "111",
+      "112",
+      "113"
+    ],
+    "parentPlaces": [
+      "100"
+    ],
+    "sectorIds": [
+      100,
+      101
+    ],
+    "name": "Hôpital Nancy 104",
+    "description": "Hôpital Nancy 104",
+    "placeId": "104"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "Rue de Mon Désert, 54000 Nancy, France",
+    "formattedAddress": "Rue de Mon Désert, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "110",
+      "111",
+      "112",
+      "113"
+    ],
+    "parentPlaces": [
+      "100"
+    ],
+    "sectorIds": [
+      100,
+      101
+    ],
+    "name": "Hôpital Nancy 105",
+    "description": "Hôpital Nancy 105",
+    "placeId": "105"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "Rue du 8E Régiment d'Artillerie, 54500 Vandœuvre-lès-Nancy, France",
+    "formattedAddress": "Rue du 8E Régiment d'Artillerie, 54500 Vandœuvre-lès-Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "110",
+      "111",
+      "112",
+      "113"
+    ],
+    "parentPlaces": [
+      "100"
+    ],
+    "sectorIds": [
+      100,
+      101
+    ],
+    "name": "Hôpital Nancy 106",
+    "description": "Hôpital Nancy 106",
+    "placeId": "106"
+  }
+]

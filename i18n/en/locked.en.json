@@ -1,0 +1,6 @@
+{
+    "_LOCKED_FORM_TITLE": "Locked Account",
+    "_LOCKED_ALERT_MESSAGE_LINE1": "Your user account has been locked due to too many login errors.",
+    "_LOCKED_ALERT_MESSAGE_LINE2": "You will be automatically redirected to the <a href='%s'>Log In page</a> in",
+    "_LOCKED_ALERT_MESSAGE_LINE3": "You can also <a href='%s'>reset your password</a>."
+}

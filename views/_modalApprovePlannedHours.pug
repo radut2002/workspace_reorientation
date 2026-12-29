@@ -1,0 +1,32 @@
+.hidden
+    #approve-planned-hours-modal-content
+        //- Error messages
+        .row#approve-planned-hours-modal-date-error.hidden
+            .col-md-12
+                label.note.note-danger.full-width
+                    span.caption-subject= __('_PLACEMANAGEMENT_APPROVE_PLANNED_HOURS_MODAL_DATE_ERROR_MESSAGE')
+        //- Effective date stuff
+        .row
+            .col-md-12.form-inline
+                label.font-lg.font-blue-hoki= __('_MODALSAVEPLANNEDHOURS_DATE_EFFECTIVE_LBL')
+                .input-group.date.date-picker.date-picker-effective-date-group(style="width: 180px")
+                    input.date-picker-effective-date.form-control(type="text", size="16", readonly, name="dateEffective", value="")
+                    span.input-group-btn.date-picker-calendar-button
+                        button.btn.default(type="button")
+                            i.fa.fa-calendar
+        //- Message
+        .row
+            .col-md-12
+                h5
+                    span #{ __('_PLACEMANAGEMENT_APPROVE_PLANNED_HOURS_MODAL_EXPLANATION_TEXT_PART_1') }
+                        | &nbsp;
+                    span.bold #{ __('_PLACEMANAGEMENT_APPROVE_PLANNED_HOURS_MODAL_EXPLANATION_TEXT_PART_2') }
+                        | &nbsp;
+                    span #{ __('_PLACEMANAGEMENT_APPROVE_PLANNED_HOURS_MODAL_EXPLANATION_TEXT_PART_3') }
+        //- Warning note
+        .row
+            .col-md-12
+                label.note.note-warning.full-width= __('_PLACEMANAGEMENT_APPROVE_PLANNED_HOURS_MODAL_EXPLANATION_TEXT_WARNING')
+        .row
+            .col-md-offset-2.col-md-8
+                .margin-bottom-10 __plannedHours

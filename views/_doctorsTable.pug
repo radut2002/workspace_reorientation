@@ -1,0 +1,46 @@
+.row
+	.col-md-12
+		.portlet.light
+			.portlet-title.portlet-title-clickable
+				.caption
+					i.fa.fa-user-md.font-green-sharp
+					span.caption-subject.font-green-sharp.bold.uppercase= __('_DOCTORMANAGEMENT_TABLE_TITLE')
+				.tools
+					a#doctor-array-toggle.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+			.portlet-body
+				if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+					.row
+						.col-md-12.text-right
+							a#doctor-add-btn.btn.btn-s.green-sharp.margin-left-20.margin-bottom-10
+								i(class="fa fa-plus-circle")
+								| &nbsp;#{ __('_COMMON_ADD') }
+				table.table.table-striped.table-hover.table-bordered#doctor-management-table(data-qa="doctor-management-table-doctors-information")
+					thead
+						tr.blue-soft
+							th= __('_DOCTORMANAGEMENT_HDR_ID')
+							th.sorting= __('_DOCTORMANAGEMENT_HDR_NAME')
+							th= __('_DOCTORMANAGEMENT_HDR_ADDRESS')
+							th= __('_DOCTORMANAGEMENT_HDR_PHONE')
+							th.center-text= __('_DOCTORMANAGEMENT_HDR_STATUS')
+							th.center-text= __('_DOCTORMANAGEMENT_HDR_CONFIGURATION')
+							th.hidden active
+							th.hidden hospitalIds
+					tbody
+						each doctor, index in doctors
+							tr(id='doctor-row-' + doctor.doctorId)
+								td.doctor-table-id
+									| #{doctor.doctorId}
+								td.doctor-table-name
+									| #{doctor.name}
+								td.doctor-table-address
+									| #{doctor.address}
+								td.doctor-table-phone
+									| #{doctor.phone}
+								td.center-text.doctor-table-active(data-sort= !doctor.active ? "0" : "1")
+									| #{doctor.active}
+								td.center-text
+								td.doctor-table-active-bool.hidden
+									| #{doctor.active}
+								td.doctor-hospital-ids.hidden
+									| #{doctor.hospitalIds}
+

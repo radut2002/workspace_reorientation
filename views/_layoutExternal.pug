@@ -1,0 +1,49 @@
+doctype html
+<!--[if IE 8]>
+<html lang="en" class="ie8 no-js">
+<![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9 no-js">
+<![endif]-->
+<!--[if !IE]><!-->
+html(lang=locale class="no-js")
+    <![endif]-->
+    <!-- BEGIN HEAD -->
+    head
+        block metadata
+            include _coreMeta
+        block pageMetadata
+        <!-- BEGIN TOP PAGE SCRIPTS -->
+        block topPageScripts
+        <!-- END TOP PAGE SCRIPTS -->
+        block coreGlobalStyles
+            include _coreGlobalStyles
+        <!-- BEGIN TOP PAGE STYLES -->
+        block topPageStyles
+        <!-- END TOP PAGE STYLES -->
+        block coreThemeStyles
+            include _coreThemeStyles
+        link(rel="shortcut icon" href=getVersionedPath('/favicon.ico') type="image/x-icon")
+        block vars
+    <!-- END HEAD -->
+    <!-- BEGIN BODY -->
+    block body
+        body.login
+            <!-- BEGIN HEADER -->
+            block header
+                <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+                div.menu-toggler.sidebar-toggler
+                <!-- END SIDEBAR TOGGLER BUTTON -->
+                <!-- BEGIN LOGO -->
+                div.logo
+                    a(href="/")
+                        img(src=getVersionedPath('/images/common/reorlogibec_logo_login_' + locale + '.svg') alt="logo" width="290px" height="100px")
+                <!-- END LOGO -->
+            <!-- END HEADER -->
+            block content
+            block footer
+                include _footer
+        block coreScripts
+            include _coreScripts
+        block pageScripts
+    <!-- END BODY -->

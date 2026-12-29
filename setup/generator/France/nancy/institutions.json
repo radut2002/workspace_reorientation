@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Établissement Nancy",
+    "description": "Établissement Nancy",
+    "placeType": "ciusss",
+    "registrable": false,
+    "active": true,
+    "address": "25 Rue Lionnois, 54000 Nancy, France",
+    "formattedAddress": "25 Rue Lionnois, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "logoImage": "logo_generic.png",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106"
+    ],
+    "parentPlaces": [],
+    "licenseType": "full",
+    "locale": "fr",
+    "timezone": "Europe/Paris",
+    "placeId": "100"
+  }
+]

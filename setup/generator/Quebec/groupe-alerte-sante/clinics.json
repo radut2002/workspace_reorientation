@@ -1,0 +1,574 @@
+[
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5531f7bf1f22c960ad3d2"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "3198 Ontario St E, Montreal, Quebec H1W 1P2",
+    "formattedAddress": "3198 Ontario St E, Montreal, Quebec H1W 1P2, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "131"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 132",
+    "description": "Clinique 132",
+    "placeId": "132",
+    "addess": "1225 Rue Saint-Charles Ouest #250, Longueuil, QC J4K 0B9",
+    "formattedAddess": "1225 Rue Saint-Charles Ouest #250, Longueuil, QC J4K 0B9, Canada"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5531f7bf1f22c960ad3d2"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "780, boul Sainte-Foy, Longueuil, Quebec J4J 1Z3",
+    "formattedAddress": "780, boul Sainte-Foy, Longueuil, Quebec J4J 1Z3, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "131"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 133",
+    "description": "Clinique 133",
+    "placeId": "133"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5531f7bf1f22c960ad3d2"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "1260 Rue Sainte-Hélène, Longueuil, QC J4K 3S6",
+    "formattedAddress": "1260 Rue Sainte-Hélène, Longueuil, QC J4K 3S6, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "131"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 134",
+    "description": "Clinique 134",
+    "placeId": "134"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5531f7bf1f22c960ad3d2"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "433 Rue Sainte-Hélène, Longueuil, QC J4K 3R3",
+    "formattedAddress": "433 Rue Sainte-Hélène, Longueuil, QC J4K 3R3, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "131"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 135",
+    "description": "Clinique 135",
+    "placeId": "135"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5531f7bf1f22c960ad3d2"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "1615 Boulevard Jacques-Cartier E, Longueuil, QC J4M 2X1",
+    "formattedAddress": "1615 Boulevard Jacques-Cartier E, Longueuil, QC J4M 2X1, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "131"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 136",
+    "description": "Clinique 136",
+    "placeId": "136"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5531f7bf1f22c960ad3d2"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "50 Rue Saint-Charles Ouest Suite 200, Longueuil, QC J4H 1C6",
+    "formattedAddress": "50 Rue Saint-Charles Ouest Suite 200, Longueuil, QC J4H 1C6, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "131"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 137",
+    "description": "Clinique 137",
+    "placeId": "137"
+  }
+]

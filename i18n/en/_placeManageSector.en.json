@@ -1,0 +1,14 @@
+{
+    "_PLACEMANAGESECTOR_CONFIGURATION_ADD_SECTOR_PORTLET_TITLE": "New Sector",
+    "_PLACEMANAGESECTOR_CONFIGURATION_MODIFY_SECTOR_PORTLET_TITLE": "Configuration",
+    "_PLACEAMANAGESECTOR_NAME_HEADER": "Short Sector Name",
+    "_PLACEMANAGESECTOR_DESCRIPTION_HEADER": "Long Sector Name",
+    "_PLACEMANAGESECTOR_NAME_PLACEHOLDER":"Enter a short sector name",
+    "_PLACEMANAGESECTOR_DESCRIPTION_PLACEHOLDER":"Enter a long sector name",
+    "_PLACEMANAGESECTOR_NAME_TOO_LONG_VALIDATION": "The short sector name is too long (maximum 40 characters).",
+    "_PLACEMANAGESECTOR_DESCRIPTION_TOO_LONG_VALIDATION": "The long sector name is too long (maximum 256 characters).",
+    "_PLACEMANAGESECTOR_MANDATORY_VALIDATION": "This field is mandatory.",
+    "_PLACEMANAGESECTOR_NEW_SECTOR_SUCCESS_SAVE": "New sector &quot;%s&quot; saved successfully",
+    "_PLACEMANAGESECTOR_MODIFY_SECTOR_SUCCESS_SAVE_MESSAGE": "Sector &quot;%s&quot; was successfully updated.",
+    "_PLACEMANAGESECTOR_MODIFY_SECTOR_SUCCESS_SAVE_TITLE": "Sector updated"
+}

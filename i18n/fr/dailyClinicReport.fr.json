@@ -1,0 +1,15 @@
+{
+  "_CLINICREPORT_TITLE": "Rapport détaillé des rendez-vous",
+  "_CLINICREPORT_HEADER": "Ce rapport vous permet de fournir à l’urgence les détails de tout rendez-vous problématique, par exemple, lorsque vous devez annuler sa plage de disponibilité en raison d’un imprévu. Le personnel de l’urgence retracera les coordonnées des patients et communiquera avec eux. Ils sauront également quelle infirmière a effectué la réorientation.",
+  "_CLINICREPORT_NOTICE": "Veuillez noter que l’état des rendez-vous apparaît tel qu’il était au moment où le rapport a été généré, et peut changer en tout temps.",
+  "_CLINICREPORT_DATE": "Rendez-vous pour le <strong>%s</strong>",
+  "_CLINICREPORT_RENDEZ_VOUS_ID": "Numéro",
+  "_CLINICREPORT_TIME": "Heure",
+  "_CLINICREPORT_CONDITION": "Plainte",
+  "_CLINICREPORT_STATUS": "Statut",
+  "_CLINICREPORT_REFERRER": "Référant",
+  "_CLINICREPORT_DATE_TAKEN": "Date de prise du rendez-vous",
+  "_CLINICREPORT_NO_RENDEZ_VOUS": "Aucun rendez-vous planifié à cette date.",
+  "_CLINICREPORT_CONFIDENTIALITY_NOTICE": "Veuillez noter que les données incluses dans ce rapport demeurent strictement confidentielles et il est strictement interdit de les diffuser ou de les divulguer à des personnes non-concernées.",
+  "_CLINICREPORT_GENERATED_ON": "Généré le %s"
+}

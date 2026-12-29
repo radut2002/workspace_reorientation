@@ -1,0 +1,15 @@
+{
+  "_SELECTSPECIFIC_TITLE": "Specific criteria: %s",
+  "_SELECTSPECIFIC_SELECTED_COMPLAINT": "Selected complaint",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER": "Specific exclusion criteria:",
+  "_SELECTSPECIFIC_EXCLUSION_COVID_HEADER": "Additionnal exclusions related to COVID-19:",
+  "_SELECTSPECIFIC_CRITERIA_DO_NOT_APPLY": "These exclusion criteria do not apply to your patient?",
+  "_SELECTSPECIFIC_BOOK_APPOINTMENT": "Book an Appointment",
+  "_SELECTSPECIFIC_BOOK_COVID_AWARE_APPOINTMENT": "Book a COVID-19 Appointment",
+  "_SELECTSPECIFIC_COVID_AWARE_APPOINTMENT": "Known or Suspected COVID-19 (Click here)",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER1": "Warning, please refer to your internal hospital procedures to carefully select the patients to be redirected.",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER2": "Do not use the \"Other\" complaint if the reason for the visit is on the previous page.",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER3": "It is strongly recommended not to redirect a patient with a universal exclusion criterion or one of the following contraindications:",
+  "_SELECTSPECIFIC_CRITERIA_DO_NOT_APPLY_OTHER": "Can the patient be redirected according to your internal procedures?",
+  "_SELECTSPECIFIC_CRITERIA_CONTACT_NURSE": "To proceed and book an appointment, contact your assigned nurse or department"
+}

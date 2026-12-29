@@ -1,0 +1,239 @@
+extends _layout
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('assets/global/plugins/morris/morris.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    style.
+        div.morris-hover.morris-default-style { background-color: rgba(255, 255, 255, 0.9); }
+
+block vars
+
+block content
+    div.page-content
+        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT )
+            div.container-fluid
+                div.row
+                    div.col-md-12
+                        div.portlet.light(style="min-height: 180px; height: 100%;")
+                            div.portlet-title
+                                h3= __('_DASHBOARD_ADMIN_CONTROLS')
+                            div.portlet-body
+                                div.row
+                                    a.icon-btn.col-lg-2.col-md-2.col-sm-6.col-xs-12(href="/userManagement" style="margin-left: 15px;")
+                                        i.fa.fa-group
+                                        div
+                                            | #{ __('_COMMON_USERS') }
+                                        if (deactivatedUserCount != 0)
+                                            span.badge.badge-success #{ deactivatedUserCount }
+                                    if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT )
+                                        a.icon-btn.col-lg-2.col-md-2.col-sm-6.col-xs-12(href="/placeManagement" style="margin-left: 15px;")
+                                            i.fa.fa-bank
+                                            div
+                                                | #{ __('_COMMON_PLACES') }
+                                    if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                                        a.icon-btn.col-lg-2.col-md-2.col-sm-6.col-xs-12(href="/advancedManagement" style="margin-left: 15px;")
+                                            i.fa.fa-bar-chart-o
+                                            div
+                                                | #{ __('_COMMON_ADVANCED_STATS') }
+                                    if (user.role === roleTypes.ADMIN)
+                                        a.icon-btn.col-lg-2.col-md-2.col-sm-6.col-xs-12(href="/complaintManagement" style="margin-left: 15px;")
+                                            i.fa.fa-folder-open
+                                            div
+                                                | #{ __('_COMMON_COMPLAINTS') }
+                                    a.icon-btn.col-lg-2.col-md-2.col-sm-6.col-xs-12(href="/searchManagement" style="margin-left: 15px;")
+                                        i.fa.fa-search
+                                        div
+                                            | #{ __('_COMMON_RENDEZ_VOUS_SEARCH') }
+
+        .container-fluid
+            .row
+                if (user.role === roleTypes.ADMIN)
+                    .col-md-12
+                        .portlet.light
+                            .portlet-title
+                                .caption.caption-md
+                                    span.caption-subject.theme-font.bold.uppercase= __('_DASHBOARD_TOTAL_REFERRED_PATIENTS_TITLE')
+                            .portlet-body
+                                .row
+                                    .col-sm-6.padding-left-0.padding-right-0
+                                        .row.h3.theme-font.bold
+                                            .col-xs-5.padding-right-0.text-align-right
+                                                span#all-rdv-count 0
+                                            .col-xs-7.padding-left-0.text-align-left
+                                                span.font-grey-mint.font-size-20 &nbsp;#{ __('_DASHBOARD_PATIENTS') }
+                                        .row.h4.margin-top-5.margin-bottom-0
+                                            .col-xs-5.padding-right-0.text-align-right
+                                                span#all-clinics-rdv-count.font-blue-hoki.bold 0
+                                            .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_PARTNER_RDV_COUNT') }
+                                        .row.h4.margin-top-5.margin-bottom-0
+                                            .col-xs-5.padding-right-0.text-align-right
+                                                span#all-external-rdv-count.font-blue-hoki.bold 0
+                                            .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_EXTERNAL_RDV_COUNT') }
+                                        if (reorPartnerDoctorsMode)
+                                            .row.h4.margin-top-5.margin-bottom-0
+                                                .col-xs-5.padding-right-0.text-align-right
+                                                    span#all-pp-rdv-count.font-blue-hoki.bold 0
+                                                .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                    span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_PROFESSIONAL_PARTNER_RDV_COUNT') }
+                else
+                    .col-md-6#all-container
+                        .portlet.light
+                            .portlet-title
+                                .caption.caption-md
+                                    span.caption-subject.theme-font.bold.uppercase= __('_DASHBOARD_TOTAL_REFERRED_PATIENTS_TITLE')
+                            .portlet-body
+                                .row
+                                    .col-sm-6.padding-left-0.padding-right-0
+                                        .row.h3.theme-font.bold
+                                            .col-xs-5.padding-right-0.text-align-right
+                                                span#all-rdv-count 0
+                                            .col-xs-7.padding-left-0.text-align-left
+                                                span.font-grey-mint.font-size-20 &nbsp;#{ __('_DASHBOARD_PATIENTS') }
+                                        .row.h4.margin-top-5.margin-bottom-0
+                                            .col-xs-5.padding-right-0.text-align-right
+                                                span#all-clinics-rdv-count.font-blue-hoki.bold 0
+                                            .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_PARTNER_RDV_COUNT') }
+                                        .row.h4.margin-top-5.margin-bottom-0
+                                            .col-xs-5.padding-right-0.text-align-right
+                                                span#all-external-rdv-count.font-blue-hoki.bold 0
+                                            .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_EXTERNAL_RDV_COUNT') }
+                                        if (reorPartnerDoctorsMode)
+                                            .row.h4.margin-top-5.margin-bottom-0
+                                                .col-xs-5.padding-right-0.text-align-right
+                                                    span#all-pp-rdv-count.font-blue-hoki.bold 0
+                                                .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                    span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_PROFESSIONAL_PARTNER_RDV_COUNT') }
+                    .col-md-6#cisss-container
+                        .portlet.light
+                            .portlet-title
+                                .caption.caption-md
+                                    span.caption-subject.theme-font.bold.uppercase= __('_DASHBOARD_PATIENTS_REFERRED_FOR_TITLE', rootPlace.description)
+                            .portlet-body
+                                    .row
+                                        .col-sm-6.padding-left-0.padding-right-0
+                                            .row.h3.theme-font.bold
+                                                .col-xs-5.padding-right-0.text-align-right
+                                                    span#ciusss-rdv-count 0
+                                                .col-xs-7.padding-left-0.text-align-left
+                                                    span.font-grey-mint.font-size-20 &nbsp;#{ __('_DASHBOARD_PATIENTS') }
+                                            .row.h4.margin-top-5.margin-bottom-0
+                                                .col-xs-5.padding-right-0.text-align-right
+                                                    span#ciusss-clinics-rdv-count.font-blue-hoki.bold 0
+                                                .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                    span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_PARTNER_RDV_COUNT') }
+                                            .row.h4.margin-top-5.margin-bottom-0
+                                                .col-xs-5.padding-right-0.text-align-right
+                                                    span#ciusss-external-rdv-count.font-blue-hoki.bold 0
+                                                .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                    span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_EXTERNAL_RDV_COUNT') }
+                                            if (reorPartnerDoctorsMode)
+                                                .row.h4.margin-top-5.margin-bottom-0
+                                                    .col-xs-5.padding-right-0.text-align-right
+                                                        span#ciusss-pp-rdv-count.font-blue-hoki.bold 0
+                                                    .col-xs-7.padding-left-0.padding-right-0.text-align-left
+                                                        span.font-grey-mint.font-size-14 &nbsp;#{ __('_DASHBAORD_PROFESSIONAL_PARTNER_RDV_COUNT') }                                                
+        div.container-fluid(style="margin-top: 15px;")
+            div.row
+                div.col-md-12
+                    div.portlet.light
+                        div.portlet-title
+                            div.caption.caption-md
+                                i.icon-bar-chart.theme-font
+                                span.caption-subject.theme-font.bold.uppercase= __('_DASHBOARD_REFERRED_PATIENTS_TITLE')
+                                h5
+                                    | #{ __('_DASHBOARD_GENERAL_STATS') } (#{ __('_DASHBOARD_FROM') }&nbsp;
+                                    span#stats-date-from
+                                    | &nbsp;#{ __('_DASHBOARD_TO')}&nbsp;
+                                    span#stats-date-to
+                                    | )
+                        div.portlet-body
+                            .row.margin-bottom-20
+                                .col-md-12
+                                    .actions
+                                        span.font-lg(style="vertical-align:middle;")= __('_DASHBAORD_PERIOD_LABEL')
+                                        .btn-group.btn-group-devided
+                                            a.btn.btn-transparent.grey-salsa.btn-circle.btn-sm.active#display-current-week-stats
+                                                | #{ __('_DASHBOARD_CURRENT_WEEK') }
+                                            a.btn.btn-transparent.grey-salsa.btn-circle.btn-sm#display-current-month-stats
+                                                | #{ __('_DASHBOARD_CURRENT_MONTH') }
+                                            a.btn.btn-transparent.grey-salsa.btn-circle.btn-sm#display-last-month-stats
+                                                | #{ __('_DASHBOARD_LAST_MONTH') }
+                                            a.btn.btn-transparent.grey-salsa.btn-circle.btn-sm#display-last-12-months-stats
+                                                | #{ __('_ADVMANAGEMENT_BTN_DATE_FILTER_LAST_YEAR') }
+                            .row
+                                .col-md-12
+                                    - var i = 0;
+                                    while (i < sectors.length + 1)
+                                        .row.list-separated
+                                            - for(var c = 0; i < sectors.length + 1 && c < 4; i++, c++)
+                                                if (i < sectors.length)
+                                                    - var sector = sectors[i]
+                                                    - var colorValues = colors[i % colors.length].values
+                                                    .col-md-3.col-sm3.col-xs-6
+                                                        span.font-md.font-underline.font-grey-mint
+                                                            | !{ sector.name }
+                                                        each clinic, j in sector.clinics
+                                                            div
+                                                                .font-grey-mint.font-sm
+                                                                    | !{ clinic.name }
+                                                                .uppercase.font-hg(style='color:' + colorValues[j % colorValues.length] + ';')
+                                                                    span.clinic-rdv-count(id='clinic-' + clinic.placeId + '-rdv-count') &mdash;
+                                                                    | &nbsp;#{ __('_DASHBOARD_PATIENT_S') }
+                                                else
+                                                    .col-md-3.col-sm3.col-xs-6
+                                                        span.font-md.font-underline.font-grey-mint
+                                                            | #{ __('_DASHBOARD_TOTAL') }
+                                                        .uppercase.font-hg
+                                                            span#total-rdv-count &mdash;
+                                                            | &nbsp;#{ __('_DASHBOARD_PATIENT_S') }
+                                    div.portlet-body-morris-fit.morris-chart#year-chart(style="height: 580px; margin-top: 50px; display: none;")
+                                    div.portlet-body-morris-fit.morris-chart#lastMonth-chart(style="height: 580px; margin-top: 50px;")
+                                    div.portlet-body-morris-fit.morris-chart#month-chart(style="height: 580px; margin-top: 50px;")
+                                    div.portlet-body-morris-fit.morris-chart#week-chart(style="height: 580px; margin-top: 50px;")
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+    script(src=getVersionedPath('/assets/global/plugins/morris/morris.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/morris/raphael-min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery.sparkline.min.js'))
+    script(src=getVersionedPath('/assets/other/countUp/countUp.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+    - var clinicIds = [];
+    - var clinicNames = [];
+    - var clinicColors = [];
+    each sector, i in sectors
+        - var colorValues = colors[i % colors.length].values
+        each clinic, j in sector.clinics
+            - clinicIds.push(clinic.placeId)
+            - clinicNames.push(clinic.name)
+            - clinicColors.push(colorValues[j % colorValues.length])
+    script.
+        var __chartConfig = {
+            ykeys: [ "!{ clinicIds.join('", "') }" ],
+            labels: [ "!{ clinicNames.join('", "') }" ],
+            lineColors: [ "!{ clinicColors.join('", "') }" ]
+        };
+        var __userRole = "#{ user.role }";
+        var __isInPartnerMode = #{ reorPartnerDoctorsMode };
+        var __i18n = {
+            locale: "#{ locale }",
+            communicationError: "#{ __('_DASHBOARD_COMMUNICATION_ERROR') }",
+            unableToFetchStats: "#{ __('_DASHBOARD_UNABLE_TO_FETCH_STATS') }",
+            unableToFetchGraph: "#{ __('_DASHBOARD_UNABLE_TO_FETCH_GRAPH') }",
+            unableToFetchTotals: "#{ __('_DASHBOARD_UNABLE_TO_FETCH_TOTALS') }",
+            errorTitle: "#{ __('_COMMON_ERROR') }"
+        };
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/services/statsService.js'))
+    script(src=getVersionedPath('/scripts/dashboardController.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

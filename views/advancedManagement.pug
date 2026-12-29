@@ -1,0 +1,703 @@
+extends _layout
+
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/icheck/skins/all.css'))
+block vars
+
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    .page-container
+        <!-- BEGIN PAGE HEAD -->
+        .page-head
+            .container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                .page-title
+                    h1= __('_ADVMANAGEMENT_PAGE_TITLE')
+                    small= __('_ADVMANAGEMENT_SUB_TITLE')
+                <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        .page-content
+            .container-fluid
+                <!-- BEGIN PAGE CONTENT INNER -->
+                .row
+                    .col-md-12
+                        .portlet.light
+                            .portlet-title.portlet-title-clickable
+                                .caption
+                                    i.fa.fa-search.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase= __('_ADVMANAGEMENT_SEARCH_PANEL_TITLE')
+                                .tools
+                                    a.collapse.toggle(href="javascript:;" data-original-title="" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                            .portlet-body
+                                form.advanced-search-form(action="javascript:void(0);" method="post")
+                                    if error
+                                        .alert.alert-danger.display-hide(style="display: block;")
+                                            button.close(data-close="alert")
+                                            span= error
+                                    <!-- BEGIN STATS TYPES -->
+                                    .row
+                                        .col-md-12
+                                            .portlet.box.blue-hoki
+                                                .portlet-title.portlet-title-clickable
+                                                    .caption.caption-md
+                                                        i.icon-bar-chart
+                                                        span=__('_ADVMANAGEMENT_STATS_TYPES_PANEL_TITLE')
+                                                        span#stat-type-badge.label.label-default.label-badge.hidden
+                                                            i.fa.fa-hand-o-right
+                                                            | &nbsp;
+                                                            span #{ __('_ADVMANAGEMENT_STATS_REDIRECTIONS') }
+                                                    .tools
+                                                        a#stats-type-panel-toggle.toggle.collapse(href="javascript:;" data-original-title="" title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                                                .portlet-body#stats-type-panel-body
+                                                    .row
+                                                        .col-xl-2.col-lg-2.col-xs-6
+                                                            a#stat-type-button-redirection.stat-type-button.icon-btn.full-width(href="javascript:;")
+                                                                i.fa.fa-hand-o-right
+                                                                div #{ __('_ADVMANAGEMENT_STATS_REDIRECTIONS') }
+                                                        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.PROFILSTATISTICS)
+                                                            .col-xl-2.col-lg-2.col-xs-6
+                                                                a#stat-type-button-user.stat-type-button.icon-btn.full-width(href="javascript:;")
+                                                                    i.fa.fa-group
+                                                                    div #{ __('_ADVMANAGEMENT_STATS_USERS') }
+                                                        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.PROFILSTATISTICS)
+                                                            .col-xl-2.col-lg-2.col-xs-6
+                                                                a#stat-type-button-complaint.stat-type-button.icon-btn.full-width(href="javascript:;")
+                                                                    i.fa.fa-stethoscope
+                                                                    div #{ __('_ADVMANAGEMENT_STATS_COMPLAINTS') }
+                                                        .col-xl-2.col-lg-2.col-xs-6
+                                                            a#stat-type-button-punctuals.stat-type-button.icon-btn.full-width(href="javascript:;")
+                                                                i.fa.fa-calendar-minus-o
+                                                                div #{ __('_ADVMANAGEMENT_STATS_PUNCTUALS_LABEL') }
+                                                        if (reorPartnerDoctorsMode && (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.PROFILSTATISTICS))
+                                                            .col-xl-2.col-lg-2.col-xs-6
+                                                                a#stat-type-button-partner-health.stat-type-button.icon-btn.full-width(href="javascript:;")
+                                                                    i.fa.fa-user-md
+                                                                    div #{ __('_ADVMANAGEMENT_STATS_PARTNER_HEALTH_PROFESSIONAL_LABEL') }
+                                    <!-- BEGIN SPECIFIC CRITERIAS -->
+                                    .row
+                                        .col-md-12
+                                            .portlet.box.blue-hoki#specific-criteria-whole-portlet.hidden
+                                                .portlet-title.portlet-title-clickable
+                                                    .caption.caption-md
+                                                        i.fa.fa-cogs
+                                                        span= __('_ADVMANAGEMENT_SPECIFIC_CRITERIA_PANEL_TITLE')
+                                                        span#specific-criteria-badge.label.label-default.label-badge
+                                                            span= __('_ADVMANAGEMENT_CASE_TYPE_ALL_BADGE_LABEL')
+                                                        if (user.role !== roleTypes.GESTIONNAIRECLINIC)
+                                                            span#appointment-destination-badge.label.label-default.label-badge
+                                                                span= __('_ADVMANAGEMENT_PARTNER_CLINIC_BADGE')
+                                                    .tools
+                                                        a#specific-criteria-panel-toggle.toggle.expand(href="javascript:;" data-original-title="" title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                                                .portlet-body.portlet-collapsed(style="display: none;")
+                                                    .row
+                                                        .col-md-12
+                                                            #specific-criteria-case-type-row
+                                                                h3.font-blue-hoki=__('_ADVMANAGEMENT_SPECIFIC_CRITERIA_SUB_TITLE')
+                                                                .form-horizontal
+                                                                    .form-group
+                                                                        .row
+                                                                            .col-md-12
+                                                                                label.col-md-3.control-label.font-lg.font-blue-hoki(for='case-type-stats-select')=__('_ADVMANAGEMENT_LBL_CASE_TYPE')
+                                                                                .col-md-6
+                                                                                    select#case-type-stats-select.form-control(name="caseTypeStats" style="margin-top:5px")
+                                                                                        option(value=caseTypes.ALL).selected= __('_ADVMANAGEMENT_CASE_TYPE_ALL')
+                                                                                        option(value=caseTypes.REGULAR)= __('_ADVMANAGEMENT_CASE_TYPE_REGULAR')
+                                                                                        option(value=caseTypes.COVID19)= __('_ADVMANAGEMENT_CASE_TYPE_COVID_19')
+                                                            if (user.role !== roleTypes.GESTIONNAIRECLINIC)
+                                                                #specific-criteria-destination-row
+                                                                    h3.font-blue-hoki=__('_ADVMANAGEMENT_SPECIFIC_CRITERIA_EXTERNAL_SUB_TITLE')
+                                                                    .form-horizontal
+                                                                        .form-group
+                                                                            .row
+                                                                                .col-md-12
+                                                                                    label.col-md-3.control-label.font-lg.font-blue-hoki(for='case-type-stats-select')=__('_ADVMANAGEMENT_LBL_APPOINTMENT_DESTINATION')
+                                                                                    .col-md-6
+                                                                                        select#appointment-destination-stats-select.form-control(name="appointmentDestinationStats" style="margin-top:5px")
+                                                                                            option(value=apptDestination.PARTNER_CLINICS).selected= __('_ADVMANAGEMENT_APPT_DESTINATION_PARTNER_CLINIC')
+                                                                                            option#appt-destination-external-system-option-label(value=apptDestination.EXTERNAL_SYSTEM)
+                                                                                                if (reorPartnerDoctorsMode)
+                                                                                                    | #{__('_ADVMANAGEMENT_APPT_DESTINATION_EXTERNAL_SYSTEM_AND_PROFESSIONAL_PARTNER')}
+                                                                                                else 
+                                                                                                    | #{__('_ADVMANAGEMENT_APPT_DESTINATION_EXTERNAL_SYSTEM')}
+                                                    .row
+                                                        .col-md-12
+                                                            .text-right
+                                                                button#specific-criteria-panel-next-button.btn.btn-transparent.green-haze(data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_ADVMANAGEMENT_TOOLTIP_NEXT') )
+                                                                    | #{ __('_ADVMANAGEMENT_BTN_NEXT') }
+                                                                    | &nbsp;
+                                                                    i.fa.fa-level-down
+                                    <!-- BEGIN DATE -->
+                                    .row
+                                        .col-md-12
+                                            .portlet.box.blue-hoki#date-whole-portlet.hidden
+                                                .portlet-title.portlet-title-clickable
+                                                    .caption.caption-md
+                                                        i.fa.fa-calendar
+                                                        span=__('_ADVMANAGEMENT_DATES_PANEL_TITLE')
+                                                        span#date-from-badge.label.label-default.label-badge.hidden
+                                                            span
+                                                        span#date-to-badge.label.label-default.label-badge.hidden
+                                                            span
+                                                    .tools
+                                                        a#dates-panel-toggle.toggle.expand(href="javascript:;" data-original-title="" title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                                                .portlet-body.portlet-collapsed(style="display: none;")
+                                                    .row.margin-bottom-10.hidden#date-range-warning-schedule-modifications-message-row
+                                                        .col-md-12(style="margin-left:10px;")
+                                                            i.fa.fa-exclamation-triangle
+                                                            | &nbsp; !{__('_ADVMANAGEMENT_DATE_RANGE_WARNING_SCHEDULE_MODIFICATIONS')} &nbsp;
+                                                            i.fa.fa-exclamation-triangle
+                                                    .row.margin-bottom-10.hidden#date-range-warning-partner-professional-message-row
+                                                        .col-md-12(style="margin-left:10px;")
+                                                            i.fa.fa-exclamation-triangle
+                                                            | &nbsp; !{__('_ADVMANAGEMENT_DATE_RANGE_WARNING_PARTNER_PROFESSIONAL')} &nbsp;
+                                                            i.fa.fa-exclamation-triangle
+                                                    .row
+                                                        .col-md-12.btn-group.btn-group-devided
+                                                            button.btn.btn-transparent.stats-filter-buttons.btn-circle.btn-sm.active.margin-bottom-5.date-quick-filter(value="currentWeek" data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_ADVMANAGEMENT_BTN_DATE_FILTER_CURRENT_WEEK_TOOLTIP'))
+                                                                | #{ __('_ADVMANAGEMENT_BTN_DATE_FILTER_CURRENT_WEEK') }
+                                                            button.btn.btn-transparent.stats-filter-buttons.btn-circle.btn-sm.margin-bottom-5.date-quick-filter(value="currentMonth" data-toggle="tooltip" data-placement="bottom" title=currentMonth.charAt(0).toUpperCase() + currentMonth.slice(1))
+                                                                | #{ __('_ADVMANAGEMENT_BTN_DATE_FILTER_CURRENT_MONTH') }
+                                                            button.btn.btn-transparent.stats-filter-buttons.btn-circle.btn-sm.margin-bottom-5.date-quick-filter(value="lastMonth" data-toggle="tooltip" data-placement="bottom" title=lastMonth.charAt(0).toUpperCase() + lastMonth.slice(1))
+                                                                | #{ __('_ADVMANAGEMENT_BTN_DATE_FILTER_LAST_MONTH') }
+                                                            button.btn.btn-transparent.stats-filter-buttons.btn-circle.btn-sm.margin-bottom-5.date-quick-filter(value="lastYear")
+                                                                | #{ __('_ADVMANAGEMENT_BTN_DATE_FILTER_LAST_YEAR') }
+                                                    .row.list-separated.form-group.margin-top-30
+                                                        .col-md-5.col-sm6.col-xs-6.form-inline
+                                                            label.font-lg.font-blue-hoki(for='date-picker-from')=__('_ADVMANAGEMENT_LBL_DATE_FROM')
+                                                            #date-wrapper-from.input-group.input-medium.date.date-picker
+                                                                input#date-picker-from.form-control(type="text", size="16", readonly, name="dateFrom", value="")
+                                                                span.input-group-btn
+                                                                    button.btn.default(type="button")
+                                                                        i.fa.fa-calendar
+                                                        .col-md-4.col-sm6.col-xs-6.form-inline
+                                                            label.font-lg.font-blue-hoki(for='date-picker-to')=__('_ADVMANAGEMENT_LBL_DATE_TO')
+                                                            #date-wrapper-to.input-group.input-medium.date.date-picker
+                                                                input#date-picker-to.form-control(type="text", size="16", readonly, name="dateTo", value="")
+                                                                span.input-group-btn
+                                                                    button.btn.default(type="button")
+                                                                        i.fa.fa-calendar
+                                                    .row
+                                                        .col-md-12
+                                                            .text-right
+                                                                button#dates-panel-next-button.btn.btn-transparent.green-haze(data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_ADVMANAGEMENT_TOOLTIP_NEXT') )
+                                                                    | #{ __('_ADVMANAGEMENT_BTN_NEXT') }
+                                                                    | &nbsp;
+                                                                    i.fa.fa-level-down
+
+                                    <!-- BEGIN ETABLISSEMENTS -->
+                                    .row
+                                        .col-md-12
+                                            .portlet.box.blue-hoki#etablissements-panel.hidden
+                                                .portlet-title.portlet-title-clickable
+                                                    .caption.caption-md
+                                                        i.fa.fa-bank
+                                                        span=__('_ADVMANAGEMENT_ETABLISSEMENT_PANEL_TITLE')
+                                                        span#hospitals-institutions-badge.label.label-default.label-badge
+                                                        span#clinics-institutions-badge.label.label-default.label-badge
+                                                    .tools
+                                                        a#etablissements-panel-toggle.toggle.expand(href="javascript:;" data-original-title="" title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                                                .portlet-body.portlet-collapsed#etablissement-panel-body(style="display: none;")
+                                                    .row#nbr-clinics-warning-schedule-modifications-message-row.hidden
+                                                        .col-md-12(style="margin-left:10px;")
+                                                            i.fa.fa-exclamation-triangle
+                                                            | &nbsp; !{__('_ADVMANAGEMENT_NBR_CLINICS_WARNING_SCHEDULE_MODIFICATIONS')} &nbsp;
+                                                            i.fa.fa-exclamation-triangle
+                                                    .row.list-separated
+                                                        .col-md-3.col-sm-6.col-xs-6
+                                                            .form-group#installations-column
+                                                                label.font-lg.font-blue-hoki= __('_ADVMANAGEMENT_REFERRERS_SUB_TITLE')
+                                                                .row
+                                                                    .col-md-12
+                                                                        span= __('_ADVMANAGEMENT_LBL_CHECK_UNCHECK')
+                                                                        button.btn.btn-transparent.places-check-buttons.btn-circle.btn-sm.check-uncheck-filter(name="checkAllInstallations")
+                                                                            | #{ __('_ADVMANAGEMENT_BTN_CHECK_ALL') }
+                                                                        button.btn.btn-transparent.places-check-buttons.btn-circle.btn-sm.check-uncheck-filter(name="uncheckAllInstallations")
+                                                                            | #{ __('_ADVMANAGEMENT_BTN_UNCHECK_ALL') }
+                                                                .input-group.margin-top-10
+                                                                    .icheck-list.margin-top-20
+                                                                        each installation in installations
+                                                                            label(for = "ch_" + installation.placeId)
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" checked name="ch_" + installation.placeId)
+                                                                                | #{ installation.name }
+                                                        .col-md-9.col-sm6.col-xs-6
+                                                            .form-group#clinics-column
+                                                                label.font-lg.font-blue-hoki=__('_ADVMANAGEMENT_CLINICS_SUB_TITLE')
+                                                                .row
+                                                                    .col-md-12
+                                                                        span= __('_ADVMANAGEMENT_LBL_CHECK_UNCHECK')
+                                                                        button.btn.btn-transparent.places-check-buttons.btn-circle.btn-sm.check-uncheck-filter(name="checkAllClinics")
+                                                                            | #{ __('_ADVMANAGEMENT_BTN_CHECK_ALL') }
+                                                                        button.btn.btn-transparent.places-check-buttons.btn-circle.btn-sm.check-uncheck-filter(name="uncheckAllClinics")
+                                                                            | #{ __('_ADVMANAGEMENT_BTN_UNCHECK_ALL') }
+                                                                .row.display-flex.margin-top-10
+                                                                    each sector in sectors
+                                                                        .col-md-4.margin-top-20
+                                                                            span.font-md.font-underline.font-grey-mint
+                                                                                | #{ sector.name }
+                                                                            each clinic in sector.clinics
+                                                                                if (sector.name != '')
+                                                                                    .icheck-list.margin-top-10
+                                                                                        label(for="clinic_" + clinic.placeId)
+                                                                                            input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" checked name="clinic_" + clinic.placeId)
+                                                                                            | #{ clinic.name }
+                                                                                else
+                                                                                    label(for="clinic_" + clinic.placeId)
+                                                                                        input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" checked name="clinic_" + clinic.placeId)
+                                                                                        | #{ clinic.name }
+                                                    .row
+                                                        .col-md-12
+                                                            .text-right
+                                                                button#institutions-panel-next-button.btn.btn-transparent.green-haze(data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_ADVMANAGEMENT_TOOLTIP_NEXT') )
+                                                                    | #{ __('_ADVMANAGEMENT_BTN_NEXT') }
+                                                                    | &nbsp;
+                                                                    i.fa.fa-level-down
+                                    <!-- BEGIN STATUTS -->
+                                    .row
+                                        .col-md-12
+                                            .portlet.box.blue-hoki#status-panel.hidden
+                                                .portlet-title.portlet-title-clickable
+                                                    .caption.caption-md
+                                                        i.fa.fa-info-circle
+                                                        span=__('_ADVMANAGEMENT_STATUSES_PANEL_TITLE')
+                                                        span#status-badge.label.label-default.label-badge
+                                                    .tools
+                                                        a#status-panel-toggle.toggle.expand(href="javascript:;" data-original-title="" title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                                                .portlet-body.portlet-collapsed(style="display: none;")
+                                                    .row
+                                                        .col-md-12
+                                                            .form-group
+                                                                label.font-lg.font-blue-hoki=__('_ADVMANAGEMENT_STATUTS_SUB_TITLE')
+                                                                .row
+                                                                    .col-md-6
+                                                                        .icheck-list
+                                                                            label#status-taken-label
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="status_taken")
+                                                                                | #{ __('_COMMON_RV_STATUS_TAKEN') }
+                                                                                .advanced-status-icon.color-rdv-taken
+                                                                                    i.fa.fa-cab
+                                                                            label#status-arrived-label
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="status_arrived")
+                                                                                | #{ __('_COMMON_RV_STATUS_ARRIVED') }
+                                                                                .advanced-status-icon.color-rdv-arrived
+                                                                                    i.fa.fa-history
+                                                                            label#status-seen-label
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="status_seen")
+                                                                                | #{ __('_COMMON_RV_STATUS_SEEN') }
+                                                                                .advanced-status-icon.color-rdv-seen
+                                                                                    i.fa.fa-check
+                                                                            label#status-returned-label
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="status_returned")
+                                                                                | #{ __('_COMMON_RV_STATUS_RETURNED') }
+                                                                                .advanced-status-icon.color-rdv-returned
+                                                                                    i.fa.fa-ambulance
+                                                                    .col-md-6
+                                                                        .icheck-list
+                                                                            label#status-cancelled-label
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="status_cancelled")
+                                                                                | #{ __('_COMMON_RV_STATUS_CANCELLED') }
+                                                                                .advanced-status-icon.color-rdv-cancelled
+                                                                                    i.fa.fa-cab
+                                                                            label#status-left-label
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="status_left")
+                                                                                | #{ __('_COMMON_RV_STATUS_LEFT') }
+                                                                                .advanced-status-icon.color-rdv-left
+                                                                                    i.fa.fa-history
+                                                                            label.font-grey-cascade#status-removed-label
+                                                                                input.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="status_removed")
+                                                                                | #{ __('_COMMON_RV_STATUS_REMOVED') }
+                                                                                .advanced-status-icon.color-rdv-removed
+                                                                                    i.fa.fa-trash
+                                    .row
+                                        .col-md-12.center-text
+                                            button#advanced-search-rdv.btn.btn-lg.green-haze.hidden(title='' data-toggle="tooltip" data-placement="bottom")
+                                                i(class="fa fa-search")
+                                                |  #{ __('_ADVMANAGEMENT_BTN_SEARCH_TITLE') }
+                <!-- BEGIN Results -->
+                mixin clinicResult()
+                    each sector, i in sectors
+                        - var color = colors[i % colors.length]
+                        .col-sm-3.col-xs-6.margin-top-10.sector-section
+                            span.font-md.font-underline.margin-top-10
+                                | #{ sector.name }
+                            each clinic, j  in sector.clinics
+                                div(id='display-clinic-' + clinic.placeId)
+                                    .font-sm.font-grey-gallery.margin-top-10
+                                        | #{ clinic.name }
+                                    - var style_to_add = 'color:' + color.values[j % color.values.length] + ';'
+                                    .font-hg.bold(style=style_to_add)
+                                        span(id="result_" + clinic.placeId) -
+                                        | &nbsp;#{ __('_ADVMANAGEMENT_LBL_PATIENTS') }
+                        if ( (i + 1) % 4 === 0)
+                            .clearfix.visible-sm-block(style="display: block!important;")
+                mixin clinicScheduleModificationsResult(punctualType)
+                    each sector, i in sectors
+                        - var color = colors[i % colors.length]
+                        .col-sm-3.col-xs-6.margin-top-10.sector-section
+                            span.font-md.font-underline.margin-top-10
+                                | #{ sector.name }
+                            each clinic, j  in sector.clinics
+                                div(id='display-clinic-' + clinic.placeId + '-' + punctualType)
+                                    .font-sm.font-grey-gallery.margin-top-10
+                                        | #{ clinic.name }
+                                    - var style_to_add = 'color:' + color.values[j % color.values.length] + ';'
+                                    .font-hg.bold(style=style_to_add)
+                                        span(id="result_" + clinic.placeId + '-' + punctualType) -
+                                        if (punctualType === 'holidays')
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_LBL_HOLIDAYS') }
+                                        else if (punctualType === 'punctual-openings')
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_LBL_OPENINGS') }
+                                        else if (punctualType === 'punctual-closures')
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_LBL_CLOSURES') }
+                                        else if (punctualType === 'service')
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_SLOTS_LABEL') }
+                                        else if (punctualType === 'reor-service')
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_SLOTS_LABEL') }
+
+                        if ( (i + 1) % 4 === 0)
+                            .clearfix.visible-sm-block(style="display: block!important;")
+
+                .row
+                    .col-md-12
+                        .portlet.light#big-result-panel.hidden
+                            .portlet-title.portlet-title-clickable
+                                .caption
+                                    i.fa.fa-bar-chart.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase=__('_ADVMANAGEMENT_RESULTS_PANEL_TITLE')
+                                .tools
+                                    a.toggle.collapse#whole-results-panel-toggle(href="javascript:;" data-original-title="" title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                            .portlet-body
+                                .row#patient-result-row
+                                    .col-md-12
+                                        .row.list-separated#punctual-total-patient-container
+                                            .col-md-6.col-xs-6
+                                                .font-hg.uppercase.pull-right
+                                                    | #{ __('_ADVMANAGEMENT_RESULTS_SUB_TITLE') }
+                                            .col-md-6.col-xs-6
+                                                .font-hg.uppercase.pull-left
+                                                    span#result-total.bold -
+                                                    | &nbsp;
+                                                    span#result-total-label
+                                        .row.list-separated#punctual-total-schedule-mods-container.hidden
+                                            .col-md-12
+                                                .font-hg.uppercase.center-text
+                                                    | #{ __('_ADVMANAGEMENT_RESULTS_SUB_TITLE') }
+                                            .col-md-12.center-text
+                                                .font-hg.uppercase
+                                                    span#result-total-mods.bold -
+                                                    | &nbsp;
+                                                    span= __('_ADVMANAGEMENT_LBL_PUNCTUALS_SUB_TITLE')
+                                            .col-md-12.center-text
+                                                .font-hg.uppercase
+                                                    span#result-total-slots.bold -
+                                                    | &nbsp;
+                                                    span= __('_ADVMANAGEMENT_SLOTS_LABEL')
+
+                                .row#clinic-result-row
+                                    .col-md-12
+                                        .portlet.box.green-haze
+                                            .portlet-title.portlet-title-clickable
+                                                .caption.caption-md
+                                                    i.fa.fa-bar-chart
+                                                    span=__('_ADVMANAGEMENT_RESULTS_BY_CLINICS_PANEL_TITLE')
+                                                .tools
+                                                    a#results-panel-toggle.toggle.expand(href="javascript:;" data-original-title title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP'))
+                                            .portlet-body.portlet-collapsed(style="display: none;")
+                                                .row#redirections-clinic-result-container
+                                                    +clinicResult()
+                                                .row#punctuals-clinic-result-container
+                                                    .col-md-12
+                                                        .tabbable-custom.teal-tab-custom
+                                                            ul.nav.nav-tabs#detailed-scehdule-mods-result-nav-tabs
+                                                                li.active
+                                                                    a(href='#punctual-closures' data-toggle="tab", aria-expanded="true" amendment="punctualClosure") #{ __('_PLACEMANAGEMENT_HOLIDAYS_LBL_CLOSURES') }
+                                                                li
+                                                                    a(href='#punctual-openings' data-toggle="tab", aria-expanded="true" amendment="punctualOpening") #{ __('_PLACEMANAGEMENT_HOLIDAYS_LBL_OPENINGS') }
+                                                                li
+                                                                    a(href='#holidays' data-toggle="tab", aria-expanded="true" data-qa="place-management-navtab-holidays" amendment="holiday") #{ __('_PLACEMANAGEMENT_HOLIDAYS_LBL_DAY') }
+                                                                li
+                                                                    a(href='#service' data-toggle="tab", aria-expanded="true" data-qa="place-management-navtab-service" amendment="service") #{ __('_ADVMANAGEMENT_SERVICE_OFFERING_LABEL') }
+                                                                li
+                                                                    a(href='#reor-service' data-toggle="tab", aria-expanded="true" data-qa="place-management-navtab-reor-service" amendment="reor-service") #{ __('_ADVMANAGEMENT_REOR_SERVICE_LABEL') }
+                                                            .tab-content(style="border-bottom:none; border-left:none; border-right:none;")
+                                                                .tab-pane.fade.active.in(id='punctual-closures')
+                                                                    .row
+                                                                        +clinicScheduleModificationsResult('punctual-closures')
+                                                                .tab-pane.fade(id='punctual-openings')
+                                                                    .row
+                                                                        +clinicScheduleModificationsResult('punctual-openings')
+                                                                .tab-pane.fade(id='holidays')
+                                                                    .row
+                                                                        +clinicScheduleModificationsResult('holidays')
+                                                                .tab-pane.fade(id='service')
+                                                                    .row.margin-top-10.margin-bottom-10
+                                                                        .col-md-12
+                                                                            i.fa.fa-info-circle
+                                                                            | &nbsp;!{ __('_ADVMANAGEMENT_SERVICE_OFFERING_EXPLANATION') }
+                                                                    .row
+                                                                        +clinicScheduleModificationsResult('service')
+                                                                .tab-pane.fade(id='reor-service')
+                                                                    .row.margin-top-10.margin-bottom-10
+                                                                        .col-md-12
+                                                                            i.fa.fa-info-circle
+                                                                            | &nbsp;!{ __('_ADVMANAGEMENT_REOR_SERVICE_EXPLANATION') }
+                                                                    .row
+                                                                        +clinicScheduleModificationsResult('reor-service')
+                                .row.hidden.center-text#group-by-buttons-row
+                                    .col-md-4.margin-bottom-25
+                                        button#group-by-day-button.group-by-button.btn.btn-lg.green-haze(data-group-by='day' title='' data-toggle="tooltip" data-placement="bottom" data-html="true")
+                                            i.fa.fa-sitemap
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_BTN_GROUP_BY_X', __('_ADVMANAGEMENT_DAY_GROUP')) }
+                                    .col-md-4.margin-bottom-25
+                                        button#group-by-week-button.group-by-button.btn.btn-lg.green-haze(data-group-by='week' title='' data-toggle="tooltip" data-placement="bottom" data-html="true")
+                                            i.fa.fa-sitemap
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_BTN_GROUP_BY_X', __('_ADVMANAGEMENT_WEEK_GROUP')) }
+                                    .col-md-4.margin-bottom-25
+                                        button#group-by-month-button.group-by-button.btn.btn-lg.green-haze(data-group-by='month')
+                                            i.fa.fa-sitemap
+                                            | &nbsp;#{ __('_ADVMANAGEMENT_BTN_GROUP_BY_X', __('_ADVMANAGEMENT_MONTH_GROUP')) }
+                                .row.center-text#appointment-list-button-row
+                                    .col-md-12.margin-bottom-25
+                                        button#appointment-list-button.group-by-button.btn.btn-lg.green-haze(data-group-by="appointmentList" data-toggle="tooltip" data-placement="bottom" data-html="true")
+                                            i.fa.fa-list
+                                            | &nbsp;#{  __('_ADVMANAGEMENT_APPOINTMENT_LIST_GROUP') }
+
+                                #detailed-tables-row.row.hidden
+                                    .col-md-12
+                                        .portlet.box.green-haze
+                                            .portlet-title.portlet-title-clickable
+                                                .caption.caption-md
+                                                    i.fa.fa-table
+                                                    span=__('_ADVMANAGEMENT_DETAILED_TABLES')
+                                                .tools
+                                                    a#detailed-tables-panel-toggle.toggle.expand(href="javascript:;" title=__('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP'))
+                                            .portlet-body.portlet-collapsed(style="display: none;")
+                                                .portlet.light
+                                                    .portlet-title
+                                                        .caption
+                                                            i.fa.fa-sitemap
+                                                            span.caption-subject.font-green-haze.bold.uppercase
+                                                                span.title= __('_ADVMANAGEMENT_RESULT_GROUPED_BY')
+                                                                | &nbsp;
+                                                                span.group-type
+                                                    .portlet-body
+                                                        .row#user-warning-message-row.hidden
+                                                            .col-md-12(style="margin-left:10px;")
+                                                                i.fa.fa-exclamation-triangle
+                                                                | &nbsp; #{__('_ADVMANAGEMENT_TABLE_USER_ADVICE')} &nbsp;
+                                                                i.fa.fa-exclamation-triangle
+
+                                                        .row#deprecated-complaint-advice-message-row.hidden
+                                                            .col-md-12(style="margin-left:10px;")
+                                                                i.fa.fa-exclamation-triangle
+                                                                | &nbsp; #{__('_ADVMANAGEMENT_TABLE_DEPRECATED_COMPLAINT_ADVICE')} &nbsp;
+                                                                i.fa.fa-exclamation-triangle
+                                                        #detailed-tables-loading.bold.hidden
+                                                            i.fa.fa-spinner.fa-pulse
+                                                        .row#detailed-punctual-tables-container
+                                                            .col-md-12
+                                                                .tabbable-custom.teal-tab-custom
+                                                                    ul.nav.nav-tabs
+                                                                        li.detailed-punctual-nav-tabs.active
+                                                                            a#detailed-punctual-closures-tab(href='#punctual-closures-table' data-toggle="tab", aria-expanded="true" amendment="punctualClosure") #{ __('_PLACEMANAGEMENT_HOLIDAYS_LBL_CLOSURES') }
+                                                                        li.detailed-punctual-nav-tabs
+                                                                            a#detailed-punctual-openings-tab(href='#punctual-openings-table' data-toggle="tab", aria-expanded="true" amendment="punctualOpening") #{ __('_PLACEMANAGEMENT_HOLIDAYS_LBL_OPENINGS') }
+                                                                        li.detailed-punctual-nav-tabs
+                                                                            a#detailed-holidays-tab(href='#holidays-table' data-toggle="tab", aria-expanded="true" amendment="holiday") #{ __('_PLACEMANAGEMENT_HOLIDAYS_LBL_DAY') }
+                                                                        li.detailed-punctual-nav-tabs
+                                                                            a#detailed-service-tab(href='#service-table' data-toggle="tab", aria-expanded="true" amendment="service") #{ __('_ADVMANAGEMENT_SERVICE_OFFERING_LABEL') }
+                                                                        li.detailed-punctual-nav-tabs
+                                                                            a#detailed-reor-service-tab(href='#reor-service-table' data-toggle="tab", aria-expanded="true" amendment="reor-service") #{ __('_ADVMANAGEMENT_REOR_SERVICE_LABEL') }
+                                                                    .tab-content(style="border-bottom:none; border-left:none; border-right:none;")
+                                                                        .tab-pane.fade.active.in(id='punctual-closures-table')
+                                                                            .detailed-punctual-tables-loading.bold.hidden
+                                                                                i.fa.fa-spinner.fa-pulse
+                                                                            #detailed-punctual-closures-table-container
+                                                                        .tab-pane.fade(id='punctual-openings-table')
+                                                                            .detailed-punctual-tables-loading.bold.hidden
+                                                                                i.fa.fa-spinner.fa-pulse
+                                                                            #detailed-punctual-openings-table-container
+                                                                        .tab-pane.fade(id='holidays-table')
+                                                                            .detailed-punctual-tables-loading.bold.hidden
+                                                                                i.fa.fa-spinner.fa-pulse
+                                                                            #detailed-holidays-table-container
+                                                                        .tab-pane.fade(id='service-table')
+                                                                            .margin-top-10.margin-bottom-10
+                                                                                i.fa.fa-info-circle
+                                                                                | &nbsp;!{ __('_ADVMANAGEMENT_SERVICE_OFFERING_EXPLANATION') }
+                                                                            .margin-bottom-20
+                                                                                | #{ __('_ADVMANAGEMENT_SERVICE_OFFERING_COLOR_EXPLANATION_1') }
+                                                                                span.color-red &nbsp;#{ __('_ADVMANAGEMENT_SERVICE_OFFERING_COLOR_EXPLANATION_2') }
+                                                                                | ,
+                                                                                span.color-orange &nbsp;#{ __('_ADVMANAGEMENT_SERVICE_OFFERING_COLOR_EXPLANATION_3') }
+                                                                                | ,
+                                                                                span.color-green &nbsp;#{ __('_ADVMANAGEMENT_SERVICE_OFFERING_COLOR_EXPLANATION_4') }
+                                                                                | .
+                                                                            .detailed-punctual-tables-loading.bold.hidden
+                                                                                i.fa.fa-spinner.fa-pulse
+                                                                            #detailed-service-table-container
+                                                                        .tab-pane.fade(id='reor-service-table')
+                                                                            .margin-top-10.margin-bottom-10
+                                                                                i.fa.fa-info-circle
+                                                                                | &nbsp;!{ __('_ADVMANAGEMENT_REOR_SERVICE_EXPLANATION') }
+                                                                            .detailed-punctual-tables-loading.bold.hidden
+                                                                                i.fa.fa-spinner.fa-pulse
+                                                                            #detailed-reor-service-table-container
+                                                        .row#detailed-tables-container
+                                                        .row.hidden#no-results-row
+                                                            .col-md-12.center-text
+                                                                span.bold.uppercase.caption(style="font-size:25px;")= __('_ADVMANAGEMENT_NO_RESULTS_FOUND')
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery.pulsate.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    if(locale !== 'en')
+        script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/i18n/' + locale + '.js'))
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/icheck/icheck.min.js'))
+
+    script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    - var clinicsMap = {};
+    each sector, i in sectors
+        each clinic, j in sector.clinics
+            - clinicsMap[clinic.placeId] = clinic.name;
+    script.
+        __preventReload = true;
+        __caseTypes = !{ JSON.stringify(caseTypes) };
+        __apptDestination = !{ JSON.stringify(apptDestination) };
+        __rdvTypes = !{ JSON.stringify(rdvTypes) };
+        __clinicsNameById = !{ JSON.stringify(clinicsMap) };
+        __userRole = !{ JSON.stringify(user.role) };
+        __roleTypes = !{ JSON.stringify(roleTypes) };
+        __isInPartnerMode = #{ reorPartnerDoctorsMode };
+        
+        var __i18n = {
+            locale: "#{ locale }",
+            shortStatuses: {
+                taken: "#{ __('_COMMON_RV_STATUS_TAKEN_SHORT') }",
+                arrived: "#{ __('_COMMON_RV_STATUS_ARRIVED_SHORT') }",
+                seen: "#{ __('_COMMON_RV_STATUS_SEEN_SHORT') }",
+                cancelled: "#{ __('_COMMON_RV_STATUS_CANCELLED_SHORT') }",
+                returned: "#{ __('_COMMON_RV_STATUS_RETURNED_SHORT') }",
+                removed: "#{ __('_COMMON_RV_STATUS_REMOVED_SHORT') }",
+                left: "#{ __('_COMMON_RV_STATUS_LEFT_SHORT') }"
+            },
+            groupType: {
+                day: "#{ __('_ADVMANAGEMENT_DAY_GROUP') }",
+                week: "#{ __('_ADVMANAGEMENT_WEEK_GROUP') }",
+                month: "#{ __('_ADVMANAGEMENT_MONTH_GROUP') }",
+                appointmentList: "#{ __('_ADVMANAGEMENT_APPOINTMENT_LIST_GROUP') }"
+            },
+            commonYes: "#{ __('_COMMON_YES') }",
+            commonNo: "#{ __('_COMMON_NO') }",
+            commonUndetermined: "#{ __('_COMMON_UNDETERMINED') }",
+            commonExport: "#{ __('_COMMON_EXPORT')}",
+            date: "#{ __('_ADVMANAGEMENT_DATE') }",
+            redirected: "#{ __('_ADVMANAGEMENT_REDIRECTED') }",
+            redirections: "#{ __('_ADVMANAGEMENT_STATS_REDIRECTIONS') }",
+            percentageLabel: "#{ __('_ADVMANAGEMENT_PERCENTAGE_LABEL') }",
+            punctualsLabel: "#{ __('_ADVMANAGEMENT_STATS_PUNCTUALS')}",
+            usersLabel: "#{ __('_ADVMANAGEMENT_STATS_USERS') }",
+            partnerProfLabel: "#{ __('_ADVMANAGEMENT_STATS_PARTNER_HEALTH_PROFESSIONAL_LABEL') }",
+            clinicLabel: "#{ __('_ADVMANAGEMENT_CLINIC_LABEL') }",
+            clinicsLabel: "#{ __('_ADVMANAGEMENT_CLINICS_LABEL') }",
+            hospitalLabel: "#{ __('_ADVMANAGEMENT_HOSPITAL_LABEL') }",
+            hospitalsLabel: "#{ __('_ADVMANAGEMENT_HOSPITALS_LABEL') }",
+            status: "#{ __('_ADVMANAGEMENT_STATUS_PANEL_TITLE') }",
+            statuses: "#{ __('_ADVMANAGEMENT_STATUSES_PANEL_TITLE') }",
+            toastTypeSucces: "#{ __('_INFO_TOAST_TYPE_SUCCESS')}",
+            toastTotalResult: "#{ __('_INFO_TOAST_TOTAL_RESULT')}",
+            searchButtonInvalidDateInterval: "#{ __('_ADVMANAGEMENT_SEARCH_BUTTON_INVALID_DATE_INTERVAL_TOOLTIP')}",
+            searchButtonDateIntervalTooLargeTooltip: "#{ __('_ADVMANAGEMENT_SEARCH_BUTTON_DATE_INTERVAL_TOO_LARGE_TOOLTIP')}",
+            searchButtonMissingHospitalTooltip: "#{ __('_ADVMANAGEMENT_SEARCH_BUTTON_MISSING_HOSPITAL_TOOLTIP')}",
+            searchButtonMissingClinicTooltip: "#{ __('_ADVMANAGEMENT_SEARCH_BUTTON_MISSING_CLINIC_TOOLTIP')}",
+            searchButtonPuntualCriteriasTooLargeTooltip: "#{ __('_ADVMANAGEMENT_SEARCH_BUTTON_CRITERIAS_TOO_LARGE_TOOLTIP')}",
+            sum: "#{ __('_ADVMANAGEMENT_SUM') }",
+            average: "#{ __('_ADVMANAGEMENT_AVERAGE') }",
+            searchButtonMissingStatusTooltip: "#{ __('_ADVMANAGEMENT_SEARCH_BUTTON_MISSING_STATUS_TOOLTIP')}",
+            groupByDayButtonTooltip: "!{ __('_ADVMANAGEMENT_RANGE_TOO_LARGE_TO_GROUP_BY_DAY')}",
+            groupByWeekButtonTooltip: "!{ __('_ADVMANAGEMENT_RANGE_TOO_LARGE_TO_GROUP_BY_WEEK')}",
+            groupByDayButtonOverOneMonthTooltip: "!{ __('_ADVMANAGEMENT_GROUP_BY_DAY_DATE_RANGE_OVER_ONE_MONTH_TOOLTIP_MSG')}",
+            groupByDayButtonOverThreeMonthsTooltip: "!{ __('_ADVMANAGEMENT_GROUP_BY_DAY_DATE_RANGE_OVER_THREE_MONTHS_TOOLTIP_MSG')}",
+            groupByWeekButtonOver12WeeksTooltip: "!{ __('_ADVMANAGEMENT_GROUP_BY_WEEK_DATE_RANGE_OVER_12_WEEKS_TOOLTIP_MSG')}",
+            groupByWeekButtonOver13MonthsTooltip: "!{ __('_ADVMANAGEMENT_GROUP_BY_WEEK_DATE_RANGE_OVER_13_MONTHS_TOOLTIP_MSG')}",
+            leftStatusTooltip: "#{ __('_COMMON_RV_STATUS_LEFT_TOOLTIP') }",
+            removedStatusTooltip: "#{ __('_COMMON_RV_STATUS_REMOVED_TOOLTIP') }",
+            redirectedColumnHeader: "#{ __('_COMMON_REDIRECTED_COLUMN_HEADER_TOOLTIP') }",
+            etablissementPanelEnabledTooltip: "#{ __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP')}",
+            tableHdrName: "#{ __('_ADVMANAGEMENT_TABLE_HDR_NAME')}",
+            tableHdrNormalizedName: "#{ __('_ADVMANAGEMENT_TABLE_NORMALIZED_NAME')}",
+            detailedTableTitle: "#{ __('_ADVMANAGEMENT_RESULT_GROUPED_BY')}",
+            detailedTableTitleUser: "#{ __('_ADVMANAGEMENT_TABLE_USER_TITLE')}",
+            detailedTableTitleComplaint: "#{ __('_ADVMANAGEMENT_TABLE_COMPLAINT_TITLE')}",
+            detailedTableScheduleModificationsTitle: "#{ __('_ADVMANAGEMENT_TABLE_SCHEDULE_MODIFICATIONS_TITLE')}",
+            tableHdrComplaint: "#{ __('_ADVMANAGEMENT_STATS_COMPLAINTS')}",
+            tableHdrComplaintNormalized: "#{ __('_ADVMANAGEMENT_STATS_COMPLAINTS_NORMALIZED')}",
+            from: "#{ __('_ADVMANAGEMENT_LBL_DATE_FROM')}",
+            to: "#{ __('_ADVMANAGEMENT_LBL_DATE_TO')}",
+            tooltipNext: "#{ __('_ADVMANAGEMENT_TOOLTIP_NEXT')}",
+            tooltipErrorDates: "#{ __('_ADVMANAGEMENT_TOOLTIP_ERROR_DATES')}",
+            tooltipErrorInstallations: "#{ __('_ADVMANAGEMENT_TOOLTIP_ERROR_INSTALLATIONS')}",
+            punctualClosuresLabel: "#{__('_PLACEMANAGEMENT_HOLIDAYS_LBL_CLOSURES')}",
+            punctualOpeningsLabel: "#{__('_PLACEMANAGEMENT_HOLIDAYS_LBL_OPENINGS')}",
+            holidaysLabel: "#{__('_PLACEMANAGEMENT_HOLIDAYS_LBL_DAY')}",
+            serviceOfferingLabel: "#{__('_ADVMANAGEMENT_SERVICE_OFFERING_LABEL')}",
+            patientsLabelSubTitle: "#{__('_ADVMANAGEMENT_PATIENTS_SUB_TITLE')}",
+            punctualsLabelSubTitle: "#{__('_ADVMANAGEMENT_LBL_PUNCTUALS_SUB_TITLE')}",
+            caseTypeAllBadgeLabel: "#{__('_ADVMANAGEMENT_CASE_TYPE_ALL_BADGE_LABEL')}",
+            caseTypeRegularBadgeLabel: "#{__('_ADVMANAGEMENT_CASE_TYPE_REGULAR_BADGE_LABEL')}",
+            caseTypeCovidBadgeLabel: "#{__('_ADVMANAGEMENT_CASE_TYPE_COVID_19_BADGE_LABEL')}",
+            partnerClinicBadge: "#{__('_ADVMANAGEMENT_PARTNER_CLINIC_BADGE')}",
+            externalSystemBadge: "#{__('_ADVMANAGEMENT_EXTERNAL_SYSTEM_BADGE')}",
+            commonAppName: "#{__('_COMMON_APP_NAME')}",
+            groupedByLabel: "#{__('_ADVMANAGEMENT_GROUPED_BY_X')}",
+            detailedStatsReferenceNumberLabel: "#{ __('_CONFIRMRDV_ERROR_LBL_REFERENCE') }",
+            detailedStatsComplaintNameLabel: "#{ __('_CLINICREPORT_CONDITION') }",
+            detailedStatsDateLabel: "#{ __('_ADVMANAGEMENT_DATE') }",
+            detailedStatsHourLabel: "#{ __('_COMMON_HDR_HOUR') }",
+            detailedStatsAppointmentStatusLabel: "#{ __('_CONFIRMRDV_ERROR_LBL_RDV_STATUS') }",
+            detailedStatsClinicNameLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLINIC_NAME_HEADER') }",
+            detailedStatsDoctorNameLabel: "#{ __('ADVMANAGEMENT_PARTNER_PROF_NAME_HEADER') }",
+            detailedStatsSuspectedCovidLabel: "#{ __('_ADVMANAGEMENT_SPECIFIC_CRITERIA_SUB_TITLE') }",
+            detailedStatsAppointmentTypeLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_HEADER') }",
+            detailedStatsAppointmentTypeRegularLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR') }",
+            detailedStatsAppointmentTypeRegularPersonalizedInstructionsLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_PERSONALIZED_INSTRUCTIONS') }",
+            detailedStatsAppointmentTypeRegularPossiblePhoneLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_POSSIBLE_PHONE') }",
+            detailedStatsAppointmentTypePhoneFollowingLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_RDV_TYPE_PHONE_AFTER_SCHEDULING') }",
+            detailedStatsAppointmentTypePhonePersonalizedInstructionsLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_PERSONALIZED_INSTRUCTIONS') }",
+            detailedStatsAppointmentTypePhoneScheduledLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AT_SCHEDULED') }",
+            detailedStatsAppointmentTypeOtherDirectivesLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_OTHER_DIRECTIVES') }",
+            detailedStatsAppointmentCreatorLabel: "#{ __('_ADVMANAGEMENT_DETAILED_STATS_RDV_TAKEN_BY_LABEL') }",
+            detailedStatsAppointmentPlaceCreatorLabel: "#{ __('_SCHEDULECLINIC_PLACE_CREATOR_HEADER_LABEL') }",
+            detailedStatsAppointmentTimeTakenLabel: "#{ __('_ADVMANAGEMENT_DETAILED_STATS_RDV_TIME_TAKEN_LABEL') }",
+            detailedStatsAppointmentTimeLabel: "#{ __('_ADVMANAGEMENT_DETAILED_STATS_RDV_TIME_LABEL') }",
+            appointmentListButtonDisabledTooltip: "!{ __('_ADVMANAGEMENT_APPOINTMENT_LIST_BUTTON_DISABLED_TOOLTIP')}",
+            apptDestinationExternalSystemSelectLabel: "#{ __('_ADVMANAGEMENT_APPT_DESTINATION_EXTERNAL_SYSTEM')}",
+            apptDestinationExternalSystemProfPartnerSelectLabel: "#{ __('_ADVMANAGEMENT_APPT_DESTINATION_EXTERNAL_SYSTEM_AND_PROFESSIONAL_PARTNER')}",
+        };
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/advancedStatsCommon.js'))
+    script(src=getVersionedPath('/scripts/advancedStatsCriteriaController.js'))
+    script(src=getVersionedPath('/scripts/advancedStatsResultController.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

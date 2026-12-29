@@ -1,0 +1,122 @@
+extends _layout
+block topPageStyles
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-editable/bootstrap-editable/css/bootstrap-editable.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/icheck/skins/all.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/other/typeahead.js-0.10.4/css/typeahead.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2-bootstrap.min.css'))
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css'))
+block vars
+
+block content
+	<!-- BEGIN PAGE CONTAINER -->
+	.page-container
+		<!-- BEGIN PAGE HEAD -->
+		.page-head
+			.container-fluid
+				<!-- BEGIN PAGE TITLE -->
+				.page-title
+					h1= __('_DOCTORMANAGEMENT_PAGE_TITLE')
+					small= __('_DOCTORMANAGEMENT_SUB_TITLE')
+				.page-toolbar
+					if (user.role === roleTypes.ADMIN)
+						a(href="#")
+							.btn-group.pull-right(style="padding-top: 15px;")
+								button#doctor-import-btn.btn.btn-lg.blue-hoki= __('_DOCTORMANAGEMENT_IMPORT_BUTTON')
+				<!-- END PAGE TITLE -->
+		<!-- END PAGE HEAD -->
+		<!-- BEGIN PAGE CONTENT -->
+		.page-content
+			.container-fluid
+				<!-- BEGIN PAGE CONTENT INNER -->
+				include _doctorsTable
+
+				include _doctorConfiguration
+
+				include _doctorImport
+
+block pageScripts
+	<!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+	<!-- BEGIN PAGE LEVEL PLUGINS -->
+	script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-editable/bootstrap-editable/js/bootstrap-editable.js'))
+	if(locale !== 'en')
+		script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/i18n/' + locale + '.js'))
+	script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+	script(src=getVersionedPath('/assets/other/typeahead.js-0.10.4/dist/typeahead.bundle.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-editable/bootstrap-editable/js/bootstrap-editable.js'))
+	script(src=getVersionedPath('https://maps.googleapis.com/maps/api/js?key=' + gmapsApiKey + '&libraries=places'))
+	script(src=getVersionedPath('/assets/other/typeahead.js-0.10.4/dist/typeahead.bundle.min.js'))
+	script(src=getVersionedPath('/assets/other/typeahead-addresspicker-0.1.4/dist/typeahead-addresspicker.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/icheck/icheck.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.full.min.js'))
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js'))
+	<!-- END PAGE LEVEL PLUGINS -->
+	<!-- BEGIN PAGE LEVEL SCRIPTS -->
+	script.
+		var __regionList;
+		var __countryRestrictions = "#{ countryRestrictions }";
+		var __userRole = "#{ user.role }";
+		var __roleTypes = !{JSON.stringify(roleTypes)};
+		var __hospitals = !{JSON.stringify(hospitals)};
+		var __max100RegEx = !{ max100RegEx };
+		var __phoneNumberRegex = !{ phoneNumber.regex };
+		var __phoneNumberMask = '#{ phoneNumber.mask }';
+		var __xssPreventionRegEx = !{ xssPreventionRegEx };
+		var __gmapsApiKey = '#{ gmapsApiKey }';
+		var __i18n = {
+			locale: "#{ locale }",
+			all: "#{ __('_COMMON_ALL')}",
+			commonExport: "#{ __('_COMMON_EXPORT')}",
+			commonPartnerHealthProfessionals: "#{ __('_COMMON_PARTNER_HEALTH_PROFESSIONALS') }",
+			editableNamePlaceHolder: "#{ __('_DOCTORMANAGEMENT_EDITABLE_NAME_PLACEHOLDER')}",
+			editableNameTooltip: "#{ __('_DOCTORMANAGEMENT_EDITABLE_NAME_TOOLTIP')}",
+			editableNameTooLongValidation: "#{ __('_DOCTORMANAGEMENT_EDITABLE_NAME_TOO_LONG_VALIDATION')}",
+			editablePhoneNumberTooltip: "#{ __('_DOCTORMANAGEMENT_EDITABLE_PHONE_NUMBER_TOOLTIP')}",
+			editablePhoneNumberPlaceHolder: "#{ __('_PLACEMANAGEMENT_EDITABLE_PHONE_NUMBER_PLACEHOLDER')}",
+			configurationBasicInfoNameSuccessUpdateMsg: "!{ __('_DOCTORMANAGEMENT_CREATE_BASIC_INFO_NAME_SUCCESS_UPDATE_MESSAGE')}",
+			configurationBasicInfoActiveStateMsg: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE')}",
+			configurationBasicInfoInactiveStateMsg: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_INACTIVE_STATE')}",
+			configurationBasicInfoActiveStatusMessage: "!{ __('_DOCTORMANAGEMENT_BASIC_INFO_ACTIVE_STATUS_MESSAGE')}",
+			configurationBasicInfoUpdatedNotificationTitle: "!{ __('_DOCTORMANAGEMENT_BASIC_INFO_UPDATED_NOTIFICATION_TITLE')}",
+			configurationBasicInfoPhoneSuccessUpdateMsg: "!{ __('_DOCTORMANAGEMENT_BASIC_INFO_PHONE_SUCCESS_UPDATE_MESSAGE')}",
+			configurationBasicInfoAddressSuccessUpdateMsg: "!{ __('_DOCTORMANAGEMENT_BASIC_INFO_ADDRESS_MESSAGE')}",
+			configurationBasicInfoHospitalStatusMessage: "!{ __('_DOCTORMANAGEMENT_BASIC_INFO_HOSPITAL_SUCCESS_UPDATE_MESSAGE')}",
+			editableMandatoryValidation: "#{ __('_PLACEMANAGEMENT_EDITABLE_MANDATORY_VALIDATION')}",
+			authPhoneNumberValidation: "#{ __('_AUTH_PHONE_NUMBER_VALIDATION')}",
+			editableDoctorAddressTooltip: "#{ __('_DOCTORMANAGEMENT_EDITABLE_ADDRESS_TOOLTIP')}",
+			doctorAddressPlaceHolder: "#{ __('_DOCTORMANAGEMENT_ADDRESS_PLACEHOLDER')}",
+			addressValidation: "#{ __('_PLACEMANAGEMENT_ADDRESS_VALIDATION')}",
+			editableHospitalPlaceholder: "#{ __('_DOCTORMANAGEMENT_EDITABLE_HOSPITAL_PLACEHOLDER')}",
+			hospitalPlaceholder: "#{ __('_DOCTORMANAGEMENT_HOSPITAL_PLACEHOLDER')}",
+			noResultsFound: "#{ __('_COMMON_NO_RESULTS_FOUND')}",
+			hospitalLabelSingular: "#{ __('_DOCTORMANAGEMENT_HDR_HOSPITAL')}",
+			hospitalLabelPlural: "#{ __('_DOCTORMANAGEMENT_HDR_HOSPITALS')}",
+			doctorStatus: "#{ __('_DOCTORMANAGEMENT_HDR_STATUS')}",
+			editableDoctorHospitalSelectTooltip: "#{ __('_DOCTORMANAGEMENT_EDITABLE_HOSPITAL_SELECT_TOOLTIP')}",
+			invalidJSONConversionMessage: "#{ __('_DOCTORMANAGEMENT_INVALID_JSON_MESSAGE')}",
+			invalidKeysMessage: "#{ __('_DOCTORMANAGEMENT_INVALID_KEYS_MESSAGE')}",
+			importDoctorsSaveMessage: "#{ __('_DOCTORMANAGEMENT_IMPORT_DOCTORS_SAVE_MESSAGE') }",
+			editableDoctorHospitalSelectTooltip: "#{ __('_DOCTORMANAGEMENT_EDITABLE_HOSPITAL_SELECT_TOOLTIP')}",
+			commonXssValidation: "#{ __('_COMMON_XSS_VALIDATION')}",
+			btnSaveDoctorSuccessMessage: "#{ __('_DOCTORMANAGEMENT_SAVE_SUCCESS_MESSAGE')}",
+			btnSaveSuccessTitle: "#{ __('_DOCTORMANAGEMENT_SAVE_SUCCESS_TITLE')}",
+			configurationButtonTooltip: "#{ __('_DOCTORMANAGEMENT_TABLE_CONFIGURATION_TOOLTIP')}"
+		}
+
+	script(src=getVersionedPath('/scripts/placesCommonController.js'))
+	script(src=getVersionedPath('/scripts/utilsPlacesCommon.js'))
+	script(src=getVersionedPath('/scripts/doctorsController.js'))
+	script(src=getVersionedPath('/scripts/doctorsConfigController.js'))
+	script(src=getVersionedPath('/scripts/doctorsImportController.js'))
+	script(src=getVersionedPath('/scripts/services/doctorService.js'))
+	script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+	script(src=getVersionedPath('/scripts/utils.js'))
+	<!--END PAGE LEVEL SCRIPTS-->
+	<!--END JAVASCRIPTS -->

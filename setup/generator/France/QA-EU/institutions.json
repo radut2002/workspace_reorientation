@@ -1,0 +1,38 @@
+[
+  {
+    "name": "CQ",
+    "description": "CQ",
+    "placeType": "ciusss",
+    "registrable": false,
+    "active": true,
+    "address": "25 Rue Lionnois, 54000 Nancy, France",
+    "formattedAddress": "25 Rue Lionnois, 54000 Nancy, France",
+    "phone": "",
+    "logoImage": "logo_generic.png",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "71",
+      "72",
+      "73",
+      "74",
+      "75",
+      "76",
+      "77",
+      "78",
+      "79",
+      "81",
+      "82"
+    ],
+    "parentPlaces": [],
+    "licenseType": "full",
+    "locale": "fr-fr",
+    "timezone": "Europe/Paris",
+    "placeId": "70",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  }
+]

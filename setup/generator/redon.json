@@ -1,0 +1,86 @@
+{
+    "name": "Redon",
+    "timezone": "Europe/Paris",
+    "locale": "fr",
+    "userDomain": "red.logibec.com",
+    "excludeRoles": [
+        "triageReadOnly"
+    ],
+    "users": [
+        {
+            "role": "gestEtablissement",
+            "nbr": 4,
+            "placeType": "ciusss"
+        },
+        {
+            "role": "gestInstallation",
+            "nbr": 2,
+            "placeType": "hospital"
+        },
+        {
+            "role": "infTriage",
+            "nbr": 4,
+            "placeType": "hospital"
+        },
+        {
+            "role": "infSearch",
+            "nbr": 1,
+            "placeType": "hospital"
+        },
+        {
+            "role": "gestClinic",
+            "nbr": 3,
+            "placeType": "clinic"
+        },
+        {
+            "role": "agtClinic",
+            "nbr": 3,
+            "placeType": "clinic"
+        }
+    ],
+    "sectors": [
+        {
+            "id": 170,
+            "name": "1",
+            "clinicIds": [
+                "172",
+                "173",
+                "174"
+            ]
+        }
+    ],
+    "institutions": [
+        {
+            "placeId": "170",
+            "address": "8 Rue Etienne Gascon, 35600 Redon",
+            "formattedAddress": "8 Rue Etienne Gascon, 35600 Redon, France"
+        }
+    ],
+    "hospitals": [
+        {
+            "placeId": "171",
+            "sectorIds": [
+                170
+            ],
+            "address": "8 Rue Etienne Gascon, 35600 Redon",
+            "formattedAddress": "8 Rue Etienne Gascon, 35600 Redon, France"
+        }
+    ],
+    "clinics": [
+        {
+            "placeId": "172",
+            "address": "6 Rue Francis Deniaud, 35600 Redon",
+            "formattedAddress": "6 Rue Francis Deniaud, 35600 Redon, France"
+        },
+        {
+            "placeId": "173",
+            "address": "1 Rue Marcel Quercia, 35600 Redon",
+            "formattedAddress": "1 Rue Marcel Quercia, 35600 Redon, France"
+        },
+        {
+            "placeId": "174",
+            "address": "14 Rue d'Anjou, 35600 Redon",
+            "formattedAddress": "14 Rue d'Anjou, 35600 Redon, France"
+        }
+    ]
+}

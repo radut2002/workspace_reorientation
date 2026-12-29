@@ -1,0 +1,179 @@
+extends _layout
+block topPageScripts
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css'))
+block vars
+block content
+    .page-content
+        .container-fluid
+            .row
+                .col-md-12
+                    .portlet.light(style="min-height: 180px; height: 100%;")
+                        .portlet-title
+                            h2
+                                i.fa.fa-user-md.font-green-haze.font-lg
+                                span.font-green-haze.bold(data-qa='confirmRDV-portlet-title-label') &nbsp;#{ __('_CONFIRMRDV_TITLE') }
+                                input#rdv-time(type="hidden" value=(foundRdvInfo.rdvTime) ? foundRdvInfo.rdvTime.toISOString():null)
+                        .portlet-body
+                            .row
+                                .col-md-6
+                                    br
+                                    br
+                                    br
+                                    br
+                                    h4.bold= __('_CONFIRMRDV_LBL_DETAIL')
+                                    .note.note-success#confirmNote
+                                        if (foundRdvInfo.idClinic != null || foundRdvInfo.hasExternalAppointmentDateTime)
+                                            h3.text-center
+                                                | #{ __('_CONFIRMRDV_LBL_DATE') }
+                                                span#rdv-date-display.bold(data-qa='confirmRDV-details-label-date')
+                                            br
+                                            h3.text-center
+                                                | #{ __('_CONFIRMRDV_LBL_HOUR') }
+                                                span#rdv-time-display.bold(data-qa='confirmRDV-details-label-hour')
+                                            br
+                                        h3.text-center
+                                            | #{ __('_CONFIRMRDV_LBL_COMPLAINT') }
+                                        h3#rdvComplaint.bold.text-center(data-qa='confirmRDV-details-label-clinical-condition')  #{foundRdvInfo.rdvComplaint}
+                                        if (foundRdvInfo.suspectedCovid)
+                                            h4#suspected-covid-msg.custom-pandemic-bg-color.bold.text-center #{ __('_CONFIRMRDV_PATIENT_COVID_MSG') }
+                                        br
+                                        h2.text-center
+                                            | #{ __('_CONFIRMRDV_LBL_REFERENCE') }
+                                        .text-center
+                                            h1#id-patient.bold.inline-block.margin-left-40(data-qa='confirmRDV-details-label-ref-number')  #{foundRdvInfo.idPatient}
+                                            button#copy-button.btn.green.margin-left-15.margin-bottom-15(data-clipboard-target='#id-patient' data-qa='button-clipboard')
+                                                i.fa.fa-clone
+                                        br
+                                        h3.text-center= __('_CONFIRMRDV_LBL_APPOINTMENT_TYPE')
+                                        if (foundRdvInfo.rdvType === rdvTypes.REGULAR)
+                                            h3.bold.text-center= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR')
+                                        else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_POSSIBLE_PHONE)
+                                            h3.bold.text-center= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_POSSIBLE_PHONE')
+                                        else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_PERSONALIZED_INSTRUCTIONS)
+                                            h3.bold.text-center= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_PERSONALIZED_INSTRUCTIONS')
+                                        else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AFTER_APPOINTMENT_IS_SCHEDULE)
+                                            .caption.text-center
+                                                i.fa.fa-phone.bigIcon &nbsp;
+                                                span.caption-subject.bold(style="font-size:24px")= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_RDV_TYPE_PHONE_AFTER_SCHEDULING')
+                                        else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AT_TIME_OF_APPOINTMENT)
+                                            .caption.text-center
+                                                i.fa.fa-phone.bigIcon &nbsp;
+                                                span.caption-subject.bold(style="font-size:24px")= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AT_SCHEDULED')
+                                        else if (foundRdvInfo.rdvType === rdvTypes.PHONE_PERSONALIZED_INSTRUCTIONS)
+                                            .caption.text-center
+                                                i.fa.fa-phone.bigIcon &nbsp;
+                                                span.caption-subject.bold(style="font-size:24px")= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_PERSONALIZED_INSTRUCTIONS')
+                                        else if (foundRdvInfo.rdvType === rdvTypes.OTHERS)
+                                            h3.bold.text-center= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_OTHER_DIRECTIVES')
+                                        if (!clinicInfo)
+                                            br
+                                            h3.bold.text-center= __('_COMMON_EXTERNAL_APPOINTMENT')
+                                        
+                                        if (clinicInfo && clinicInfo.personalizedSpecification)
+                                            br
+                                            h3.text-center= __('_CONFIRMRDV_LBL_PERSONALIZED_SPECIFICATION')
+                                            .bold.text-center
+                                                span.caption-subject.bold(style="font-size:24px") #{ clinicInfo.personalizedSpecification }
+                                .col-md-6
+                                    div
+                                        if (clinicInfo || foundRdvInfo.doctor != null)
+                                            h4.bold(data-qa='confirmRDV-clinic-label-name') #{clinicInfo ? clinicInfo.description : foundRdvInfo.doctor.name}
+                                            span(data-qa='confirmRDV-clinic-label-address') !{clinicInfo ? clinicInfo.address : foundRdvInfo.doctor.address}
+                                            br
+                                            span #{ __('_CONFIRMRDV_LBL_PHONE') } #{clinicInfo ? clinicInfo.phone : foundRdvInfo.doctor.phone}
+                                            br
+                                            div(style="max-width: 545px;")
+                                                div#map-title
+                                                    h4.bold= __('_COMMON_LBL_MAP')
+                                                    span
+                                                    i.fa.fa-qrcode.fa-2x#qr-code-icon(data-toggle='popover' data-container='#popover-container')
+                                                img#ClinicMap(src='/staticmap/' + user.lieuPratique + '/' + (clinicInfo ? clinicInfo.placeId : foundRdvInfo.doctor.doctorId) +'?language=' + locale + (clinicInfo ? '&destinationType=place' : '&destinationType=doctor'), style="width: 100%;", onerror="mapError(event, this);")
+                                                .note.note-danger.display-none#errorBox
+                                                    h3.text-center  #{ __('_CONFIRMRDV_LBL_MISSING_PLACE_ID') }
+                                            script.
+                                                function mapError(event, image) {
+                                                    var eBox = document.getElementById('errorBox').style.display = 'block';
+                                                    image.style.display = 'none';
+                                                }
+                            .row
+                                .col-md-12
+                                    div(style="border-top: 1px solid #eee; padding-top: 15px;")
+                                        h3.inline-block.spacer= __('_CONFIRMRDV_LBL_PRINT')
+                                            i.fa.fa-print.bigIcon
+                            .row
+                                .col-md-12
+                                    .btn-set#printActions
+                                        input#languageSwitch(type="checkbox" data-on-text="FR" data-off-text="EN" data-on-color="success" data-off-color="success" data-size="large" data-label-text="" checked=(rootPlaceLocale.slice(0, 2) === 'fr'))
+                                        a#print-ticket-button.btn.btn-lg.green-haze.inline-block.margin-left-10(href="javascript:;" style="")
+                                            i.fa.fa-bookmark-o
+                                            |  #{ __('_CONFIRMRDV_LBL_TICKET') }
+                            .row
+                                .col-md-12.margin-top-20
+                                    p
+                                        i.fa.fa-hand-o-right
+                                        |  #{ __('_CONFIRMRDV_INFO_MESSAGE') }
+            .row
+                .col-md-12
+                    a.btn.btn-lg.blue-hoki.inline-block.spacer(href="/select/Init")
+                        i.fa.fa-arrow-circle-left
+                        |  #{ __('_COMMON_LINK_BACK_TO_HOME') }
+
+            if (reorInstance.toUpperCase() === 'EU')
+                include _confirmationTicketEU
+            else
+                include _confirmationTicketNA
+        <!-- QR Code Popover -->
+        .hidden
+            #qr-code-popover-title
+                span.caption-subject.font-green-haze.bold.uppercase QR Code
+            #qr-code-popover-body
+                if (clinicInfo || foundRdvInfo.doctor)
+                    .row
+                        .col-xs-4
+                            img#qr-code-display.center-image(src=clinicQrCode alt='QrCode for ' + (clinicInfo ? clinicInfo.formattedAddress : foundRdvInfo.doctor.formattedAddress))
+                        .col-xs-8
+                            h4.text-center=__('_CONFIRMRDV_INFO_QRCODE')
+                .row
+                    .col-xs-12
+                        h6 #{ __('_CONFIRMRDV_LBL_QR_CODE_NOTIF') }
+
+    include _modalWarningConfirmationTicket
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    script(src=getVersionedPath('/assets/other/jQuery.print.js'))
+    script(src=getVersionedPath('/assets/other/printThis.js'))
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+    script(src=getVersionedPath('/assets/other/locale/en-ca.js'))
+    script(src=getVersionedPath('/assets/other/locale/fr-ca.js'))
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+    script(src=getVersionedPath('/assets/global/plugins/clipboardjs/clipboard.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery.pulsate.min.js'))
+
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script.
+        var __clinicInfo = "#{ JSON.stringify(clinicInfo) }";
+        var __i18n = {
+            locale: "#{ locale }",
+            specificLocale: "#{ specificLocale }",
+            commonYes: "#{ __('_COMMON_YES')}",
+            commonNo: "#{ __('_COMMON_NO')}",
+            commonWarning: "#{ __('_COMMON_WARNING')}",
+            commonBackToHome: "#{ __('_COMMON_LINK_BACK_TO_HOME')}",
+            copyTooltipDefaultMessage: "#{ __('_CONFIRMRDV_COPY_BUTTON_TOOLTIP_MESSAGE')}",
+            copyTooltipSuccessMessage: "#{ __('_CONFIRMRDV_COPY_BUTTON_TOOLTIP_SUCCESS_MESSAGE')}",
+            toastTypeTicket: "#{ __('_INFO_TOAST_TYPE_TICKET')}",
+            toastGenerateTicket: "#{ __('_INFO_TOAST_GENERATE_TICKET')}"
+        };
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/services/localStorageService.js'))
+    script(src=getVersionedPath('/scripts/confirmRdvController.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

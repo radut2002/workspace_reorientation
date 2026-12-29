@@ -1,0 +1,10 @@
+{
+    "_PLACESTATUSHELP_TITLE": "Status Guide",
+    "_STATUSHELP_HDR_DESCRIPTION": "Status Description",
+    "_STATUSHELP_HDR_ICON": "Icon",
+    "_STATUSHELP_NOT_STARTED": "Step not started",
+    "_STATUSHELP_SKIPPED": "Step skipped",
+    "_STATUSHELP_ACTIVE": "Step being edited",
+    "_STATUSHELP_WITHOUT_MODIFICATION": "Step completed without modifications",
+    "_STATUSHELP_WITH_MODIFICATION": "Step completed with modifications"
+}

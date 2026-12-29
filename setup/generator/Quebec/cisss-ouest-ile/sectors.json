@@ -1,0 +1,20 @@
+[
+  {
+    "sectorId": 30,
+    "language": {
+      "fr": {
+        "name": "Secteur 1",
+        "description": "Secteur 1"
+      },
+      "en": {
+        "name": "Sector 1",
+        "description": "Sector 1"
+      }
+    },
+    "clinicIds": [
+      "144",
+      "145",
+      "146"
+    ]
+  }
+]

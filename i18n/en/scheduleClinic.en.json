@@ -1,0 +1,22 @@
+{
+    "_SCHEDULECLINIC_TITLE": "Schedule of %s",
+    "_SCHEDULECLINIC_SUB_TITLE":"Appointment management for registered patients",
+    "_SCHEDULECLINIC_NEXT_DAY": "- - - Next Day - - -",
+    "_SCHEDULECLINIC_EMPTY_DATA": "Error - EmptyData",
+    "_SCHEDULECLINIC_CHANGE_STATUS_TITLE": "Status Change",
+    "_SCHEDULECLINIC_SELECTED_PATIENT":"Selected patient:",
+    "_SCHEDULECLINIC_APPOINTMENT_DATE":"Scheduled appointment date:",
+    "_SCHEDULECLINIC_PLACE_CREATOR_LABEL": "Origin:",
+    "_SCHEDULECLINIC_PLACE_CREATOR_HEADER_LABEL": "Origin",
+    "_SCHEDULECLINIC_PLACE_COMPLAINT_LABEL": "Complaint:",
+    "_SCHEDULECLINIC_REVERTED_RDV_STATUS": "The appointment status has been successfully reverted from \"%s\" to \"%t\".",
+    "_SCHEDULECLINIC_CONFIRMATION_REVERT_RDV_STATUS": "Do you really want to revert the appointment status from \"%current\" to \"%previous\"?",
+    "_SCHEDULECLINIC_REVERT_RDV_STATUS_TITLE": "Reverting of Appointment Status",
+    "_SCHEDULECLINIC_REVERT_RDV_STATUS_TOOLTIP": "Click to revert to previous appointment status",
+    "_SCHEDULECLINIC_APPOINTMENT_INFO_LABEL": "Appointment Information",
+    "_SCHEDULECLINIC_APPOINTMENT_HOUR_LABEL": "Appointment time",
+    "_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_TITLE": "Ongoing appointment statuses &#8212 ",
+    "_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_P1": "Please modify the status of the appointments in the following list to close each one.",
+    "_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_P2": "It is important to note whether the patient was present or not at his appointment. This step helps project monitoring and contributes to improving the redirection process for you and for patients.",
+    "_SCHEDULECLINIC_SPECIALIZED_SPECIFICATION_LABEL": "Specialized specification:"
+}

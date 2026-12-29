@@ -1,0 +1,38 @@
+#sector-configuration-panel
+	.portlet.light
+		.portlet-title
+			.caption
+				i#manage-sector-section-title-icon.fa.fa-plus.font-green-sharp
+				span.caption-subject.font-green-sharp.bold.uppercase
+					span#manage-sector-section-title
+		.portlet-body.form
+			form.sector-form(action="" method="post")
+				.row.language-header
+					.col-md-12
+						h4.bold= __('_COMMON_FRENCH')
+				.row.language-french
+					.col-md-5
+						#sector-form-name-fr.form-group.margin-bottom-15
+							label.sector-label= __('_PLACEAMANAGESECTOR_NAME_HEADER')
+							input#sector-name-fr.form-control.sector-input(type="text" name="name-fr" autocomplete="off" placeholder=__('_PLACEMANAGESECTOR_NAME_PLACEHOLDER'))
+					.col-md-7
+						#sector-form-description-fr.form-group
+							label.sector-label= __('_PLACEMANAGESECTOR_DESCRIPTION_HEADER')
+							input#sector-description-fr.form-control.sector-input(type="text" name="description-fr" autocomplete="off" placeholder=__('_PLACEMANAGESECTOR_DESCRIPTION_PLACEHOLDER'))
+				.row.language-header
+					.col-md-12
+						h4.bold= __('_COMMON_ENGLISH')
+				.row.language-english
+					.col-md-5
+						#sector-form-name-en.form-group.margin-bottom-15
+							label.sector-label= __('_PLACEAMANAGESECTOR_NAME_HEADER')
+							input#sector-name-en.form-control.sector-input(type="text" name="name-en" autocomplete="off" placeholder=__('_PLACEMANAGESECTOR_NAME_PLACEHOLDER'))
+					.col-md-7
+						#sector-form-description-en.form-group
+							label.sector-label= __('_PLACEMANAGESECTOR_DESCRIPTION_HEADER')
+							input#sector-description-en.form-control.sector-input(type="text" name="description-en" autocomplete="off" placeholder=__('_PLACEMANAGESECTOR_DESCRIPTION_PLACEHOLDER'))
+			.form-actions
+				.row
+					.col-md-12.text-right
+						button#sector-cancel-btn.btn.btn-default(type="button" data-qa="sector-button-cancel")= __('_COMMON_CANCEL')
+						button#sector-submit-btn.btn.btn-success(type="submit" data-qa="sector-button-submit")= __('_COMMON_SAVE')

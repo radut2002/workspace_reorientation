@@ -1,0 +1,123 @@
+.row
+    .col-md-12
+        if(!sectors.length)
+            - var isAddingDropDown = sectors.length
+            .portlet.light
+                if (suspectedCovid)
+                    .card-icon
+                        span.label.label-pandemic= __('_COMMON_PANDEMIC')
+                    .card-title
+                        h2=__('_SCHEDULE_NO_COVIC_CLINICS_TITLE')
+                    .card-desc
+                        h4=__('_SCHEDULE_NO_COVIC_CLINICS_MESSAGE')
+                else
+                    .card-title
+                        h2=__('_SCHEDULE_NO_CLINICS_TITLE')
+                    .card-desc
+                        h4=__('_SCHEDULE_NO_CLINICS_MESSAGE')
+                a.btn.btn-lg.blue-hoki.inline-block.spacer.margin-top-10(href="/select/Init")
+                    i.fa.fa-arrow-circle-left
+                    |  #{ __('_COMMON_LINK_BACK_TO_HOME') }
+        else
+            .tabbable-custom.teal-tab-custom
+                <!-- INSTALLATION SECTION -->
+                ul.nav.nav-tabs
+                    <!-- MAXTABS: maximum number of installation displayed as tabs, all others will appear in a drop-down menu-->
+                    - var MAXTABS_INDEX = 5
+                    - var isAddingDropDown = sectors.length > MAXTABS_INDEX + 1
+                    each sector, index in sectors
+                        if (index < MAXTABS_INDEX  || !isAddingDropDown )
+                            li(class=(index === 0 ? 'active' : ''))
+                                a(
+                                    href='#sector-' + sector.sectorId,
+                                    id='change-to-sector-' + sector.sectorId,
+                                    name='change-to-sector',
+                                    data-toggle="tab",
+                                    aria-expanded="true"
+                                ) !{ sector.name }
+                                span.badge.badge-default.schedule-sector-badge.hidden(
+                                    id='schedule-sector-badge-' + sector.sectorId
+                                ) 0
+                    if (sectors.length > MAXTABS_INDEX && isAddingDropDown)
+                        li.dropdown.pull-right.tabdrop
+                            a(href='#',data-toggle='dropdown').dropdown-toggle
+                                span(id='dropdown-toggle-sectors') #{ __('_COMMON_OTHER_SECTORS_TAB') }
+                                    b.caret
+                            ul.dropdown-menu.pull-right(role='menu', id='dropdown-menu-sectors')
+                                each sector, index in sectors
+                                    if (index >= MAXTABS_INDEX)
+                                        li(class=(index === 0 ? 'active' : ''))
+                                            a(
+                                                href='#sector-' + sector.sectorId,
+                                                id='change-to-sector-' + sector.sectorId,
+                                                name='change-to-sector',
+                                                data-toggle="tab",
+                                                aria-expanded="true"
+                                            ) !{ sector.name }
+                                            span.badge.badge-default.schedule-sector-badge.hidden(
+                                                id='schedule-sector-badge-' + sector.sectorId
+                                            ) 0
+                .tab-content
+                    each sector, index in sectors
+                        - var classes = [ 'tab-pane', 'fade' ];
+                        if (index === 0)
+                            - classes = classes.concat('in', 'active')
+                        div(id='sector-' + sector.sectorId, class=classes, name='sector')
+                            .portlet.light
+                                .portlet-title
+                                    .caption
+                                        i.fa.fa-bank.font-green-sharp
+                                        span.caption-subject.font-green-sharp.bold.uppercase &nbsp;#{ __('_COMMON_AVAILABLE_CLINICS') }
+                                        br
+                                        span.currentDate.caption-subject.font-green-sharp
+                                    .tools
+                                        span.caption-subject.pull-right.font-green-sharp(style="margin-left: 20px;")
+                                            a.help-modal.btn.default.btn-s.green-sharp(href="javascript:;")
+                                                i.fa.fa-question-circle
+                                                |  #{ __('_COMMON_BTN_HELP_STATUS') }
+                                            a.help-maps.btn.default.btn-s.green-sharp(href='javascript:;', style='margin-left: 20px;', data-target=sector.sectorId)
+                                                i.fa.fa-map-marker
+                                                |  #{ __('_COMMON_BTN_CLINICS_MAPS') }
+                                .portlet-body
+                                    table.table.table-striped.table-bordered.rdvTable.global-schedule(id='rdv-table-sector-' + sector.sectorId name='rdv-table-sector')
+                                        thead
+                                            tr.bg-blue-hoki
+                                                th.rdvHour
+                                                    h4 #{ __('_COMMON_HDR_HOUR') }
+                                                each clinic in sector.clinics
+                                                    -
+                                                        // Strips 'CNESST' from clinic names if it is a CNESST only clinic.
+                                                        var isCnesstClinic = clinic.sisterClinicType === sisterClinicTypes.cnesst;
+                                                        var clinicName =
+                                                            isCnesstClinic
+                                                                ? clinic.name.replace(/cnesst/i, '').trim()
+                                                                : clinic.name;
+                                                        var isPhoneAppointmentClinic = (clinic.appointmentType === rdvTypes.PHONE_AT_TIME_OF_APPOINTMENT || clinic.appointmentType === rdvTypes.PHONE_AFTER_APPOINTMENT_IS_SCHEDULE);
+                                                        var isOwnPatientOnlyClinic = clinic.ownPatientOnly;
+                                                        var isSupportPandemicClinic = clinic.supportPandemic;
+                                                        var isHomeClinic = clinic.supportPandemic;
+                                                        var personalizedSpec = clinic.personalizedSpecification;
+                                                    th(data-clinic-id=clinic.placeId data-clinic-description=clinic.description)
+                                                        h4.clinic-name-th(id='rdv-clinic-' + sector.sectorId + '-' + clinic.placeId class=headerClasses name='rdv-clinic-' + sector.sectorId)= clinicName
+                                                            span.clinic-exclusion-content.popovers.hidden(data-container="body" data-trigger="hover" data-placement="bottom" data-html="true"
+                                                                data-content=__('_COMMON_EXCLUDED_PATHO_MESSAGE', selectedComplaint.name) title=__('_SCHEDULE_EXCLUDED_PATHO_TITLE'))
+                                                                i.fa.fa-info-circle.exclusion-indicator
+                                                        if (isPhoneAppointmentClinic)
+                                                            span.clinic-phone-appointment #{ __('_COMMON_SCHEDULE_PHONE_APPOINTMENT_ONLY') }
+                                                            if (isOwnPatientOnlyClinic || personalizedSpec || isCnesstClinic || isSupportPandemicClinic || isHomeClinic)
+                                                                br
+                                                        if (isOwnPatientOnlyClinic)
+                                                            span.clinic-own-patient #{ __('_SCHEDULE_SUB_HDR_PATIENT_ONLY') }
+                                                            if (personalizedSpec || isCnesstClinic || isSupportPandemicClinic || isHomeClinic)
+                                                                br
+                                                        if (personalizedSpec)
+                                                            span.clinic-personalized-spec= personalizedSpec 
+                                                            if (isCnesstClinic || isSupportPandemicClinic || isHomeClinic)
+                                                                br
+                                                        if (isCnesstClinic)
+                                                            span.label.label-cnesst(data-toggle='tooltip' data-placement='bottom' title=__('_SCHEDULE_SUB_HDR_CSST_ONLY'))= __('_COMMON_CNESST')
+                                                            if (isSupportPandemicClinic || isHomeClinic)
+                                                                br
+                                                        if (reorPandemicMode && (suspectedCovid || isPandemicComplaint) && (isSupportPandemicClinic || isHomeClinic))
+                                                            span.label.label-pandemic(data-toggle='tooltip' data-placement='bottom' title=__('_SCHEDULE_SUB_HDR_PANDEMIC_ONLY'))= __('_COMMON_PANDEMIC')
+                                        tbody

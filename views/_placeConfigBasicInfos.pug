@@ -1,0 +1,123 @@
+.form-group
+    .row
+        .col-md-12
+            .row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLINIC_NAME_HEADER')
+                        span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+                    h5#clinic-name
+            .row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLINIC_DESCRIPTION_HEADER')
+                        span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+                    h5#clinic-description
+            .row
+                .col-md-12
+                    h4.margin-bottom-0= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ADDRESS_HEADER')
+                        span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+                        span &nbsp;
+                        i.fa.fa-map-o.font-size-16.tooltips.map-address-icon#address-maps-link
+                        span &nbsp;
+                        i.fa.fa-question-circle.font-size-16.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="right" data-animation="false" title=__('_PLACEMANAGEMENT_PLACE_CONFIGURATION_CLINIC_ADDRESS_TOOLTIP'))
+                    p.italic.margin-bottom-10= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ADDRESS_DETAILS')
+                    h5#clinic-address
+            .row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_PHONE_HEADER')
+                    h5#clinic-phone
+            .row
+                .col-md-8
+                    if(regions && regions.length > 0)
+                        h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REGION_HEADER')
+                            span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+                            span &nbsp;
+                            i.fa.fa-question-circle.font-size-16.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="right" data-animation="false" title=__('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REGION_MESSAGE_TOOLTIP'))
+                        h5#clinic-region
+            .row#clinic-locale-row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_LOCALE_HEADER')
+                    h5#clinic-locale
+            .row#hospital-row.hidden
+                .col-md-8
+                    .form-group
+                        h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_HOSTIPAL_HEADER')
+                            span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+                        if(user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                            if(hospitals)
+                                select#hopital-dropdown.form-control(name="hospital-dropdown")
+                                    each hospital, index in hospitals
+                                        option(value=hospital.placeId) !{ hospital.description }
+                        else
+                            h5 #{ userHospital }
+
+            .row#activation-row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVATION_STATUS_HEADER')
+                    label.font-size-16
+                        input#activation-status.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="activation-status" disabled)
+                        | #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+            .row
+                .col-md-12
+                    h4.margin-bottom-0= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_OWN_PATIENT_STATUS_HEADER')
+                        span &nbsp;
+                        i.fa.fa-question-circle.font-size-16.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="right" data-animation="false" title=__('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_OWN_PATIENT_ONLY_STATUS_TOOLTIP'))
+                    p.italic.margin-bottom-10= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_OWN_PATIENT_STATUS_DETAILS')
+                    label.font-size-16
+                        input#own-patient-status.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="own-patient-status" disabled)
+                        | #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+            .row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_SUPPORT_PANDEMIC_STATUS_HEADER')
+                        span &nbsp;
+                        i.fa.fa-question-circle.font-size-16.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="right" data-animation="false" title=__('_PLACEMANAGEMENT_PLACE_CONFIGURATION_SUPPORT_PANDEMIC_TOOLTIP'))
+                    label.font-size-16
+                        input#support-pandemic-status.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="support-pandemic-status" disabled)
+                        | #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+            .row#clinic-csst-patient-row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CSST_PATIENT_STATUS_HEADER')
+                    label.font-size-16
+                        input#csst-patient-status.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="csst-patient-status" disabled)
+                        | #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+            .row 
+                .col-md-12 
+                    h4= __('_PLACEMANAGEMENT_CONFIG_BASIC_INFO_PERSONALIZED_SPECIFICATION_TITLE')
+                    h5#clinic-personalized-spec
+            .row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_HEADER')
+                        span &nbsp;
+                        i.fa.fa-eye.font-size-16.tooltips#rdv-type-eye-button(href="javascript:;" data-toggle="tooltip" data-placement="top" data-animation="false" title=__('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_EYE_BUTTON_TOOLTIP'))
+                        span &nbsp;
+                    .row#rdv-type-confirmation-ticket-preview-row.display-none
+                        .col-md-offset-1.col-md-6
+                            .note.note-info#rdv-type-conf-ticket-preview-text
+                                #rdv-type-regular-conf-ticket-preview-text.hidden
+                                    | !{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_TICKET_PREVIEW_TEXT') }
+                                #rdv-type-regular-possible-phone-conf-ticket-preview-text.hidden
+                                    | !{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_POSSIBLE_PHONE_TICKET_PREVIEW_TEXT') }
+                                #rdv-type-phone-after-scheduling-conf-ticket-preview-text.hidden
+                                    | !{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AFTER_SCHEDULING_TICKET_PREVIEW_TEXT') }
+                                #rdv-type-phone-at-scheduled-conf-ticket-preview-text.hidden
+                                    | !{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AT_SCHEDULED_TICKET_PREVIEW_TEXT') }
+                                #rdv-type-other-directives-conf-ticket-preview-text.hidden
+                                    | !{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_OTHER_DIRECTIVES_TICKET_PREVIEW_TEXT') }
+                                #rdv-type-regular-personalized-instructions-conf-ticket-preview-text.hidden
+                                #rdv-type-phone-personalized-instructions-conf-ticket-preview-text.hidden
+                    h5#appt-type
+            .row
+                .col-md-12
+                    h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLOSURE_DELAY_HEADER')
+                        span &nbsp;
+                        i.fa.fa-question-circle.font-size-16.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="right" data-animation="false" title=__('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLOSURE_DELAY_TOOLTIP'))
+                    .row#clinic-closing-time-delay-slider-row
+                        .col-md-8
+                            input#clinic-closing-time-delay-slider
+            .row#create-clinic-row.hidden
+                .col-md-12
+                    .pull-left(style="padding-top: 15px;")
+                        button.place-reload-page-btn.btn-lg.btn.btn-default
+                            i.fa.fa-arrow-left
+                            | &nbsp; #{ __('_PLACEMANAGEMENT_RETURN_TO_PENDING_CLINIC_LIST') }
+                    .btn-group.pull-right(style="padding-top: 15px;")
+                        button#place-save-button.btn.btn-lg.green-haze= __('_PLACEMANAGEMENT_CREATE_BASIC_INFO_SAVE_BUTTON')

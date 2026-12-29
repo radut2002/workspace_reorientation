@@ -1,0 +1,65 @@
+extends _layoutExternal
+block topPageStyles
+    link(href=getVersionedPath('/assets/admin/pages/css/login.css') rel="stylesheet" type="text/css")
+    link(href=getVersionedPath('/assets/global/css/custom.css') rel="stylesheet" type="text/css")
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    .page-container
+        <!-- BEGIN PAGE HEAD -->
+        .page-head.container-fluid
+            <!-- BEGIN PAGE TITLE -->
+            .page-title
+                h1= __('_CLINICREPORT_TITLE')
+            <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        .container-fluid(style="background-color: #fff")
+            .row
+                .col-md-12
+                    <!-- BEGIN PAGE CONTENT INNER -->
+                    .note.note-info
+                        p= __('_CLINICREPORT_HEADER')
+                        p= __('_CLINICREPORT_NOTICE')
+
+                    if (appointments && appointments.length !== 0)
+                        each appointment in appointments
+                            h3=appointment.clinicDescription
+                            p!= __('_CLINICREPORT_DATE', appointment.reportDate)
+                            table.table
+                                tr
+                                    th= __('_CLINICREPORT_RENDEZ_VOUS_ID')
+                                    th= __('_CLINICREPORT_TIME')
+                                    th
+                                        | #{ __('_CLINICREPORT_CONDITION') } /
+                                        br
+                                        i= __('_CLINICREPORT_STATUS')
+                                    th
+                                        | #{ __('_CLINICREPORT_REFERRER') } /
+                                        br
+                                        i= __('_CLINICREPORT_DATE_TAKEN')
+                                each rdv in appointment.rdvs
+                                    tr
+                                        td= rdv.id
+                                        td= rdv.time
+                                        td
+                                            | #{ rdv.complaint }
+                                            if (rdv.suspectedCovid)
+                                                br
+                                                b= __('_CONFIRMRDV_PATIENT_COVID_MSG')
+                                            br
+                                            i= rdv.status
+                                        td
+                                            if (rdv.referrerLastName && rdv.referrerFirstName)
+                                                | #{ rdv.referrerFirstName } #{ rdv.referrerLastName }
+                                                br
+                                            | #{ rdv.referringInstallation }
+                                            br
+                                            i= rdv.timeTaken
+                    else
+                        h3= __('_CLINICREPORT_NO_RENDEZ_VOUS')
+
+                    .note.note-danger
+                        i= __('_CLINICREPORT_CONFIDENTIALITY_NOTICE')
+
+                    p= __('_CLINICREPORT_GENERATED_ON', generated)
+

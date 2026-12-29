@@ -1,0 +1,261 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France",
+    "formattedAddress": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-config-1",
+    "description": "CQ-for-config-1",
+    "placeId": "71",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "25 Rue Lionnois, 54000 Nancy, France",
+    "formattedAddress": "25 Rue Lionnois, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-config-2",
+    "description": "CQ-for-config-2",
+    "placeId": "72",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "29 avenue du Maréchal de Lattre, Rue Charles Welche, 54000 Nancy, France",
+    "formattedAddress": "29 avenue du Maréchal de Lattre, Rue Charles Welche, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [
+      20
+    ],
+    "name": "CQ-no-external",
+    "description": "CQ-no-external-appt",
+    "placeId": "73",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "92 rue du maréchal Tassigny, 54000 Nancy, France",
+    "formattedAddress": "92 rue du maréchal Tassigny, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [
+      20
+    ],
+    "name": "CQ-Main",
+    "description": "CQ-Main",
+    "placeId": "74",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "Rue de Mon Désert, 54000 Nancy, France",
+    "formattedAddress": "Rue de Mon Désert, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-ext-partners",
+    "description": "CQ-external-partners-appt",
+    "placeId": "75",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "Rue du 8E Régiment d'Artillerie, 54500 Vandœuvre-lès-Nancy, France",
+    "formattedAddress": "Rue du 8E Régiment d'Artillerie, 54500 Vandœuvre-lès-Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-external",
+    "description": "CQ-external-appt",
+    "placeId": "76",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "10 Av. Dr Heydenreich, 54000 Nancy, France",
+    "formattedAddress": "10 Av. Dr Heydenreich, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-exclusion",
+    "description": "CQ-exclusion-blocks",
+    "placeId": "77",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "22 Rue de Malzéville, 54000 Nancy, France",
+    "formattedAddress": "22 Rue de Malzéville, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [
+      21
+    ],
+    "name": "CQ-covid",
+    "description": "CQ-covid",
+    "placeId": "78",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "25 Rue Baron Louis, 54000 Nancy, France",
+    "formattedAddress": "25 Rue Baron Louis, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-CNESST",
+    "description": "CQ-CNESST",
+    "placeId": "79",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "65 bis Bd Lobau, 54000 Nancy, France",
+    "formattedAddress": "65 bis Bd Lobau, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-sector-list",
+    "description": "CQ-sector-list",
+    "placeId": "81",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "9 Rue Charles Welche, 54000 Nancy, France",
+    "formattedAddress": "9 Rue Charles Welche, 54000 Nancy, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "70"
+    ],
+    "sectorIds": [],
+    "name": "CQ-Sisters",
+    "description": "CQ-with-without-sister-clinics",
+    "placeId": "82",
+    "region": {
+      "countryCode": "FR",
+      "regionCode": "GES"
+    }
+  }
+]

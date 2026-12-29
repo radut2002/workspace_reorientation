@@ -1,0 +1,18 @@
+<!-- Delete user modal. -->
+.hidden
+    #delete-user-modal-title.h3.bold #{ __('_MODAL_CONFIRM_DELETE_USER_TITLE')}
+    #delete-user-modal-body
+        | #{ __('_MODAL_CONFIRM_DELETE_USER_MESSAGE')}&nbsp;
+        i.fa.fa-share.font-green-soft
+        br
+        br
+        | #{ __('_MODAL_CONFIRM_DELETE_USER_SELECTED_USERNAME')}&nbsp;
+        span.selected-user-name
+        br
+        br
+        | #{ __('_MODAL_CONFIRM_DELETE_USER_SELECTED_USEREMAIL')}&nbsp;
+        span.selected-user-email
+        br
+        br
+        #delete-user-warning-message.h5.bold #{ __('_MODAL_CONFIRM_DELETE_USER_WARNING_1')}
+        p !{ __('_MODAL_CONFIRM_DELETE_USER_WARNING_2') }

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Établissement CUISSS Est de l'Ile",
+    "description": "Établissement CUISSS Est de l'Ile",
+    "placeType": "ciusss",
+    "registrable": false,
+    "active": true,
+    "address": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4",
+    "formattedAddress": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4, Canada",
+    "phone": "555-555-5555",
+    "logoImage": "logo_generic.png",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "161",
+      "162"
+    ],
+    "parentPlaces": [],
+    "licenseType": "full",
+    "locale": "fr",
+    "timezone": "America/New_York",
+    "placeId": "160"
+  }
+]

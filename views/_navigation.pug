@@ -1,0 +1,148 @@
+<!-- BEGIN HEADER MENU -->
+div.page-header-menu
+    div.container-fluid
+        <!-- BEGIN MEGA MENU -->
+        <!-- DOC: Apply "hor-menu-light" class after the "hor-menu" class below to have a horizontal menu with white background -->
+        <!-- DOC: Remove data-hover="dropdown" and data-close-others="true" attributes below to disable the dropdown opening on mouse hover -->
+        div.hor-menu
+            ul.nav.navbar-nav
+                if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                    li(class=(requestPath === '/dashboard' ? 'active' : ''))
+                        a(href="/dashboard" data-qa="navigation-dashboard")= __('_NAVIGATION_DASHBOARD')
+
+                if (user.role === roleTypes.ADMIN)
+                    li.menu-dropdown.classic-menu-dropdown(
+                        class=(requestPath.match(/^\/select\//i) ? 'active' : '')
+                    )
+                        a(href="javascript:;" data-qa="navigation-criteria")
+                            | #{ __('_NAVIGATION_CRITERIA') }
+                            i.fa.fa-angle-down
+                        ul.dropdown-menu.pull-left
+                            li
+                                a(href="/select/Init" data-qa="navigation-global")
+                                    i.fa.fa-list
+                                    |  #{ __('_NAVIGATION_GLOBALS')}
+                            li
+                                a(href="/select/Category" data-qa="navigation-categories")
+                                    i.fa.fa-th
+                                    |  #{ __('_NAVIGATION_CATEGORIES')}
+                            li
+                                a(href="/select/Specific/503" data-qa="navigation-specific-criteria")
+                                    i.fa.fa-list-alt
+                                    |  #{ __('_NAVIGATION_SPECIFIC_CRITERIA') }
+
+                if (user.role === roleTypes.TRIAGEREADONLY || user.role === roleTypes.INFTRIAGE || user.role === roleTypes.INFSEARCH || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                    li(class=(requestPath.match(/^\/select\//i) || requestPath.match(/^\/schedule\/Global\//i) ? 'active' : ''))
+                        a(href="/select/Init" data-qa="navigation-home")= __('_NAVIGATION_HOME')
+                if (user.role === roleTypes.ADMIN || user.role === roleTypes.INFTRIAGE || user.role === roleTypes.INFSEARCH || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                    li(class=(requestPath.match(/^\/schedule\/GlobalReadOnly/i) ? 'active' : ''))
+                        a(href="/schedule/GlobalReadOnly" data-qa="navigation-schedule-read-only")= __('_NAVIGATION_READ_ONLY_SCHEDULE')
+
+                if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION)
+                    li.menu-dropdown.classic-menu-dropdown(
+                        class=(requestPath.match(/^\/.*Management/i) ? 'active' : '')
+                    )
+                        a.dropdown-toggle(href="javascript:;" data-qa="navigation-management")
+                            | #{ __('_NAVIGATION_MANAGEMENT') }
+                            i.fa.fa-angle-down
+                        ul.dropdown-menu.pull-left
+                            li
+                                a(href="/userManagement" data-qa="navigation-management-user")
+                                    i.fa.fa-group
+                                    |  #{ __('_COMMON_USERS') }
+                            li
+                                a(href="/placeManagement" data-qa="navigation-management-place")
+                                    i.fa.fa-bank
+                                    |  #{ __('_COMMON_PLACES') }
+                            if(reorPartnerDoctorsMode)
+                                li
+                                    a(href="/doctorManagement" data-qa="navigation-management-doctor")
+                                        i.fa.fa-user-md
+                                        |  #{ __('_COMMON_DOCTORS') }
+                            li
+                                a(href="/searchManagement" data-qa="navigation-management-search")
+                                    i.fa.fa-search
+                                    |  #{ __('_COMMON_RENDEZ_VOUS_SEARCH') }
+                            li
+                                a(href="/advancedManagement" data-qa="navigation-management-advanced-statistic")
+                                    i.fa.fa-bar-chart-o
+                                    |  #{ __('_COMMON_ADVANCED_STATS') }
+                            if (user.role === roleTypes.ADMIN)
+                                li
+                                    a(href="/complaintManagement" data-qa="navigation-management-complaint")
+                                        i.fa.fa-folder-open
+                                        |  #{ __('_COMMON_COMPLAINTS') }
+                if (user.role === roleTypes.PROFILSTATISTICS)
+                    li
+                        a(href="/advancedManagement" data-qa="navigation-management-advanced-statistic")
+                            i.fa.fa-bar-chart-o
+                            |  #{ __('_COMMON_ADVANCED_STATS') }
+                if (user.role === roleTypes.INFSEARCH || user.role === roleTypes.PROFILSTATISTICS)
+                    li(class=(requestPath === '/searchManagement' ? 'active' : ''))
+                        a(href="/searchManagement" data-qa="navigation-management-search")
+                            i.fa.fa-search
+                            |  #{ __('_COMMON_RENDEZ_VOUS_SEARCH') }
+                if (user.role === roleTypes.ADMIN)
+                    li.menu-dropdown.mega-menu-dropdown.mega-menu-full(
+                        class=(requestPath.match(/^\/schedule\//i) ? 'active' : '')
+                    )
+                        a(href="javascript:;" data-qa="navigation-appointment")
+                            | #{ __('_NAVIGATION_RENDEZ_VOUS') }
+                            i.fa.fa-angle-down
+                        - var nbrPerColumn = navBarClinics.length / 3
+                        ul.dropdown-menu(style="width: 1000px")
+                            li
+                                .mega-menu-content
+                                    .row
+                                        .col-md-4
+                                            ul.mega-menu-submenu
+                                                li
+                                                    a(href="/schedule/Global/503" data-qa="navigation-management-all-clinics")
+                                                        i.fa.fa-bank
+                                                        |  #{ __('_NAVIGATION_ALL_CLINICS') }
+                                                each clinic, index in navBarClinics
+                                                    if ( index >= 0 && index < nbrPerColumn -1 )
+                                                        li
+                                                            a(href="/schedule/Specific/" + clinic.placeId data-qa="navigation-management-clinic-" + clinic.placeId)
+                                                                i.fa.fa-home
+                                                                |  #{ clinic.name }
+                                        .col-md-4
+                                            ul.mega-menu-submenu
+                                                each clinic, index in navBarClinics
+                                                    if ( index >= nbrPerColumn -1  && index < (2 * nbrPerColumn) - 1)
+                                                        li
+                                                            a(href="/schedule/Specific/" + clinic.placeId data-qa="navigation-management-clinic-" + clinic.placeId)
+                                                                i.fa.fa-home
+                                                                |  #{ clinic.name }
+                                        .col-md-4
+                                            ul.mega-menu-submenu
+                                                each clinic, index in navBarClinics
+                                                    if (index >= (2 * nbrPerColumn) - 1 && index <= navBarClinics.length)
+                                                        li
+                                                            a(href="/schedule/Specific/" + clinic.placeId data-qa="navigation-management-clinic-" + clinic.placeId)
+                                                                i.fa.fa-home
+                                                                |  #{ clinic.name }
+
+
+                if (user.role === roleTypes.AGENTCLINIC || user.role === roleTypes.GESTIONNAIRECLINIC)
+                    each clinic in navBarClinics
+                        li(class=(requestPath.match(/^\/schedule\//i) ? 'active' : ''))
+                            a(href="/schedule/Specific/" + clinic.placeId data-qa="navigation-schedule-clinic")
+                                i.fa.fa-home
+                                |  #{ clinic.name }
+                    if (user.role === roleTypes.GESTIONNAIRECLINIC)
+                        li(class=(requestPath === '/placeManagement' ? 'active' : ''))
+                            a(href="/placeManagement" data-qa="navigation-management-place")
+                                i.fa.fa-bank
+                                |  #{ __('_NAVIGATION_SCHEDULE_MANAGEMENT') }
+                        li(class=(requestPath === '/userManagement' ? "active" : ""))
+                            a(href="/userManagement" data-qa="navigation-management-user")
+                                i.fa.fa-group
+                                |  #{ __('_COMMON_USERS') }
+                        li(class=(requestPath === '/advancedManagement' ? "active" : ""))
+                            a(href="/advancedManagement" data-qa="navigation-management-advanced-statistic")
+                                i.fa.fa-bar-chart-o
+                                |  #{ __('_COMMON_ADVANCED_STATS') }
+        <!-- END MEGA MENU -->
+<!-- END HEADER MENU -->
+

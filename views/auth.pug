@@ -1,0 +1,202 @@
+extends _layoutExternal
+block topPageScripts
+    script(src="https://www.google.com/recaptcha/api.js?hl=" + locale)
+block topPageStyles
+    link(href=getVersionedPath('/assets/global/css/login.min.css') rel="stylesheet" type="text/css")
+    link(href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css') rel="stylesheet" type="text/css")
+    link(href=getVersionedPath('/assets/global/plugins/select2/css/select2-bootstrap.min.css') rel="stylesheet" type="text/css")
+
+block vars
+
+block content
+    #language-container
+        if supportedLocales.length > 1
+            select#language-selector.form-control(name="language" value=locale data-qa="language-selector")
+                each supported in supportedLocales
+                    option(value=supported.code selected=(locale === supported.code) data-qa=supported.code)= supported.display
+
+    div.content
+        <!-- BEGIN LOGIN FORM -->
+        form.login-form(action="/login" method="post")
+            h3.form-title= __('_AUTH_CONNECTION_TITLE')
+            //- This alert will be displayed if there is a validation error in the login form.
+            .alert.alert-danger.display-hide
+                button.close(data-close="alert")
+                span= __('_AUTH_CONNECTION_MISSING_INFO_MESSAGE')
+            //- Display flash Messages (errors and infos)
+            if messages.error
+                .alert.alert-danger
+                    button.close(data-close="alert")
+                    span(data-qa="auth-login-message-error")= messages.error
+            if messages.info
+                .alert.alert-success
+                    button.close(data-close="alert")
+                    span(data-qa="auth-login-message-success")= messages.info
+            .form-group
+                input(type="hidden" name="_csrf", value=csrfToken)
+                input.g-do-recaptcha(type="hidden" name="isCaptchaValidation")
+                <!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+                label.control-label.visible-ie8.visible-ie9= __('_AUTH_IDENTIFIER_PLACEHOLDER')
+                input.form-control.form-control-solid.placeholder-no-fix(type="email" autocomplete="off" placeholder=__('_AUTH_IDENTIFIER_PLACEHOLDER') name="login" data-qa="auth-login-email" required)
+            .form-group
+                label.control-label.visible-ie8.visible-ie9= __('_AUTH_PASSWORD_LABEL')
+                input.form-control.form-control-solid.placeholder-no-fix(type="password" autocomplete="off" placeholder=__('_AUTH_PASSWORD_LABEL') name="pass" data-qa="auth-login-password" required)
+            .form-actions.padding-top-0
+                if(isCaptchaValidation)
+                    .row
+                        .col-md-12
+                            include _recpatchaTerms
+                .row
+                    .col-md-5
+                        if(isCaptchaValidation)
+                            button.g-recaptcha.btn.btn-success.uppercase(type="submit" data-sitekey=captchaSiteKey data-callback="onLoginSubmit" data-qa="auth-login-submit")= __('_AUTH_CONNECTION_BUTTON_TITLE')
+                        else
+                            button.btn.btn-success.uppercase(type="submit" data-qa="auth-login-submit")= __('_AUTH_CONNECTION_BUTTON_TITLE')
+                    .col-md-7.pull-right
+                        a.forget-password(href="javascript:;" id="forget-password" style="float: right;" data-qa="auth-link-forgot-password")= __('_AUTH_FORGOT_PASSWORD_LINK')
+            .create-account
+                p
+                    a.uppercase(href="javascript:;" id="register-btn" data-qa="auth-link-create-acount")= __('_AUTH_CREATE_ACCOUNT_LINK')
+        <!-- END LOGIN FORM -->
+        <!-- BEGIN FORGOT PASSWORD FORM -->
+        form.forget-form(action="/submitPassReset" method="post")
+            h3= __('_AUTH_FORGOT_PASSWORD_TITLE')
+            p= __('_AUTH_FORGOT_PASSWORD_PROMPT')
+            .form-group
+                input(type="hidden" name="_csrf", value=csrfToken)
+                input.g-do-recaptcha(type="hidden" name="isCaptchaValidation")
+                input.form-control.placeholder-no-fix(type="email" autocomplete="off" placeholder=__('_AUTH_EMAIL') name="emailForRecovery")
+            .form-actions.padding-top-0
+                if(isCaptchaValidation)
+                    include _recpatchaTerms
+                    button.g-recaptcha.btn.btn-success.uppercase.pull-right(type="submit" data-sitekey=captchaSiteKey data-callback="onPasswordSubmit")= __('_AUTH_SUBMIT')
+                else
+                    button.btn.btn-success.uppercase.pull-right(type="submit")= __('_AUTH_SUBMIT')
+                button.btn.btn-default.pull-left(type="button" id="back-btn")= __('_AUTH_BACK')
+
+                <!-- button.btn.gray.uppercase.pull-right(type="button" id="back-btn") À venir... -->
+        <!-- END FORGOT PASSWORD FORM -->
+        <!-- BEGIN REGISTRATION FORM -->
+        form.register-form(action="/register" method="POST")
+            h3= __('_AUTH_REGISTER_TITLE')
+            p.hint= __('_AUTH_ACCOUNT_IDENTIFICATION')
+            .form-group
+                .registerWithEmail-container
+                    label.control-label.visible-ie8.visible-ie9= __('_AUTH_EMAIL_LABEL')
+                    input#registeringEmail.form-control.placeholder-no-fix(type="email", autocomplete="new-password" placeholder=__('_AUTH_EMAIL_LABEL') name="email" data-qa="auth-register-input-email")
+            .form-group
+                input(type="hidden" name="_csrf", value=csrfToken)
+                input.g-do-recaptcha(type="hidden" name="isCaptchaValidation")
+                label.control-label.visible-ie8.visible-ie9= __('_AUTH_PASSWORD_LABEL')
+                input.form-control.placeholder-no-fix(type="password" autocomplete="new-password" id="register_password" placeholder=__('_AUTH_PASSWORD_LABEL') name="password" data-qa="auth-register-input-password")
+            .form-group
+                label.control-label.visible-ie8.visible-ie9= __('_AUTH_PASSWORD_REENTER')
+                input.form-control.placeholder-no-fix(type="password" autocomplete="new-password" placeholder=__('_AUTH_CONFIRM_PASSWORD_LABEL') name="rpassword" data-qa="auth-register-input-confirm-password")
+            p.hint(data-qa="auth-register-input-label-authentication-message")= __('_AUTH_IDENTIFICATION_INFOS')
+            .form-group
+                label.control-label.visible-ie8.visible-ie9= __('_AUTH_FIRST_NAME')
+                input.form-control.placeholder-no-fix(type="text" placeholder=__('_AUTH_FIRST_NAME') name="prenom" data-qa="auth-register-input-first-name")
+            .form-group
+                label.control-label.visible-ie8.visible-ie9= __('_AUTH_LAST_NAME')
+                input.form-control.placeholder-no-fix(type="text" placeholder=__('_AUTH_LAST_NAME') name="nom" data-qa="auth-register-input-last-name")
+            .row
+                .col-md-8
+                    .form-group
+                        <!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+                        label.control-label.visible-ie8.visible-ie9= __('_AUTH_PHONE')
+                        input#mask_phone.form-control.placeholder-no-fix(type="text" placeholder=__('_AUTH_PHONE') name="telephone" data-qa="auth-register-input-phone")
+                .col-md-4
+                    .form-group
+                        <!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+                        label.control-label.visible-ie8.visible-ie9= __('_AUTH_EXTENSION_LABEL')
+                        input#extension.form-control.placeholder-no-fix(type="text" placeholder=__('_AUTH_EXTENSION_PLACEHOLDER') name="poste" maxlength="5" autocomplete="off" data-qa="auth-register-input-extension")
+            if (regions.length)
+                .form-group
+                    label.control-label.visible-ie8.visible-ie9= __('_AUTH_REGION_LABEL')
+                    select#region-select.form-control.select2(name="region" data-qa="auth-register-select-region")
+                        option(value="ALL")= __('_AUTH_ALL_REGIONS')
+                        each r in regions
+                            option(value=r.regionCode)= r.regionName
+            .form-group
+                label.control-label.visible-ie8.visible-ie9= __('_AUTH_PLACE_LABEL')
+                select#workplace-select.form-control.select2(name="lieuPratique" data-qa="auth-register-select-workplace")
+                    option(value="")=""
+                    optgroup(label=__('_AUTH_HOSPITALS') + ' (' + places.hospitals.length + '/' + places.hospitals.length + ')')
+                        each h in places.hospitals
+                            option(value=h.placeId)= h.description
+                    optgroup(label=__('_AUTH_CLINICS') + ' (' + places.clinics.length + '/' + places.clinics.length + ')')
+                        each c in places.clinics
+                            option(value=c.placeId)= c.description
+            p.hint= __('_AUTH_INFORMATION_MESSAGE')
+            .form-actions.padding-top-0
+                if(isCaptchaValidation)
+                    include _recpatchaTerms
+                    button#register-submit-btn.g-recaptcha.btn.btn-success.uppercase.pull-right(type="submit" data-sitekey=captchaSiteKey data-callback="onRegistrationSubmit" data-qa="auth-register-button-submit")= __('_AUTH_SUBMIT')
+                else
+                    button#register-submit-btn.btn.btn-success.uppercase.pull-right(type="submit" data-qa="auth-register-button-submit")= __('_AUTH_SUBMIT')
+                button#register-back-btn.btn.btn-default.pull-left(data-qa="auth-register-button-back")= __('_AUTH_BACK')
+
+
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    include _siteRedirectModal
+
+    <!-- END LOGIN PAGE -->
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    if (locale !== 'en')
+        script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/localization/messages_' + locale + '.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.full.min.js'))
+    script(src=getVersionedPath('/assets/other/fuse.min.js'))
+    script(src=getVersionedPath('/assets/other/linq.min.js'))
+
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src=getVersionedPath('/scripts/siteRedirectController.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/select2Common.js'))
+    script.
+        var __isCaptchaValidation = #{ isCaptchaValidation };
+        var __captchaSiteKey = '#{ captchaSiteKey }';
+        var __emailRegEx = !{ emailRegEx };
+        var __passwordRegEx = !{ passwordRegEx };
+        var __xssPreventionRegex = !{ xssPreventionRegEx };
+        var __firstNameLastNameRegEx = !{ firstNameLastNameRegEx };
+        var __phoneNumberRegex = !{ phoneNumber.regex };
+        var __phoneNumberMask = '#{ phoneNumber.mask }';
+        var __extensionRegEx = '#{ extensionRegEx }'.replace('/','');
+        var __hasRegions = !{ regions.length !== 0 };
+        var __currentRegion = !{ JSON.stringify(currentRegion) };
+        var __places = !{ JSON.stringify( places ) };
+        var __i18n = {
+            hospitalsLabel: "#{ __('_AUTH_HOSPITALS') }",
+            clinicsLabel:"#{ __('_AUTH_CLINICS') }",
+            continueBtnTxt: "!{ __('_MODALSITEREDIRECT_CONTINUE_BTN') }",
+            emailValidation: "#{ __('_AUTH_EMAIL_VALIDATION') }",
+            nameRegexValidationMessage: "#{ __('_AUTH_ONLY_LETTERS') }",
+            extensionValidationNumber: "#{ __('_AUTH_EXTENSION_VALIDATION_NUMBER') }",
+            extensionValidationLength: "#{ __('_AUTH_EXTENSION_VALIDATION_LENGTH') }",
+            passwordRequired: "#{ __('_AUTH_PASSWORD_REQUIRED') }",
+            passwordValidation: "#{ __('_AUTH_PASSWORD_VALIDATION') }",
+            recaptchaRequired: "#{ __('_AUTH_RECAPTCHA_REQUIRED') }",
+            authPlacePlaceholder: "#{ __('_AUTH_PLACE_PLACEHOLDER')}",
+            authNoResultsFound: "#{ __('_COMMON_NO_RESULTS_FOUND')}",
+            authPhoneNumberValidation: "#{ __('_AUTH_PHONE_NUMBER_VALIDATION')}",
+            commonXssValidation: "#{ __('_COMMON_XSS_VALIDATION')}",
+            prohibitedWordValidation: "#{__('_AUTH_PASSWORD_CONTAINS_REOR_KEYWORD_EMAIL_DOMAIN_ERROR_MSG')}"
+        };
+    script(src=getVersionedPath('/scripts/services/localStorageService.js'))
+    script(src=getVersionedPath('/scripts/customLogin.js'))
+    script(src=getVersionedPath('/scripts/authController.js'))
+
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

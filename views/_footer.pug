@@ -1,0 +1,35 @@
+// BEGIN PRE-FOOTER
+.page-prefooter
+    .container-fluid
+        .row
+            .col-md-7.col-sm-6.col-xs-12.footer-block
+
+                h2 #{ __('_FOOTER_ABOUT_TITLE') }
+                p !{ __('_FOOTER_ABOUT_TEXT') } &nbsp;
+                    if(!isAuthentication)
+                        br
+                        a(href="/about" title= __('_FOOTER_ABOUT_LINK') ) !{ __('_FOOTER_ABOUT_LINK') }
+
+                h2.mt-3 #{ __('_FOOTER_VISION_TITLE') }
+                p !{ __('_FOOTER_VISION_TEXT') }&nbsp;
+
+            .col-md-5.col-sm-6.col-xs-12.footer-block
+
+                h2 #{ __('_FOOTER_MISSION_TITLE') }
+                p !{ __('_FOOTER_MISSION_TEXT') }
+
+                h2.mt-3 #{ __('_FOOTER_WHO_ARE_WE_TITLE') }
+                p !{ __('_FOOTER_WHO_ARE_WE_TEXT') }
+
+// END PRE-FOOTER
+// BEGIN FOOTER
+.page-footer
+    .container-fluid
+        .pull-left !{ __('_FOOTER_COPYRIGHT') }
+        if (reorInstance === 'EU')
+            .pull-right !{ __('_FOOTER_VERSION', __('_FOOTER_INSTANCE_EU'), appVersion) }
+        else
+            .pull-right !{ __('_FOOTER_VERSION', __('_FOOTER_INSTANCE_NA'), appVersion) }
+.scroll-to-top
+    i.icon-arrow-up
+// END FOOTER

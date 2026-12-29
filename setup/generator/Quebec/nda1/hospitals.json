@@ -1,0 +1,29 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "3800 Chemin Queen Mary, Montréal, QC H3V 1H6",
+    "formattedAddress": "3800 Chemin Queen Mary, Montréal, QC H3V 1H6, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "122",
+      "123",
+      "124",
+      "125"
+    ],
+    "parentPlaces": [
+      "120"
+    ],
+    "sectorIds": [
+      120,
+      121
+    ],
+    "name": "Hôpital Nda1 121",
+    "description": "Hôpital Nda1 121",
+    "placeId": "121"
+  }
+]

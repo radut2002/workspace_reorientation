@@ -1,0 +1,36 @@
+extends profile
+
+block profile-content
+    .portlet.light
+        .portlet-body.form
+            form.profile-form(action="" method="put")
+                input#email(type="hidden" value=user.email)
+                #profile-form-firstname.form-group.margin-bottom-15
+                    label.profile-label= __('_AUTH_FIRST_NAME')
+                    input#prenom.form-control.profile-input(type="text" name="prenom" value=user.prenom autocomplete="off" placeholder=__('_AUTH_FIRST_NAME'))
+                #profile-form-lastname.form-group.margin-bottom-15
+                    label.profile-label= __('_AUTH_LAST_NAME')
+                    input#nom.form-control.profile-input(type="text" name="nom" value=user.nom autocomplete="off" placeholder=__('_AUTH_LAST_NAME'))
+                .row
+                    .col-md-6
+                        #profile-form-phone.form-group.margin-bottom-15
+                            label.profile-label= __('_PROFILE_ACCOUNT_PHONE')
+                            input#telephone.form-control.profile-input(type="text" name="telephone" value=user.telephone autocomplete="off" placeholder=__('_PROFILE_ACCOUNT_PHONE'))
+                    .col-md-6
+                        #profile-form-phone-extension.form-group
+                            label.profile-label= __('_PROFILE_ACCOUNT_EXTENSION')
+                            input#extension.form-control.profile-input(type="text" name="extension" value=user.extension autocomplete="off" placeholder=__('_PROFILE_ACCOUNT_EXTENSION'))
+                #profile-form-email.margin-bottom-15
+                    label.profile-label= __('_AUTH_EMAIL')
+                    h5 #{ user.email }
+                #profile-form-role.margin-bottom-15
+                    label.profile-label= __('_USERMANAGEMENT_HDR_ROLE')
+                    h5 #{ localizedUserRole }
+                #profile-form-location.margin-bottom-15
+                    label.profile-label= __('_USERMANAGEMENT_HDR_PLACE')
+                    h5 #{ user.workPlace ? user.workPlace.description : "" }
+            .form-actions
+                .row
+                    .col-md-12.text-right
+                        button#profile-cancel-btn.btn.btn-default(type="button" data-qa="profile-user-button-cancel")= __('_COMMON_CANCEL')
+                        button#profile-submit-btn.btn.btn-success(type="submit" data-qa="profile-user-button-submit")= __('_COMMON_SAVE_MODIFICATIONS')

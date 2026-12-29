@@ -1,0 +1,87 @@
+{
+  "name": "Nancy",
+  "timezone": "Europe/Paris",
+  "locale": "fr",
+  "userDomain": "nan.logibec.com",
+  "excludeRoles": [
+    "infSearch"
+  ],
+  "sectors": [
+    {
+      "id": 100,
+      "name": "Sud",
+      "clinicIds": [ "110", "111" ]
+    },
+    {
+      "id": 101,
+      "name": "Nord",
+      "clinicIds": [ "112", "113" ]
+    }
+  ],
+  "institutions": [
+    {
+      "placeId": "100",
+      "address": "25 Rue Lionnois, 54000 Nancy, France",
+      "formattedAddress": "25 Rue Lionnois, 54000 Nancy, France"
+    }
+  ],
+  "hospitals": [
+    {
+      "placeId": "101",
+      "address": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France",
+      "formattedAddress": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France"
+    },
+    {
+      "placeId": "102",
+      "address": "25 Rue Lionnois, 54000 Nancy, France",
+      "formattedAddress": "25 Rue Lionnois, 54000 Nancy, France",
+      "sectorIds": [ 101 ]
+    },
+    {
+      "placeId": "103",
+      "address": "29 avenue du Maréchal de Lattre, Rue Charles Welche, 54000 Nancy, France",
+      "formattedAddress": "29 avenue du Maréchal de Lattre, Rue Charles Welche, 54000 Nancy, France"
+    },
+    {
+      "placeId": "104",
+      "address": "92 rue du maréchal Tassigny, 54000 Nancy, France",
+      "formattedAddress": "92 rue du maréchal Tassigny, 54000 Nancy, France"
+    },
+    {
+      "placeId": "105",
+      "address": "Rue de Mon Désert, 54000 Nancy, France",
+      "formattedAddress": "Rue de Mon Désert, 54000 Nancy, France"
+    },
+    {
+      "placeId": "106",
+      "address": "Rue du 8E Régiment d'Artillerie, 54500 Vandœuvre-lès-Nancy, France",
+      "formattedAddress": "Rue du 8E Régiment d'Artillerie, 54500 Vandœuvre-lès-Nancy, France"
+    }
+  ],
+  "clinics": [
+    {
+      "placeId": "110",
+      "address": "31 Rue Lionnois, 54000 Nancy, France",
+      "formattedAddress": "31 Rue Lionnois, 54000 Nancy, France",
+      "phone": "755-5545-75"
+    },
+    {
+      "placeId": "111",
+      "address": "65 bis Boulevard Lobau, 54000 Nancy, France",
+      "formattedAddress": "65 bis Boulevard Lobau, 54000 Nancy, France",
+      "phone": "755-5545-01"
+    },
+    {
+      "placeId": "112",
+      "address": "10 Place Carnot, 54000 Nancy, France",
+      "formattedAddress": "10 Place Carnot, 54000 Nancy, France",
+      "phone": "755-5545-93"
+    },
+    {
+      "placeId": "113",
+      "address": "6 Rue Desilles, 54000 Nancy, France",
+      "formattedAddress": "6 Rue Desilles, 54000 Nancy, France",
+      "phone": "755-5545-64"
+    }
+  ]
+}

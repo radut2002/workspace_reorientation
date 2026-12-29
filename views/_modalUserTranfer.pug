@@ -1,0 +1,24 @@
+.hidden
+	#transfer-user-modal-content
+		#transfer-user-modal-body
+			| #{ __('_MODAL_TRANSFER_USER_MESSAGE')}&nbsp;
+			br
+			br
+			| #{ __('_MODAL_TRANSFER_USER_SELECTED_USERNAME')}&nbsp;
+			span.selected-user-name
+			br
+			br
+			| #{ __('_MODAL_TRANSFER_USER_SELECTED_USEREMAIL')}&nbsp;
+			span.selected-user-email
+			br
+			br
+			#request-form-places.form-group.margin-bottom-15
+				label.control-label.profile-label= __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_PLACE')
+				select#workplace.form-control.select2(type='select' name="newlieuPratique")
+					option(value="")=""
+					optgroup(label=__('_AUTH_HOSPITALS') + ' (' + places.hospitals.length + '/' + places.hospitals.length + ')')
+						each h in places.hospitals
+							option(value=h.placeId)= h.description
+					optgroup(label=__('_AUTH_CLINICS') + ' (' + places.clinics.length + '/' + places.clinics.length + ')')
+						each c in places.clinics
+							option(value=c.placeId)= c.description

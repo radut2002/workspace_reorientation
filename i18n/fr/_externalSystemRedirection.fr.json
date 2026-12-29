@@ -1,0 +1,7 @@
+{
+    "_EXT_SYS_REDIRECTION_TITLE": "Rendez-vous via système externe",
+    "_EXT_SYS_REDIRECTION_PARA_1": "Si la clinique de destination n’est pas disponible parmi vos cliniques partenaires ou si vous désirez utiliser un autre système pour la prise de rendez-vous (ex. : RVSQ, Doctolib, etc.), veuillez terminer le processus de réorientation. Vous pourrez ensuite prendre un rendez-vous dans l’autre système.",
+    "_EXT_SYS_REDIRECTION_PARA_2": "Cela confirme que les étapes de réorientation ont été complétées avec succès et que la réorientation est sécuritaire. Un numéro de confirmation sera généré que vous pourrez entrer à titre de référence dans vos autres systèmes.",
+    "_EXT_SYS_REDIRECTION_PARA_3": "L’algorithme médical de Logibec Réorientation a été prouvé sécuritaire lorsque le rendez-vous a lieu la journée même ou le lendemain.",
+    "_EXT_SYS_REDIRECTION_COMPLETE_REDIRECTION_BUTTON": "Compléter la réorientation"
+}

@@ -1,0 +1,37 @@
+<!-- Modal help -->
+.hidden
+    .row#help-content
+        .col-md-12
+            table.table.table-striped.table-bordered.rdvTable
+                thead
+                    tr
+                        th.col-md-8
+                            h4 #{ __('_STATUSHELP_HDR_DESCRIPTION') }
+                        th.col-md-4
+                            h4 #{ __('_STATUSHELP_HDR_ICON') }
+                tbody
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_NOT_STARTED') }
+                        td
+                            i.fa.fa-times.empty-status
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_SKIPPED') }
+                        td
+                            i.fa.fa-share.error-status
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_ACTIVE') }
+                        td
+                            i.fa.fa-pencil.active-status
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_WITHOUT_MODIFICATION') }
+                        td
+                            i.fa.fa-minus.done-status
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_WITH_MODIFICATION') }
+                        td
+                            i.fa.fa-check.done-status

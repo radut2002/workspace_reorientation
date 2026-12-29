@@ -1,0 +1,15 @@
+{
+  "_CLINICREPORT_TITLE": "Detailed Appointment Report",
+  "_CLINICREPORT_HEADER": "This report provides the emergency department with information on appointment problems, for example, when available time slots must suddenly be cancelled. The emergency staff will communicate with the patients using their contact information. They will also know which nurse performed the redirection.",
+  "_CLINICREPORT_NOTICE": "Please note that the appointment status appears as it was at the time the report was generated, and may change at any time.",
+  "_CLINICREPORT_DATE": "Appointments for <strong>%s</strong>",
+  "_CLINICREPORT_RENDEZ_VOUS_ID": "Number",
+  "_CLINICREPORT_TIME": "Time",
+  "_CLINICREPORT_CONDITION": "Complaint",
+  "_CLINICREPORT_STATUS": "Status",
+  "_CLINICREPORT_REFERRER": "Referrer",
+  "_CLINICREPORT_DATE_TAKEN": "Appointment booking date",
+  "_CLINICREPORT_NO_RENDEZ_VOUS": "No appointment scheduled for this date.",
+  "_CLINICREPORT_CONFIDENTIALITY_NOTICE": "Please note that the data in this report is strictly confidential and it is strictly prohibited to distribute or disclose it to non-concerned persons.",
+  "_CLINICREPORT_GENERATED_ON": "Generated on %s"
+}

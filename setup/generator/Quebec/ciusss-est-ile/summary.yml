@@ -1,0 +1,40 @@
+
+---
+places:
+  institutions:
+  - "Établissement CUISSS Est de l'Ile (160)"
+  hospitals:
+  - "Hôpital CUISSS Est de l'Ile 161 (161)"
+  - "Hôpital CUISSS Est de l'Ile 162 (162)"
+  clinics:
+  - "Clinique 163 (163)"
+  - "Clinique 164 (164)"
+  - "Clinique 165 (165)"
+sectors:
+  - "Secteur 1 (160)"
+users:
+- "GestEtablissement CUISSS Est de l'Ile (gestetablissement.1.160@est.logibec.com)"
+- "GestEtablissement CUISSS Est de l'Ile (gestetablissement.2.160@est.logibec.com)"
+- "GestEtablissement CUISSS Est de l'Ile (gestetablissement.3.160@est.logibec.com)"
+- "GestEtablissement CUISSS Est de l'Ile (gestetablissement.4.160@est.logibec.com)"
+- "GestInstallation CUISSS Est de l'Ile (gestinstallation.1.161@est.logibec.com)"
+- "GestInstallation CUISSS Est de l'Ile (gestinstallation.2.161@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.1.161@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.2.161@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.3.161@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.4.161@est.logibec.com)"
+- "InfSearch CUISSS Est de l'Ile (infsearch.1.161@est.logibec.com)"
+- "GestInstallation CUISSS Est de l'Ile (gestinstallation.1.162@est.logibec.com)"
+- "GestInstallation CUISSS Est de l'Ile (gestinstallation.2.162@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.1.162@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.2.162@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.3.162@est.logibec.com)"
+- "InfTriage CUISSS Est de l'Ile (inftriage.4.162@est.logibec.com)"
+- "InfSearch CUISSS Est de l'Ile (infsearch.1.162@est.logibec.com)"
+- "GestClinic CUISSS Est de l'Ile (gestclinic.1.163@est.logibec.com)"
+- "AgtClinic CUISSS Est de l'Ile (agtclinic.1.163@est.logibec.com)"
+- "GestClinic CUISSS Est de l'Ile (gestclinic.1.164@est.logibec.com)"
+- "AgtClinic CUISSS Est de l'Ile (agtclinic.1.164@est.logibec.com)"
+- "GestClinic CUISSS Est de l'Ile (gestclinic.1.165@est.logibec.com)"
+- "AgtClinic CUISSS Est de l'Ile (agtclinic.1.165@est.logibec.com)"
+

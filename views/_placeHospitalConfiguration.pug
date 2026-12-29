@@ -1,0 +1,112 @@
+.row#configuration-hospital-panel.hidden
+    .col-md-12
+        .portlet.light
+            .portlet-title.portlet-title-clickable
+                .caption
+                    i.fa.fa-cogs.font-green-sharp
+                    span.caption-subject.font-green-sharp.bold.uppercase
+                        span &nbsp; #{ __('_PLACEMANAGEMENT_CONFIGURATION_PORTLET_TITLE') }
+                        span#configuration-selected-hospital-name
+                .tools
+                    a.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+            .portlet-body
+                .tabbable-custom.teal-tab-custom
+                    ul.nav.nav-tabs
+                        li.active
+                            a(href='#basic-info-hospital' data-toggle="tab", aria-expanded="true")
+                                .caption.caption-md
+                                    i.fa.fa-info-circle
+                                    span &nbsp;#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_TITLE') }&nbsp;
+                        li
+                            a(href='#associated-sectors' data-toggle="tab", aria-expanded="false")
+                                .caption.caption-md
+                                    i.fa.fa-sitemap
+                                    span &nbsp;#{ __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_ASSOCIATED_SECTORS_LABEL') }&nbsp;
+                    .tab-content
+                        .tab-pane.fade.active.in#basic-info-hospital
+                            .row.margin-top-5
+                                .col-md-12
+                                    h4 #{ __('_PLACEMANAGEMENT_CONFIGURATION_USE_EXTERNAL_SYSTEMS') }
+                                    label.font-size-16
+                                        input#allow-external-rdv-status.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="md-redirection-status")
+                                        | #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+                            if (reorPartnerDoctorsMode)
+                                #external-profs-component.row.margin-top-5.margin-left-25
+                                    .col-md-12
+                                        h4= __('_PLACEMANAGEMENT_CONFIGURATION_ALLOW_MD_REDIRECTION')
+                                        label.font-size-16
+                                            input#doctor-redirection-status.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="md-redirection-status")
+                                            | #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+                        .tab-pane.fade#associated-sectors
+                            #associated-sectors-panel
+                                .row.margin-top-20.margin-bottom-20
+                                    if supportedLocales.length > 1
+                                        .col-md-3
+                                            span.font-size-16= __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_LANGUAGE')
+                                            select#language-selector-associated-sectors(name="language-associated-sectors" value=locale)
+                                                each supported in supportedLocales
+                                                    option(value=supported.code selected=(locale === supported.code))= supported.display
+                                    if (reorPandemicMode)
+                                        .col-md-3#associated-sectors-covid-cell-container
+                                            #associated-sectors-covid-cell.margin-top-5
+                                                span.font-size-16= __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_ASSOCIATED_SECTORS_COVID_FILTER_LABEL')
+                                                label.font-size-16
+                                                    input#associated-sectors-covid-filter.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="associated-sectors-covid-filter")
+                                                    | #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+                                    .col-md-6.pull-right
+                                        button#associated-sectors-save-reorder.btn.pull-right.margin-left-15.default.hidden
+                                            i.fa.fa-floppy-o
+                                            | &nbsp; #{ __('_COMMON_SAVE') }
+                                        button#associated-sectors-cancel-reorder.btn.btn-danger.pull-right.hidden
+                                            i.fa.fa-times
+                                            | &nbsp; #{ __('_COMMON_CANCEL') }
+                                        button#associated-sectors-configure-reorder.btn.blue-hoki.pull-right
+                                            i.fa.fa-cog
+                                            | &nbsp; #{ __('_COMMON_CONFIGURE') }
+                                .row.hidden#drag-info-row
+                                    .col-md-12
+                                        h4.center-text !{__('_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_UPDATE_SECTION_TITLE')}
+                                .row#sector-tabs-row
+                                    .col-md-12
+                                        .tabbable-custom.teal-tab-custom
+                                            ul.nav.nav-tabs#tabs-associated-sectors
+                                            .tab-content#contents-associated-sectors
+                                #no-sector-label-row.hidden
+                                    span.font-size-16 !{ __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_NO_SECTORS_FOR_HOSPITAL') }
+
+                            include _placeHospitalManageSector
+                            include _placeAddClinicsToSector
+            .hidden
+                #add-tab-sector-template
+                    li
+                        a(href='#sector-',
+                        id='change-to-sector-',
+                        name='change-to-sector',
+                        data-toggle="tab",
+                        aria-expanded="true"
+                        )
+                #add-tab-sector-dropdown-template
+                    li.dropdown.pull-right.tabdrop
+                        a(href='#',data-toggle='dropdown', id='dropdown-toggle-sectors').dropdown-toggle
+                            span #{ __('_COMMON_OTHER_SECTORS_TAB') }
+                                b.caret
+                        ul.dropdown-menu.pull-right(role='menu', id='dropdown-menu-sectors')
+                #add-content-sector-template
+                    div(id='sector-', class="tab-pane fade" name='sector')
+                        .portlet.light.table-clinics-portlet
+                            .portlet-title
+                                .caption
+                                    i.fa.fa-bank.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase= __('_COMMON_AVAILABLE_CLINICS')
+                                button.add-clinics-to-sector-button.btn.blue-hoki.pull-right
+                                    i.fa.fa-plus-circle
+                                    | &nbsp; #{ __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_OPEN_ADD_CLINIC_BUTTON_LABEL') }
+                            .portlet-body
+                                table.table.table-striped.table-bordered.rdvTable.readonly-schedule.dataTable.no-footer(id='table-sector-' name='table-sector')
+                                    thead
+                                        tr.bg-blue-hoki
+                                            th.rdvHour
+                                                h4 #{ __('_COMMON_HDR_HOUR') }
+                                    tbody.no-tbody
+                        
+

@@ -1,0 +1,11 @@
+.hidden 
+    #modal-end-day-appt-status-warning
+        p= __('_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_P1')
+        table.table.table-striped.table-bordered#modal-appt-table
+            thead 
+                tr.bg-blue-hoki 
+                    th.center-text= __('_CONFIRMRDV_ERROR_LBL_REFERENCE')
+                    th.center-text= __('_SCHEDULECLINIC_APPOINTMENT_HOUR_LABEL')
+                    th.center-text= __('_CONFIRMRDV_ERROR_LBL_RDV_STATUS') 
+            tbody.center-text
+        p= __('_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_P2')

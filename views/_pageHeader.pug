@@ -1,0 +1,61 @@
+<!-- BEGIN WARNING MESSAGE -->
+if(globalWarningMessage)
+    div.bg-red-flamingo.global-warning-banner
+        div.container-fluid
+            span.font-white.font-md !{globalWarningMessage}
+<!-- END WARNING MESSAGE -->
+<!-- BEGIN HEADER TOP -->
+div.page-header-top.bg-grey-steel
+    div.container-fluid
+        <!-- BEGIN LOGO -->
+        div.page-logo
+            <!-- Redirect var, based on user.role and user.lieuPratique-->
+            - var redirect = "/dashboard"
+            <!-- All Users Type except admin-->
+            if (user.role !== roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                - var redirect = "/select/init"
+            <!-- Special case for clinic users-->
+            if ((user.role === roleTypes.AGENTCLINIC || user.role === roleTypes.GESTIONNAIRECLINIC ))
+                - var redirect = "/schedule/Specific/" + user.lieuPratique
+
+            a(href=redirect)
+                img(src=getVersionedPath('/images/common/reorlogibec_logo_top_small_' + locale + '.svg') alt="logo" width="275px" height="55px")
+
+        <!-- END LOGO -->
+        <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+        a(href="javascript:;" class="menu-toggler")
+        <!-- END RESPONSIVE MENU TOGGLER -->
+        <!-- BEGIN TOP NAVIGATION MENU -->
+        div.top-menu
+            ul.nav.navbar-nav.pull-right
+                <!-- BEGIN USER LOGIN DROPDOWN -->
+                li.dropdown.dropdown-user.dropdown-dark
+                    a.dropdown-toggle(href="javascript:;" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" data-qa="header-user-name")
+                        img.img-circle(alt="" src=getVersionedPath('/images/common/user_icon.png'))
+                        span.username.username-hide-mobile #{ user.nom }, #{ user.prenom }
+                    ul.dropdown-menu.dropdown-menu-default
+                        if supportedLocales.length > 1
+                            li.language
+                                span= __('_HEADER_LANGUAGE')
+                                select#language-selector.form-control.pull-right(name="language" value=locale)
+                                    each supported in supportedLocales
+                                        option(value=supported.code selected=(locale === supported.code))= supported.display
+                        if (user.role !== roleTypes.ADMIN)
+                            li
+                                a(href="/setUserLocation")
+                                    i.fa.fa-hospital-o
+                                    | #{ __('_HEADER_PLACE') }
+                                    span#go-to-set-location-page-button #{user.workPlace.name}
+                        li.divider
+                        li
+                            a(href="/profileSettings" data-qa="header-user-profile")
+                                i.fa.fa-user
+                                | #{ __('_HEADER_PROFILE') }
+                        li
+                            a(href="/logout" data-qa="header-user-logout")
+                                i.icon-key
+                                | #{ __('_HEADER_LOGOUT') }
+
+                <!-- END USER LOGIN DROPDOWN -->
+        <!-- END TOP NAVIGATION MENU -->
+<!-- END HEADER TOP -->

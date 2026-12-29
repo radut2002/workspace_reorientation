@@ -1,0 +1,35 @@
+.row#doctor-import-panel.hidden
+	.col-md-12
+		.portlet.light
+			.portlet-title.portlet-title-clickable
+				.caption
+					i.fa.fa-upload.font-green-sharp
+					span.caption-subject.font-green-sharp.bold.uppercase
+						span &nbsp; #{ __('_DOCTORMANAGEMENT_IMPORT_PORTLET_TITLE') }
+				.tools
+					a.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+			.portlet-body
+				.row
+					.col-md-12
+						h4= __('_DOCTORMANAGEMENT_IMPORT_EXPLANATION_TEXT_PART_1')
+							| &nbsp
+						h4= __('_DOCTORMANAGEMENT_IMPORT_EXPLANATION_TEXT_PART_2')
+							| &nbsp
+						h4=  __('_DOCTORMANAGEMENT_IMPORT_EXPLANATION_TEXT_PART_3')
+				.row.hidden#missing-items-row
+					.col-md-11.col-md-offset-1
+						h4.red-color.bold#missing-items-message
+				.row.margin-top-20
+					.col-md-6
+						.fileinput.fileinput-new(data-provides="fileinput")
+							span.btn.btn-lg.green-haze.btn-file.inline-block
+								span.fileinput-new= __('_COMMON_SELECT_FILE')
+								span.fileinput-exists= __('_COMMON_CHANGE_FILE')
+								input(type="hidden" value="" name="...")
+								input#file-csv-input(type="file" name="" accept=".csv")
+							span.fileinput-filename &nbsp;
+							a.close.fileinput-exists(href="javascript:;" data-dismiss="fileinput")
+					.col-md-6
+						a#file-submit-button.btn.btn-lg.green-haze.inline-block(href="javascript:;")
+							i.fa.fa-upload
+							| &nbsp;#{ __('_DOCTORMANAGEMENT_PROCEED_BUTTON') }

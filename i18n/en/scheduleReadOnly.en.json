@@ -1,0 +1,6 @@
+{
+    "_SCHEDULEREADONLY_TITLE": "Clinic Schedules - View Only",
+    "_SCHEDULEREADONLY_SUB_TITLE": "Display of clinic schedules used primarily for printing or deleting an existing appointment",
+    "_SCHEDULEREADONLY_NOTE_TITLE":"Warning! View mode only!",
+    "_SCHEDULEREADONLY_NOTE_MESSAGE":"You cannot book appointments on this page. Please return to the Home page to start again."
+}

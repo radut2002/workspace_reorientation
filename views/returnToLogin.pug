@@ -1,0 +1,46 @@
+extends _layoutExternal
+block topPageStyles
+    link(href=getVersionedPath('/assets/global/css/login.min.css') rel="stylesheet" type="text/css")
+block vars
+
+block content
+    div.content
+        <!-- BEGIN LOGIN FORM -->
+        h3.form-title= __('_RETURNTOLOGIN_TITLE')
+        //- Display flash Messages
+        if messages.error
+            .alert.alert-danger.display-hide(style="display: block;")
+                button.close(data-close="alert")
+                span= messages.error
+        if messages.info
+            .alert.alert-success.display-hide(style="display: block;")
+                button.close(data-close="alert")
+                span= messages.info
+        br
+        br
+        br
+        div.row
+            div.col-md-5
+                a.btn.btn-success.uppercase(href="/")
+                    i.fa.fa-arrow-left &nbsp;
+                    span(style="font-weight: 600;")= __('_RETURNTOLOGIN_CONNECTION_PAGE')
+        <!-- END LOGIN FORM -->
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    <!-- END LOGIN PAGE -->
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

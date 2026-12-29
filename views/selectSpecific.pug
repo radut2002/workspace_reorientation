@@ -1,0 +1,77 @@
+extends _layout
+block topPageScripts
+block vars
+
+block content
+    div.page-content
+        div.container-fluid
+            <!-- BEGIN PAGE BREADCRUMB -->
+            ul.page-breadcrumb.breadcrumb
+                li
+                    span= __('_SELECTSPECIFIC_SELECTED_COMPLAINT')
+                    i.fa.fa-circle
+                li.active= complaint.name
+            <!-- END PAGE BREADCRUMB -->
+            div.row
+                div.col-md-12.col-lg-10.col-lg-offset-1
+                    div.portlet.light(style="min-height: 180px; height: 100%;")
+                        div.portlet-title
+                            if (complaint.limitedLicenseType === 'trial')
+                                h3
+                                    span.font-blue-hoki= complaint.longName
+                                h3.inline-block= __('_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER1')
+                                br
+                                h3.inline-block= __('_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER2')
+                                br
+                                h3.inline-block= __('_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER3')
+                            else
+                                h3
+                                    span.font-blue-hoki= complaint.longName
+                                h2
+                                    if(reorPandemicMode && complementaryComplaintId != null)
+                                        span.bold.custom-pandemic-text-color= __('_SELECTSPECIFIC_EXCLUSION_COVID_HEADER')
+                                    else
+                                        span.bold= __('_SELECTSPECIFIC_EXCLUSION_HEADER')
+                                i.h4= __('_COMMON_EXCLUSION_EXPLANATION')
+                        div.portlet-body
+                            div.row
+                                div.col-md-12
+                                    h4.bold= complaint.specialMessage
+                            div.row
+                                ul.h4.exclusion-list
+                                    each exclusion in complaint.CIs
+                                        li!= exclusion
+                                    if(reorPandemicMode && !pandemicPathologies.some(id => id === complaint.complaintId) && complementaryComplaintId == null)
+                                        li
+                                            a.btn.btn-lg.custom-pandemic-button-colors.inline-block(href="/select/Specific/" + complaint.complaintId + "?complementaryComplaintId=402" data-qa='specific-criteria-button-book-an-appointment-complementary')
+                                                | #{ __('_SELECTSPECIFIC_COVID_AWARE_APPOINTMENT') }
+                            div.row
+                                div.col-md-12(style="border-top: 1px solid #eee; padding-top: 15px;")
+                                    if (user.role === roleTypes.TRIAGEREADONLY)
+                                        h3.inline-block.margin-top-10= __('_SELECTSPECIFIC_CRITERIA_CONTACT_NURSE')
+                                        a.btn.btn-lg.green-haze.inline-block.pull-right(href="/select/Init/" data-qa='specific-criteria-button-return-home')
+                                            i(class="fa fa-arrow-right")
+                                            | &nbsp;#{ __('_COMMON_LINK_BACK_TO_HOME') }
+                                    else
+                                        if (complaint.limitedLicenseType === 'trial')
+                                            h3.inline-block.margin-top-10= __('_SELECTSPECIFIC_CRITERIA_DO_NOT_APPLY_OTHER')
+                                        else
+                                            h3.inline-block.margin-top-10= __('_SELECTSPECIFIC_CRITERIA_DO_NOT_APPLY')
+                                        if(reorPandemicMode && complementaryComplaintId != null)
+                                            a.btn.btn-lg.custom-pandemic-button-colors.inline-block.pull-right(href="/schedule/Global/" + complaint.complaintId + "?complementaryComplaintId=402" data-qa='specific-criteria-button-book-an-appointment-complementary')
+                                                i(class="fa fa-arrow-right")
+                                                | &nbsp;#{ __('_SELECTSPECIFIC_BOOK_COVID_AWARE_APPOINTMENT') }
+                                        else
+                                            a.btn.btn-lg.green-haze.inline-block.pull-right(href="/schedule/Global/" + complaint.complaintId data-qa='specific-criteria-button-book-an-appointment')
+                                                i(class="fa fa-arrow-right")
+                                                | &nbsp;#{ __('_SELECTSPECIFIC_BOOK_APPOINTMENT') }
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src = getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src = getVersionedPath('/scripts/selectInitController.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

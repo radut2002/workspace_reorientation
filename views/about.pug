@@ -1,0 +1,60 @@
+extends _layout
+
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+
+block vars
+
+block content
+    .page-container
+        <!-- BEGIN PAGE HEAD -->
+        .page-head
+            .container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                .page-title
+                    h1= __('_ABOUT_TITLE')
+        .page-content
+            .container-fluid
+                .portlet.light
+                    .portlet-body
+                        h1= __('_ABOUT_TECHNO_SECTION')
+                        p= __('_ABOUT_TECHNO_TEXT')
+                        h1= __('_ABOUT_LIBRARIES_SECTION')
+                        a.btn.btn-md.green-haze#show-licenses-button
+                            | #{ __('_ABOUT_LIBRARIES_BTN') }
+                        #licenses-table-container.margin-top-15.hidden
+                            table.table.table-striped.table-hover.table-bordered#licenses-table
+                                thead
+                                    tr
+                                        th= __('_ABOUT_LICENSES_TABLE_HEADER_COMPONENT')
+                                        th= __('_ABOUT_LICENSES_TABLE_HEADER_VERSION')
+                                        th= __('_ABOUT_LICENSES_TABLE_HEADER_URL')
+                                        th= __('_ABOUT_LICENSES_TABLE_HEADER_LICENSE_NAME')
+                        
+
+block pageScripts
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    if(locale !== 'en')
+        script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/i18n/' + locale + '.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script.
+        __preventReload = false;
+        var __i18n = {
+            toastTypeError: "#{ __('_INFO_TOAST_TYPE_ERROR') }",
+            toastTypeUnavailable: "#{ __('_INFO_TOAST_TYPE_UNAVAILABLE') }",
+            errNotFound: "#{ __('_ERR_NOT_FOUND') }",
+            licensesTableEmptyInfoMessage: "#{ __('_PLACEMANAGEMENT_PREVIEW_EMPTY_INFO_MESSAGE') }",
+            licensesTableEmptyTableMessage: "#{ __('_PLACEMANAGEMENT_PREVIEW_EMPTY_TABLE_MESSAGE') }",
+            licensesTableDataLoading: "#{ __('_COMMON_DATA_LOADING') }",
+            toastReportServiceUnavailable: "#{ __('_INFO_TOAST_REPORT_FOSS_UNAVAILABLE') }"
+        };
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/aboutAppController.js'))
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

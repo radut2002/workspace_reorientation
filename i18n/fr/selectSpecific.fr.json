@@ -1,0 +1,15 @@
+{
+  "_SELECTSPECIFIC_TITLE": "Crières spécifiques: %s",
+  "_SELECTSPECIFIC_SELECTED_COMPLAINT": "Plainte sélectionnée",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER": "Contre-indications spécifiques à une réorientation :",
+  "_SELECTSPECIFIC_EXCLUSION_COVID_HEADER": "Contre-indications additionnelles liées au COVID-19 :",
+  "_SELECTSPECIFIC_CRITERIA_DO_NOT_APPLY": "Votre patient ne fait pas partie de ces critères d'exclusion?",
+  "_SELECTSPECIFIC_BOOK_APPOINTMENT": "Prendre un rendez-vous",
+  "_SELECTSPECIFIC_BOOK_COVID_AWARE_APPOINTMENT": "Prendre un rendez-vous « COVID-19 »",
+  "_SELECTSPECIFIC_COVID_AWARE_APPOINTMENT": "COVID-19 connue ou suspectée (Cliquez ici)",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER1": "Attention, veuillez vous référer à vos procédures hospitalières internes pour bien sélectionner les patients à réorienter.",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER2": "Ne pas utiliser la plainte « Autre » si la raison de consultation se retrouve sur la page précédente.",
+  "_SELECTSPECIFIC_EXCLUSION_HEADER_OTHER3": "Il est fortement recommandé de ne pas réorienter un patient présentant un critère universel d’exclusion ou une des contre-indications suivantes :",
+  "_SELECTSPECIFIC_CRITERIA_DO_NOT_APPLY_OTHER": "Le patient peut être réorienté selon votre procédure interne?",
+  "_SELECTSPECIFIC_CRITERIA_CONTACT_NURSE": "Pour procéder et prendre un rendez-vous, contactez votre infirmière ou service"
+}

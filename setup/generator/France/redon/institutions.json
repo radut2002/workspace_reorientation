@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Établissement Redon",
+    "description": "Établissement Redon",
+    "placeType": "ciusss",
+    "registrable": false,
+    "active": true,
+    "address": "8 Rue Etienne Gascon, 35600 Redon",
+    "formattedAddress": "8 Rue Etienne Gascon, 35600 Redon, France",
+    "phone": "555-555-5555",
+    "logoImage": "logo_generic.png",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "171"
+    ],
+    "parentPlaces": [],
+    "licenseType": "full",
+    "locale": "fr",
+    "timezone": "Europe/Paris",
+    "placeId": "170"
+  }
+]

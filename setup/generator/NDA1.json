@@ -1,0 +1,43 @@
+{
+    "name": "Nda1",
+    "timezone": "America/New_York",
+    "locale": "fr",
+    "userDomain": "nda1.logibec.com",
+    "sectors": [
+        {
+            "id": 120,
+            "name": "Nord",
+            "clinicIds": [ "122", "123" ]
+        },
+        {
+            "id": 121,
+            "name": "Sud",
+            "clinicIds": [ "124", "125" ]
+        }
+    ],
+    "institutions": [
+        {
+            "placeId": "120"
+        }
+    ],
+    "hospitals": [
+        {
+            "placeId": "121",
+            "sectorIds": [ 120 , 121 ]
+        }
+    ],
+    "clinics": [
+        {
+            "placeId": "122"
+        },
+        {
+            "placeId": "123"
+        },
+        {
+            "placeId": "124"
+        },
+        {
+            "placeId": "125"
+        }
+    ]
+}

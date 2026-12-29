@@ -1,0 +1,374 @@
+[
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e4c59b5be622698185b862b"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "3198 Ontario St E, Montreal, Quebec H1W 1P2",
+    "formattedAddress": "3198 Ontario St E, Montreal, Quebec H1W 1P2, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "121"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 122",
+    "description": "Clinique 122",
+    "placeId": "122"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e4c59b5be622698185b862b"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "3198 Ontario St E, Montreal, Quebec H1W 1P2",
+    "formattedAddress": "3198 Ontario St E, Montreal, Quebec H1W 1P2, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "121"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 123",
+    "description": "Clinique 123",
+    "placeId": "123"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e4c59b5be622698185b862b"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "3198 Ontario St E, Montreal, Quebec H1W 1P2",
+    "formattedAddress": "3198 Ontario St E, Montreal, Quebec H1W 1P2, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "121"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 124",
+    "description": "Clinique 124",
+    "placeId": "124"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5e4c59b5be622698185b862b"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "3198 Ontario St E, Montreal, Quebec H1W 1P2",
+    "formattedAddress": "3198 Ontario St E, Montreal, Quebec H1W 1P2, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "121"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "name": "Clinique 125",
+    "description": "Clinique 125",
+    "placeId": "125"
+  }
+]

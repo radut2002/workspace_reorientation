@@ -1,0 +1,34 @@
+.hidden
+    #take-rdv-modal-body
+        p(style="margin-top: 0px;")= __('_SCHEDULE_TAKE_RDV_MESSAGE')
+        #selected-csst-only-row
+            span.font-red-flamingo
+                i.fa.fa-exclamation-triangle
+                strong= __('_SCHEDULE_SELECTED_CLINIC_CSST_ONLY')
+        #rdv-is-phone-appointment-row
+            p(style="margin-top: 0px;")
+                i.fa.fa-phone &nbsp;
+                span.bold= __('_COMMON_SCHEDULE_PHONE_APPOINTMENT_ONLY')
+        #rdv-clinic-row.row
+            span.col-md-3= __('_SCHEDULE_TAKE_RDV_CLINIC')
+            .col-md-9
+                b#rdv-clinic-text
+                #rdv-has-personalized-specification
+                    p.margin-top-0.margin-bottom-0
+                        i.fa.fa-exclamation-triangle.green-haze-text-color &nbsp;
+                        strong
+        #rdv-date-time-row.row
+            span.col-md-3= __('_SCHEDULE_TAKE_RDV_DATETIME')
+            b#rdv-date-time-text.col-md-9
+        #rdv-complaint-row.row
+            span.col-md-3= __('_SCHEDULE_TAKE_RDV_COMPLAINT')
+            b#rdv-complaint-text.col-md-9
+        #suspected-covid-warning-row
+            b#suspected-covid-warning-message.custom-pandemic-text-color= __('_CONFIRMRDV_PATIENT_COVID_MSG')
+        #known-patient-only-warning-row.hidden(style="margin-top: 10px;")
+            p.bold(style="margin-bottom:5px;")= __('_SCHEDULE_TAKE_RDV_MODAL_WARNING_MSG_PATIENT_KNOWN_ONLY')
+            label
+                input#confirm-known-patient.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="confirm-known-patient")
+                span= __('_SCHEDULE_TAKE_RDV_MODAL_CONFIRMATION_PATIENT_KNOWN_ONLY')
+
+    

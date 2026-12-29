@@ -1,0 +1,37 @@
+<! -- BEGIN Exclusion blocs section -->
+.row
+    .col-md-12
+        .row
+            .col-md-12
+                h4.center-text !{__('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_SECTION_TITLE')}
+                div#sortable_portlets.row.ui-sortable
+                    <!-- Active exclusion blocks section -->
+                    div.col-xs-6.column.sortable.box.light.bordered
+                        div
+                            h4
+                                i.fa.fa-check-square-o.font-green-sharp
+                                span.font-green-sharp.bold.uppercase &nbsp;#{__('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_ACTIVE_TITLE')}
+                        div#active-exclusion-blocks-body.exclusion-blocks-body(style='min-height: 400px;')
+                    <!-- END Active exclusion blocks section -->
+                    <!-- Available exclusion blocks section -->
+                    div.col-xs-6.column.sortable.box.light.bg-inverse
+                        div
+                            h4
+                                i.fa.fa-square-o.font-grey-mint
+                                span.caption-subject.font-grey-mint.bold.uppercase &nbsp;#{__('_PLACEMANAGEMENT_EXCLUSION_BLOCKS_AVAILABLE_TITLE')}
+                        div#available-exclusion-blocks-body.exclusion-blocks-body(style='min-height: 400px;')
+                    <!-- END Available exclusion blocks section -->
+<!-- Clinic creation section -->
+.row#create-exclusion-row.hidden
+    .col-md-12
+        .btn-group.pull-left.padding-top-15
+            button.place-reload-page-btn.btn.btn-lg.btn-default
+                i.fa.fa-arrow-left
+                | &nbsp; #{ __('_PLACEMANAGEMENT_RETURN_TO_PENDING_CLINIC_LIST') }
+        .btn-group.pull-right.padding-top-15
+            button#create-exclusion-save-button.btn.btn-lg.green-haze= __('_PLACEMANAGEMENT_CREATE_SAVE_AND_NEXT_BUTTON')
+        .btn-group.pull-right.padding-top-15(style="padding-right: 25px;")
+            button#create-exclusion-skip-step-button.btn.btn-lg.red.skip-step-button
+                i.fa.fa-share &nbsp;
+                span #{ __('_PLACEMANAGEMENT_CREATE_SKIP_STEP_BUTTON') }
+<!-- END Clinic creation section -->

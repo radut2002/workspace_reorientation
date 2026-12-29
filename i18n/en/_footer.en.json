@@ -1,0 +1,15 @@
+{
+    "_FOOTER_ABOUT_TITLE": "About Logibec Redirection",
+    "_FOOTER_ABOUT_TEXT": "Welcome to <strong class=\"font-green-haze\">Logibec Redirection</strong>, a system that supports the triage staff of an emergency department in the patient redirection process. Using a unique and proven medical algorithm, our tool identifies patients who can be safely redirected to a network clinic of their choice.",
+    "_FOOTER_VISION_TITLE": "Vision",
+    "_FOOTER_VISION_TEXT": "Create the right conditions to reduce overcrowding and wait times in hospital emergency departments.",
+    "_FOOTER_MISSION_TITLE": "Mission",
+    "_FOOTER_MISSION_TEXT": "Provide a tool that is available <em>24/7</em> for connecting hospitals and network clinics, and redirecting the patient to the right place based on his or her condition.",
+    "_FOOTER_WHO_ARE_WE_TITLE": "Who are we ?",
+    "_FOOTER_WHO_ARE_WE_TEXT": "For 35 years, Logibec has been offering innovative solutions paired with expert clinical and financial performance analysis that optimizes processes in healthcare facilities. <span class=\"font-green-haze\">info@logibec.com</span>",
+    "_FOOTER_COPYRIGHT": "© Dr. Alexandre Messier 2015",
+    "_FOOTER_VERSION": "Logibec Redirection &mdash; %s &mdash; v%s",
+    "_FOOTER_INSTANCE_EU": "Europe",
+    "_FOOTER_INSTANCE_NA": "North America",
+    "_FOOTER_ABOUT_LINK": "About this application"
+}

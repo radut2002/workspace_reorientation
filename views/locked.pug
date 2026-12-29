@@ -1,0 +1,41 @@
+extends _layoutExternal
+
+block topPageStyles
+    link(href=getVersionedPath('/assets/global/css/login.min.css') rel="stylesheet" type="text/css")
+
+block content
+    div.content
+        #locked-account
+            h3.form-title= __('_LOCKED_FORM_TITLE')
+            .alert.alert-danger= __('_LOCKED_ALERT_MESSAGE_LINE1')
+
+            .alert
+                p
+                    | !{ __('_LOCKED_ALERT_MESSAGE_LINE2', '/loginRegister') }&nbsp;
+                    span#time-before-redirect.bold 0:00
+                    | .
+                p &nbsp;
+                p
+                    | !{ __('_LOCKED_ALERT_MESSAGE_LINE3', '/loginRegister#forgot-password') }
+
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script.
+        var __displayUntil = #{ displayUntil };
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/locked.js'))
+
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

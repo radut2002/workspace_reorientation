@@ -1,0 +1,8 @@
+{
+    "_PASSRESET_TITLE": "Change your password",
+    "_PASSRESET_NEW_PASSWORD": "New password",
+    "_PASSRESET_NEW_PASSWORD_CONFIRM": "New password (confirmation)",
+    "_PASSRESET_SUBMIT_TITLE": "Change password",
+    "_PASSRESET_PASSWORD_VALIDATION": "You must enter a password of at least 8 characters, with no spaces.",
+    "_PASSRESET_PASSWORD_EQUAL_TO": "Both passwords must be identical."
+}

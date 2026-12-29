@@ -1,0 +1,44 @@
+
+---
+places:
+  institutions:
+  - "Établissement Redon (170)"
+  hospitals:
+  - "Hôpital Redon 171 (171)"
+  clinics:
+  - "Clinique 172 (172)"
+  - "Clinique 173 (173)"
+  - "Clinique 174 (174)"
+sectors:
+  - "Secteur 1 (170)"
+users:
+- "GestEtablissement Redon (gestetablissement.1.170@red.logibec.com)"
+- "GestEtablissement Redon (gestetablissement.2.170@red.logibec.com)"
+- "GestEtablissement Redon (gestetablissement.3.170@red.logibec.com)"
+- "GestEtablissement Redon (gestetablissement.4.170@red.logibec.com)"
+- "GestInstallation Redon (gestinstallation.1.171@red.logibec.com)"
+- "GestInstallation Redon (gestinstallation.2.171@red.logibec.com)"
+- "InfTriage Redon (inftriage.1.171@red.logibec.com)"
+- "InfTriage Redon (inftriage.2.171@red.logibec.com)"
+- "InfTriage Redon (inftriage.3.171@red.logibec.com)"
+- "InfTriage Redon (inftriage.4.171@red.logibec.com)"
+- "InfSearch Redon (infsearch.1.171@red.logibec.com)"
+- "GestClinic Redon (gestclinic.1.172@red.logibec.com)"
+- "GestClinic Redon (gestclinic.2.172@red.logibec.com)"
+- "GestClinic Redon (gestclinic.3.172@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.1.172@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.2.172@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.3.172@red.logibec.com)"
+- "GestClinic Redon (gestclinic.1.173@red.logibec.com)"
+- "GestClinic Redon (gestclinic.2.173@red.logibec.com)"
+- "GestClinic Redon (gestclinic.3.173@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.1.173@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.2.173@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.3.173@red.logibec.com)"
+- "GestClinic Redon (gestclinic.1.174@red.logibec.com)"
+- "GestClinic Redon (gestclinic.2.174@red.logibec.com)"
+- "GestClinic Redon (gestclinic.3.174@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.1.174@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.2.174@red.logibec.com)"
+- "AgtClinic Redon (agtclinic.3.174@red.logibec.com)"
+

@@ -1,0 +1,234 @@
+extends _layout
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/datatables.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+block vars
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    .page-container
+        <!-- BEGIN PAGE HEAD -->
+        .page-head
+            .container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                .page-title
+                    h1 #{title}
+                    small #{ __('_SCHEDULEREADONLY_SUB_TITLE') }
+                        span.hide#InitialSector #{initialSector}
+                    if(reorExtendedScheduleMode)
+                        input#email(type="hidden" value=user.email)
+                        br
+                        br
+                        label #{ __('_SCHEDULE_DISPLAY_MODE_LABEL') }
+                        #display-mode-btn.btn-group.margin-left-15
+                            button#simple-schedule-btn.btn.btn-default
+                                | #{ __('_SCHEDULE_SIMPLE_SCHEDULE_BUTTON') }
+                            button#extended-schedule-btn.btn.btn-default
+                                | #{ __('_SCHEDULE_EXTENDED_SCHEDULE_BUTTON') }
+                <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        .page-content
+            .container-fluid
+                if(sectors.length)
+                    .row
+                        .col-md-12
+                            .note.note-danger
+                                h4.font-red-sunglo.bold #{ __('_SCHEDULEREADONLY_NOTE_TITLE') }
+                                p #{ __('_SCHEDULEREADONLY_NOTE_MESSAGE') }
+                                p.hidden#ie-warning #{ __('_SCHEDULE_IE_WARNING_LABEL') }
+                <!-- BEGIN PAGE CONTENT INNER -->
+                .row
+                    .col-md-12
+                        if(!sectors.length)
+                            - var isAddingDropDown = sectors.length
+                            .portlet.light
+                                .card-title
+                                    h2=__('_SCHEDULE_NO_CLINICS_TITLE')
+                                .card-desc
+                                    h4=__('_SCHEDULE_NO_CLINICS_MESSAGE')
+                                a.btn.btn-lg.blue-hoki.inline-block.spacer.margin-top-10(href="/select/Init")
+                                    i.fa.fa-arrow-circle-left
+                                    |  #{ __('_COMMON_LINK_BACK_TO_HOME') }
+                        else
+                            .tabbable-custom.teal-tab-custom
+                                <!-- INSTALLATION SECTION -->
+                                ul.nav.nav-tabs
+                                    <!-- MAXTABS: maximum number of installation displayed as tabs, all others will appear in a drop-down menu-->
+                                    - var MAXTABS_INDEX = 5
+                                    - var isAddingDropDown = sectors.length > MAXTABS_INDEX + 1
+                                    each sector, index in sectors
+                                        if ( index < MAXTABS_INDEX  || !isAddingDropDown )
+                                            li(class=(index === 0 ? 'active' : ''))
+                                                a(
+                                                    href='#sector-' + sector.sectorId,
+                                                    id='change-to-sector-' + sector.sectorId,
+                                                    name='change-to-sector',
+                                                    data-toggle="tab",
+                                                    aria-expanded="true"
+                                                ) !{ sector.name }
+                                                span.badge.badge-default.schedule-sector-badge(
+                                                    id='schedule-sector-badge-' + sector.sectorId
+                                                ) 0
+                                    if (sectors.length > MAXTABS_INDEX && isAddingDropDown)
+                                        li.dropdown.pull-right.tabdrop
+                                            a(href='#',data-toggle='dropdown', id='dropdown-toggle-sectors').dropdown-toggle
+                                                span(id='dropdown-toggle-sectors') #{ __('_COMMON_OTHER_SECTORS_TAB') }
+                                                    b.caret
+                                            ul.dropdown-menu.pull-right(role='menu', id='dropdown-menu-sectors')
+                                                each sector, index in sectors
+                                                    if (index >= MAXTABS_INDEX)
+                                                        li(class=(index === 0 ? 'active' : ''))
+                                                            a(
+                                                                href='#sector-' + sector.sectorId,
+                                                                id='change-to-sector-' + sector.sectorId,
+                                                                name='change-to-sector',
+                                                                data-toggle="tab",
+                                                                aria-expanded="true"
+                                                            ) !{ sector.name }
+                                                            span.badge.badge-default.schedule-sector-badge.hidden(
+                                                                id='schedule-sector-badge-' + sector.sectorId
+                                                            ) 0
+                                .tab-content
+                                    each sector, index in sectors
+                                        - var classes = [ 'tab-pane', 'fade' ];
+                                        if (index === 0)
+                                            - classes = classes.concat('in', 'active')
+                                        div(id='sector-' + sector.sectorId, class=classes, name='sector')
+                                            .portlet.light
+                                                .portlet-title
+                                                    .caption
+                                                        i.fa.fa-bank.font-green-sharp
+                                                        span.caption-subject.font-green-sharp.bold.uppercase= __('_COMMON_AVAILABLE_CLINICS')
+                                                        br
+                                                        span.currentDate.caption-subject.font-green-sharp
+                                                    .tools
+                                                        span.caption-subject.pull-right.font-green-sharp(style="margin-left: 20px;")
+                                                            a.help-modal.btn.default.btn-s.green-sharp(href="javascript:;")
+                                                                i.fa.fa-question-circle
+                                                                |  #{ __('_COMMON_BTN_HELP_STATUS') }
+                                                            a.help-maps.btn.default.btn-s.green-sharp(href='javascript:;', style='margin-left: 20px;', data-target=sector.sectorId)
+                                                                i.fa.fa-map-marker
+                                                                |  #{ __('_COMMON_BTN_CLINICS_MAPS') }
+                                                .portlet-body
+                                                    table.table.table-striped.table-bordered.rdvTable.readonly-schedule(id='rdv-table-sector-' + sector.sectorId name='rdv-table-sector')
+                                                        thead
+                                                            tr.bg-blue-hoki
+                                                                th.rdvHour
+                                                                    h4 #{ __('_COMMON_HDR_HOUR') }
+                                                                each clinic in sector.clinics
+                                                                    -
+                                                                        // Strips 'CNESST' from clinic names if it is a CNESST only clinic.
+                                                                        var isCnesstClinic = clinic.sisterClinicType === sisterClinicTypes.cnesst;
+                                                                        var clinicName =
+                                                                            isCnesstClinic
+                                                                                ? clinic.name.replace(/cnesst/i, '').trim()
+                                                                                : clinic.name;
+                                                                        var isPhoneAppointmentClinic = (clinic.appointmentType === rdvTypes.PHONE_AT_TIME_OF_APPOINTMENT || clinic.appointmentType === rdvTypes.PHONE_AFTER_APPOINTMENT_IS_SCHEDULE);
+                                                                        var isOwnPatientOnlyClinic = clinic.ownPatientOnly;
+                                                                        var isSupportPandemicClinic = clinic.supportPandemic;
+                                                                        var isHomeClinic = clinic.supportPandemic;
+                                                                        var personalizedSpec = clinic.personalizedSpecification;
+                                                                    th
+                                                                        h4.clinic-name-th(id='rdv-clinic-' + sector.sectorId + '-' + clinic.placeId name='rdv-clinic-' + sector.sectorId)= clinicName
+                                                                        if (isPhoneAppointmentClinic)
+                                                                            span.clinic-phone-appointment #{ __('_COMMON_SCHEDULE_PHONE_APPOINTMENT_ONLY') }
+                                                                            if (isOwnPatientOnlyClinic || personalizedSpec || isCnesstClinic || isSupportPandemicClinic || isHomeClinic)
+                                                                                br
+                                                                        if (isOwnPatientOnlyClinic)
+                                                                            span.clinic-own-patient #{ __('_SCHEDULE_SUB_HDR_PATIENT_ONLY') }
+                                                                            if (personalizedSpec || isCnesstClinic || isSupportPandemicClinic || isHomeClinic)
+                                                                                br
+                                                                        if (personalizedSpec)
+                                                                            span.clinic-personalized-spec= personalizedSpec
+                                                                            if (isCnesstClinic || isSupportPandemicClinic || isHomeClinic)
+                                                                                br
+                                                                        if (isCnesstClinic)
+                                                                            span.label.label-cnesst(data-toggle='tooltip' data-placement='bottom' title=__('_SCHEDULE_SUB_HDR_CSST_ONLY'))= __('_COMMON_CNESST')
+                                                                            if (reorPandemicMode && (isSupportPandemicClinic || isHomeClinic))
+                                                                                br
+                                                                        if (reorPandemicMode && (isSupportPandemicClinic || isHomeClinic))
+                                                                            span.label.label-pandemic(data-toggle='tooltip' data-placement='bottom' title=__('_SCHEDULE_SUB_HDR_PANDEMIC_ONLY'))= __('_COMMON_PANDEMIC')
+                                                        tbody
+
+            include _modalStatusHelp
+
+            include _modalClinicMap
+
+            include _modalConfirmOrDeleteRDV
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    script(src=getVersionedPath('/assets/other/linq.min.js'))
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+    script(src=getVersionedPath('/assets/global/plugins/lodash/lodash.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/scheduleCommon.js'))
+    script(src=getVersionedPath('/scripts/clinicMapModalController.js'))
+    script(src=getVersionedPath('/scripts/scheduleReadOnly.js'))
+    script(src=getVersionedPath('/scripts/services/userService.js'))
+    script(src=getVersionedPath('/scripts/services/rdvService.js'))
+    script(src=getVersionedPath('/scripts/services/placeService.js'))
+    script(src=getVersionedPath('/scripts/services/scheduleService.js'))
+    - sectorMap = {};
+    each sector in sectors
+        -
+            sectorMap[sector.sectorId] = {
+                clinicIds: sector.clinicIds
+            };
+    script.
+        var __selectedComplaint;
+        var __suspectedCovid;
+        var __reorPandemicMode = #{ reorPandemicMode };
+        var __isExtendedScheduleMode = #{ reorExtendedScheduleMode };
+        var __isSimpleDisplayMode = #{ isSimpleDisplayMode };
+        var __isAddingDropDown = #{ isAddingDropDown };
+        var __currentPlace = "#{ user.lieuPratique }";
+        var __rdvTypes = "#{ rdvTypes }";
+        var __sectors = !{ JSON.stringify(sectorMap) };
+        var __i18n = {
+            locale: "#{ locale }",
+            specificLocale: "#{ specificLocale }",
+            cancelBtn: "#{ __('_COMMON_CANCEL')}",
+            okBtn: "#{ __('_COMMON_OK')}",
+            dataLoading: "#{ __('_COMMON_DATA_LOADING')}",
+            commonOtherSectors: "#{ __('_COMMON_OTHER_SECTORS_TAB') }",
+            commonNight: "#{ __('_COMMON_NIGHT') }",
+            commonAM: "#{ __('_COMMON_AM') }",
+            commonPM: "#{ __('_COMMON_PM') }",
+            commonEvening: "#{ __('_COMMON_EVENING') }",
+            modalStatusHelpTitle: "#{ __('_STATUSHELP_TITLE')}",
+            deleteRDVBtn: "#{ __('_MODALCONFIRMDELETE_RDV_BUTTON')}",
+            accessTicketBtn: "#{ __('_MODALCONFIRMDELETE_ACCESS_TICKET_BUTTON')}",
+            accessTicketTitle: "#{ __('_MODALCONFIRMDELETE_ACCESS_TICKET_TITLE')}",
+            currentDate: "#{ __('_COMMON_CURRENT_DATE')}",
+            locale: "#{ locale }",
+            specificLocale: "#{ specificLocale }",
+            toastTypeError: "#{ __('_INFO_TOAST_TYPE_ERROR')}",
+            toastScheduleNoConnection: "#{ __('_INFO_TOAST_SCHEDULE_NO_CONNECTION')}",
+            errorFetchingDirection: "#{ __('_MODALCLINICMAP_ERROR_FETCHING_DIRECTION') }",
+            unavailable: "#{ __('_MODALCLINICMAP_UNAVAILABLE') }",
+            mapUnavailable: "#{ __('_MODALCLINICMAP_MAP_UNAVAILABLE') }",
+            scheduleExcludedPathoLabel: "#{ __('_SCHEDULE_EXCLUDED_PATHO_TITLE') }",
+            commonSchedulePhoneAppointmentOnlyLabel: "#{ __('_COMMON_SCHEDULE_PHONE_APPOINTMENT_ONLY') }",
+            scheduleOwnPatientOnlyLabel: "#{ __('_SCHEDULE_SUB_HDR_PATIENT_ONLY') }",
+            scheduleCnesstTooltip: "#{ __('_SCHEDULE_SUB_HDR_CSST_ONLY') }",
+            commonCnesst: "#{ __('_COMMON_CNESST') }",
+            schedulePandemicTooltip: "#{ __('_SCHEDULE_SUB_HDR_PANDEMIC_ONLY') }",
+            commonPandemic: "#{ __('_COMMON_PANDEMIC') }"
+        };
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->
+

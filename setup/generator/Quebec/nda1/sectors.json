@@ -1,0 +1,36 @@
+[
+  {
+    "sectorId": 120,
+    "language": {
+      "fr": {
+        "name": "Secteur Nord",
+        "description": "Secteur Nord"
+      },
+      "en": {
+        "name": "Sector Nord",
+        "description": "Sector Nord"
+      }
+    },
+    "clinicIds": [
+      "122",
+      "123"
+    ]
+  },
+  {
+    "sectorId": 121,
+    "language": {
+      "fr": {
+        "name": "Secteur Sud",
+        "description": "Secteur Sud"
+      },
+      "en": {
+        "name": "Sector Sud",
+        "description": "Sector Sud"
+      }
+    },
+    "clinicIds": [
+      "124",
+      "125"
+    ]
+  }
+]

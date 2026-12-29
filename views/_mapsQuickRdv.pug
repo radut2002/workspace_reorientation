@@ -1,0 +1,33 @@
+.hidden
+    #panel-accordion-template
+        .panel.panel-default
+            .panel-heading
+                .panel-title.position-relative
+                    a.accordion-toggle(data-toggle='collapse' style="display: inline-block")
+                    span.badge.badge-default.accordion-title-badge
+            .panel-collapse.collapse
+                .panel-body
+                    .row 
+                        h3.no-appointment-available-label.hidden #{ __('_SCHEDULE_MAP_NO_APPOINTMENTS_AVAILABLE') }
+                    .row
+                        .col-md-offset-1.col-md-10
+                            button(name="available-slot-0").btn.green-haze.margin-top-10.hidden
+                    .row
+                        .col-md-offset-1.col-md-10
+                            button(name="available-slot-1").btn.green-haze.margin-top-10.hidden
+                    .row
+                        .col-md-offset-1.col-md-10
+                            button(name="available-slot-2").btn.green-haze.margin-top-10.hidden
+                    .row
+                        .col-md-offset-1.col-md-10
+                            button(name="available-slot-3").btn.green-haze.margin-top-10.hidden
+                    .row
+                        .col-md-offset-1.col-md-10
+                            button(name="available-slot-4").btn.green-haze.margin-top-10.hidden
+                    .row
+                        .col-md-offset-1.col-md-10
+                            button(name="available-slot-5").btn.green-haze.margin-top-10.hidden
+                    .row(name="more-slots-section").hidden
+                        .col-md-offset-1.col-md-10
+                            button(name="more-slots-button").more-slots-button.btn.btn-large.blue-hoki.margin-top-10.hidden
+                                | #{ __('_SCHEDULE_MAP_MORE_APPOINTMENTS') }

@@ -1,0 +1,167 @@
+extends _layout
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/datatables.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.css'))
+
+block vars
+
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    .page-container
+        <!-- BEGIN PAGE HEAD -->
+        .page-head
+            .container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                .page-title
+                    h1 #{ clinics[0].description }
+                    small #{ __('_SCHEDULECLINIC_SUB_TITLE') }
+                <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        .page-content
+            .container-fluid
+                <!-- BEGIN PAGE BREADCRUMB -->
+                <!-- END PAGE BREADCRUMB -->
+                <!-- BEGIN PAGE CONTENT INNER -->
+                .row
+                    .col-md-12
+                        .portlet.light
+                            .portlet-title
+                                .caption
+                                    i.fa.fa-bank.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase  #{ clinics[0].description }
+                                    br
+                                    span.currentDate.caption-subject.font-green-sharp
+                                .tools
+                                    span.caption-subject.pull-right.font-green-sharp(style="margin-left: 20px;")
+                                        a.help-modal.btn.default.btn-s.green-sharp(href="javascript:;" style="margin-left: 20px;")
+                                            i.fa.fa-question-circle
+                                            |  #{ __('_COMMON_BTN_HELP_STATUS') }
+                            .portlet-body
+                                div.form-group
+                                    input(type="hidden" name="nbrDays" value=2)
+                                    .col-md-12.col-sm12.col-xs-12.margin-bottom-0.form-inline
+                                        label.font-lg.font-blue-hoki= __('_PLACEMANAGEMENT_PREVIEW_LBL_DATE_TO_VIEW')
+                                        .input-group.date.date-picker.date-picker-preview-date-group(style="width: 180px")
+                                            input.form-control.date-picker-preview(type="text" size="16" readonly, name="previewDate" value="" data-qa="place-management-date-picker-preview-date")
+                                            span.input-group-btn
+                                                button.btn.default(type="button")
+                                                    i.fa.fa-calendar
+                                table#schedule-table.table.table-striped.table-bordered.schedule-clinic.rdvTable
+                                    thead
+                                        tr.bg-blue-hoki
+                                            th.rdvHour.col-md-3
+                                                h4 #{ __('_COMMON_HDR_HOUR') }
+                                            each clinic, index in clinics
+                                                -
+                                                    // Strips 'CNESST' from clinic names if it is a CNESST only clinic.
+                                                    var clinicName =
+                                                        clinic.sisterClinicType === sisterClinicTypes.cnesst
+                                                            ? clinic.description.replace(/cnesst/i, '').trim()
+                                                            : clinic.description;
+                                                    var personalizedSpec = clinic.personalizedSpecification;
+                                                    var isCnesstClinic = clinic.sisterClinicType === sisterClinicTypes.cnesst;
+                                                    var isSupportPandemicClinic = clinic.supportPandemic;
+                                                    var isHomeClinic = clinic.home;
+                                                th.col-md-3
+                                                    h4.clinic-name-th(id='rdv-clinic-' + clinic.placeId)= clinicName
+                                                    if (personalizedSpec)
+                                                        span.clinic-personalized-spec= personalizedSpec
+                                                        if (isCnesstClinic || isSupportPandemicClinic || isHomeClinic)
+                                                            br
+                                                    if (isCnesstClinic)
+                                                        span.label.label-cnesst(data-toggle='tooltip' data-placement='bottom' title=__('_SCHEDULE_SUB_HDR_CSST_ONLY'))= __('_COMMON_CNESST')
+                                                        if (isSupportPandemicClinic || isHomeClinic)
+                                                            br
+                                                    if (reorPandemicMode && (clinic.supportPandemic || clinic.home))
+                                                        span.label.label-pandemic(data-toggle='tooltip' data-placement='bottom' title=__('_SCHEDULE_SUB_HDR_PANDEMIC_ONLY'))= __('_COMMON_PANDEMIC')
+                                    tbody
+            include _modalStatusHelp
+            include _modalRdvChangeStatus
+            include _modalScheduleClinicApptStatusWarning
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    if(locale !== 'en')
+        script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/i18n/' + locale + '.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-confirmation/bootstrap-confirmation.min.js'))
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+    script(src=getVersionedPath('/assets/other/linq.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/lodash/lodash.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src = getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+    script(src=getVersionedPath('/scripts/services/rdvService.js'))
+    script(src=getVersionedPath('/scripts/services/scheduleService.js'))
+    script(src=getVersionedPath('/scripts/scheduleCommon.js'))
+    - var clinicIds = [];
+    each clinic, index in clinics
+        - clinicIds.push(clinic.placeId)
+    script.
+        var __reorPandemicMode = #{ reorPandemicMode };
+        var __clinicIds = [ "!{ clinicIds.join('", "') }" ];
+        var __rdvTypes = "!{ rdvTypes }";
+        var __i18n = {
+            locale: "#{ locale }",
+            specificLocale: "#{ specificLocale }",
+            cancelBtn: "#{ __('_COMMON_CANCEL')}",
+            okBtn: "#{ __('_COMMON_OK')}",
+            yesLabelBtn: "#{ __('_COMMON_YES')}",
+            noLabelBtn: "#{ __('_COMMON_NO')}",
+            dataLoading: "#{ __('_COMMON_DATA_LOADING')}",
+            modalStatusHelpTitle: "#{ __('_STATUSHELP_TITLE')}",
+            commonOk: "#{ __('_COMMON_OK')}",
+            currentDate: "#{ __('_COMMON_DATE')}",
+            nextDay: "#{ __('_SCHEDULECLINIC_NEXT_DAY')}",
+            errorEmptyData: "#{ __('_SCHEDULECLINIC_EMPTY_DATA')}",
+            changeStatusTitle: "#{ __('_SCHEDULECLINIC_CHANGE_STATUS_TITLE')}",
+            selectedPatient: "#{ __('_SCHEDULECLINIC_SELECTED_PATIENT')}",
+            appointmentDate: "#{ __('_SCHEDULECLINIC_APPOINTMENT_DATE')}",
+            toastTypeError: "#{ __('_INFO_TOAST_TYPE_ERROR')}",
+            toastScheduleNoConnection: "#{ __('_INFO_TOAST_SCHEDULE_NO_CONNECTION')}",
+            statusCanceled: "#{ __('_COMMON_RV_STATUS_CANCELLED')}",
+            statusArrived: "#{ __('_COMMON_RV_STATUS_ARRIVED')}",
+            statusLeft: "#{ __('_COMMON_RV_STATUS_LEFT')}",
+            statusSeen: "#{ __('_COMMON_RV_STATUS_SEEN')}",
+            statusReturned: "#{ __('_COMMON_RV_STATUS_RETURNED')}",
+            toastrTitleLabel: "#{ __('_SCHEDULECLINIC_REVERT_RDV_STATUS_TITLE') }",
+            toastrMsgRdvStatusReverted: "#{ __('_SCHEDULECLINIC_REVERTED_RDV_STATUS') }",
+            confirmationRevertRdvStatus: "#{ __('_SCHEDULECLINIC_CONFIRMATION_REVERT_RDV_STATUS') }",
+            revertRdvStatusTooltip: "#{ __('_SCHEDULECLINIC_REVERT_RDV_STATUS_TOOLTIP') }",
+            refNumber: "#{ __('_CONFIRMRDV_LBL_REFERENCE') }",
+            complaint: "#{ __('_SCHEDULE_TAKE_RDV_COMPLAINT') }",
+            placeCreator: "#{ __('_SCHEDULECLINIC_PLACE_CREATOR_LABEL') }",
+            appointmentInfoTitle: "#{ __('_SCHEDULECLINIC_APPOINTMENT_INFO_LABEL') }",
+            modalScheduleClinicApptStatusTitle: "!{ __('_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_TITLE') }",
+            scheduleExcludedPathoLabel: "#{ __('_SCHEDULE_EXCLUDED_PATHO_TITLE') }",
+            commonSchedulePhoneAppointmentOnlyLabel: "#{ __('_COMMON_SCHEDULE_PHONE_APPOINTMENT_ONLY') }",
+            scheduleOwnPatientOnlyLabel: "#{ __('_SCHEDULE_SUB_HDR_PATIENT_ONLY') }",
+            scheduleCnesstTooltip: "#{ __('_SCHEDULE_SUB_HDR_CSST_ONLY') }",
+            commonCnesst: "#{ __('_COMMON_CNESST') }",
+            schedulePandemicTooltip: "#{ __('_SCHEDULE_SUB_HDR_PANDEMIC_ONLY') }",
+            commonPandemic: "#{ __('_COMMON_PANDEMIC') }"
+
+        };
+    //- ScheduleClinic must be declared after the __i18n variable because it needs it on initilization.
+    script(src=getVersionedPath('/scripts/scheduleClinic.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

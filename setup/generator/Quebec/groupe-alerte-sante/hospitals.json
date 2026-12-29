@@ -1,0 +1,32 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "1200 Chemin du Tremblay, Longueuil, QC J4N 1A2",
+    "formattedAddress": "1200 Chemin du Tremblay, Longueuil, QC J4N 1A2, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "132",
+      "133",
+      "134",
+      "135",
+      "136",
+      "137"
+    ],
+    "parentPlaces": [
+      "130"
+    ],
+    "sectorIds": [
+      40,
+      41,
+      42
+    ],
+    "name": "Hôpital Groupe Alerte Santé 131",
+    "description": "Hôpital Groupe Alerte Santé 131",
+    "placeId": "131"
+  }
+]

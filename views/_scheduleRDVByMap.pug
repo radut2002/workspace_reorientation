@@ -1,0 +1,126 @@
+.row#map-panel
+    .col-md-12
+        .portlet.light#map-portlet
+            .portlet-title.portlet-title-clickable
+                .caption
+                    i.fa.fa-map-marker.font-green-sharp
+                    span.caption-subject.font-green-sharp.bold.uppercase
+                        span &nbsp; #{ __('_SCHEDULE_SEARCH_WITH_MAP_LABEL') }
+                .tools
+                    a.collapse.toggle#toggle-collapse-map(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                .actions(style='margin-right: 20px; padding-top:5px;')
+                    button#mask-clinics-panel-toggle.btn.btn-circle.btn-icon-only.btn-default(href="javascript:;" title= __('_SCHEDULE_SEARCH_TOOLTIP_MASK_TOGGLE') data-toggle="tooltip")
+                        i.fa.fa-eye-slash
+            .portlet-body
+                .row
+                    .col-lg-8.margin-top-10
+                        form.form-horizontal
+                            .form-body
+                                .row
+                                    .col-md-6
+                                        .form-group#clinic-by-name-lookup
+                                            label.font-lg.font-blue-hoki.control-label.col-md-4(for='search-clinic-by-name-typeahead') #{ __('_COMMON_CLINIC') }
+                                            .col-md-8
+                                                .input-group
+                                                    input#clinic-id(type="hidden" class="margin-top-15")
+                                                    input#search-clinic-by-name-typeahead.form-control.typeahead.border-radius-left-4(type="text" name="clinic-name" autocomplete="off" placeholder=__('_SCHEDULE_SEARCH_WITH_CLINIC_NAME_IN_MAP_INPUT_LABEL'))
+                                                    span.input-group-btn
+                                                        button(type="button" disabled)#clinic-search-button.btn.blue-hoki
+                                                            i.fa.fa-search
+                                    .col-md-5
+                                        .form-group#clinic-by-postal-code
+                                            .row
+                                                label.font-lg.font-blue-hoki.control-label.col-md-6(for='search-postal-code') #{ __('_COMMON_POSTAL_CODE') }
+                                                .col-md-6
+                                                    .input-group
+                                                        input#search-postal-code.form-control(type="text" name="postal-code" autocomplete="off" placeholder= (reorInstance === 'NA') ? 'A9A 9A9' : '99999')
+                                                        span.input-group-btn
+                                                            button.btn.blue-hoki#postal-code-search-button(type="button" disabled)
+                                                                i.fa.fa-search
+                                            .row.hidden.color-red.text-align-right#search-postal-code-invalid-warning
+                                                .col-md-12
+                                                    i.fa.fa-exclamation-triangle
+                                                    span &nbsp;
+                                                    span= __('_COMMON_POSTAL_CODE_INVALID')
+                                    .col-md-1
+                                        button.btn.blue-hoki.pull-right(type='button')#return-home
+                                            i.custom-reorIcon-maps.reoricon-maps-home
+                                                span.path2
+                                                span.path3
+                        .row
+                            .col-lg-12
+                                #map(style='min-height: 700px;')
+                    .col-lg-4
+                        div#mask-clinics-panel.hidden
+                            .row
+                                .col-md-12
+                                    h3.margin-top-10.margin-bottom-15.padding-bottom-5.border-solid-bottom-1 #{ __('_SCHEDULE_MASK_PANEL_TITLE') }
+                            .row
+                                .col-md-12.col-lg-offset-1.col-lg-11
+                                    .form-group
+                                        label.font-lg.control-label
+                                            input#clinic-mask-excluded-complaint.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="clinic-mask-checkbox" checked)
+                                            | #{ __('_SCHEDULE_MASK_WITH_CLINIC_EXCLUDED_PATHOLOGY') }
+                            .row
+                                .col-md-12.col-lg-offset-1.col-lg-11
+                                    .form-group
+                                        label.font-lg.control-label
+                                            input#clinic-mask-without-availability.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="clinic-mask-checkbox" checked)
+                                            | #{ __('_SCHEDULE_MASK_WITH_CLINIC_WITHOUT_AVAILABILITY') }
+                            .row
+                                .col-md-12.col-lg-offset-1.col-lg-11
+                                    .form-group
+                                        label.font-lg.control-label
+                                            input#clinic-mask-patient-only.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="clinic-mask-checkbox")
+                                            | #{ __('_SCHEDULE_MASK_WITH_CLINIC_PATIENT_ONLY') }
+                        div#selected-clinic-panel
+                            .row#selected-clinic-details
+                                .col-lg-12
+                                    h3.margin-top-10.margin-bottom-5.padding-bottom-5.border-solid-bottom-1 #{ __('_SCHEDULE_MAP_SELECTED_CLINIC_TITLE') }
+                                    button.btn.blue-hoki.pull-right.margin-top-5(type='button' title= __('_SCHEDULE_MAP_SELECTED_CLINIC_PATH_BUTTON') data-toggle="tooltip")#clinic-path
+                                        i.fa.fa-car
+                                    h4.bold
+                                        span#selected-clinic-name
+                                    p
+                                        span#selected-clinic-address.italic
+                                        br
+                                        span#selected-clinic-phone
+                                    p#clinic-path-info.hidden
+                                        span #{ __('_MODALCLINICMAP_DISTANCE') }&nbsp;
+                                            span(class="bold clinic-distance-info")
+                                        br
+                                        span #{ __('_MODALCLINICMAP_TIME_TO_TRAVEL') }&nbsp;
+                                            span(class="bold clinic-duration-info")
+                            .row#selected-clinic-quick-rdvs.center-text
+                                .col-xl-offset-1.col-xl-10.col-lg-12
+                                    h4 #{ __('_SCHEDULE_MAP_TIME_SLOTS_SECTION_TITLE') }
+                                    #clinics-accordion.porlet.box.green.hidden
+                                        .portlet-title
+                                            .caption
+                                            .tools
+                                        .portlet-body
+                                            #accordion-content.panel-group.accordion
+                            .row#selected-clinic-access-full-schedule.center-text.margin-top-10
+                                .col-md-12
+                                    button#access-schedule-button.btn.btn-large.blue-hoki
+                                        | #{ __('_SCHEDULE_ACCESS_COMPLETE_SCHEDULE') }
+        .portlet.light#selected-clinic-full-schedule-portlet
+            .portlet-title.portlet-title-clickable
+                .caption
+                    i.fa.fa-th.font-green-sharp
+                    span.caption-subject.font-green-sharp.bold.uppercase
+                        span &nbsp; #{ __('_SCHEDULE_MAP_FULL_SCHEDULE_PANEL_TITLE') }
+                        span#schedule-portlet-title-clinic-name
+                .tools
+                    a.collapse.toggle#toggle-collapse-map-full-schedule(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+            .portlet-body
+                .row
+                    .col-md-12
+                        table#map-table.table.table-striped.table-bordered.rdvTable
+                            thead#map-table-header
+                                tr.bg-blue-hoki
+                                    th.rdvHour
+                                        h4= __('_PLACEMANAGEMENT_PREVIEW_TABLE_LBL_HOUR')
+                            tbody
+
+include _mapsQuickRdv

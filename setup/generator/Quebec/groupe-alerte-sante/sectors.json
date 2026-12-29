@@ -1,0 +1,53 @@
+[
+  {
+    "sectorId": 40,
+    "language": {
+      "fr": {
+        "name": "Secteur 1",
+        "description": "Secteur 1"
+      },
+      "en": {
+        "name": "Sector 1",
+        "description": "Sector 1"
+      }
+    },
+    "clinicIds": [
+      "132",
+      "133"
+    ]
+  },
+  {
+    "sectorId": 41,
+    "language": {
+      "fr": {
+        "name": "Secteur 2",
+        "description": "Secteur 2"
+      },
+      "en": {
+        "name": "Sector 2",
+        "description": "Sector 2"
+      }
+    },
+    "clinicIds": [
+      "134",
+      "135"
+    ]
+  },
+  {
+    "sectorId": 42,
+    "language": {
+      "fr": {
+        "name": "Secteur 3",
+        "description": "Secteur 3"
+      },
+      "en": {
+        "name": "Sector 3",
+        "description": "Sector 3"
+      }
+    },
+    "clinicIds": [
+      "136",
+      "137"
+    ]
+  }
+]

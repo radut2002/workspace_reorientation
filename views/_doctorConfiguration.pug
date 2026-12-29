@@ -1,0 +1,71 @@
+.row#configuration-panel.hidden
+	.col-md-12
+		.portlet.light
+			.portlet-title.portlet-title-clickable
+				.caption
+					#configuration-new-doctor.hidden
+						i.fa.fa-plus-circle.font-green-sharp
+						span.caption-subject.font-green-sharp.bold.uppercase
+							span &nbsp; #{ __('_DOCTORMANAGEMENT_CREATION_PORTLET_TITLE') }
+							span#configuration-new-doctor-name
+					#configuration-selected-doctor.hidden
+						i.fa.fa-cogs.font-green-sharp
+						span.caption-subject.font-green-sharp.bold.uppercase
+							span &nbsp; #{ __('_DOCTORMANAGEMENT_CONFIGURATION_PORTLET_TITLE') }
+							span#configuration-selected-doctor-name
+				.tools
+					a.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+			.portlet-body
+				.row
+					.col-md-12
+						.form-group
+							h4= __('_DOCTORMANAGEMENT_HDR_NAME')
+								span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+							h5#doctor-name
+				.row.hidden.margin-bottom-5.font-yellow-gold#doctor-name-warning
+					.col-md-12
+						i.fa.fa-exclamation-triangle
+						span &nbsp;
+						span= __('_DOCTORMANAGEMENT_CREATE_NAME_WARNING')
+				.row
+					.col-md-12
+						.form-group
+							h4.margin-bottom-0= __('_DOCTORMANAGEMENT_HDR_ADDRESS')
+								span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+								span &nbsp;
+								i.fa.fa-map-o.font-size-16.tooltips.map-address-icon#address-maps-link
+								span &nbsp;
+								i.fa.fa-question-circle.font-size-16.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="right" data-animation="false" title=__('_PLACEMANAGEMENT_PLACE_CONFIGURATION_CLINIC_ADDRESS_TOOLTIP'))
+							p.italic.margin-bottom-10= __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ADDRESS_DETAILS')
+							h5#doctor-address
+				.row
+					.col-md-12
+						.form-group
+							h4= __('_DOCTORMANAGEMENT_HDR_PHONE')
+							h5#doctor-phone
+				.row
+					.col-md-12
+						.form-group
+							h4= __('_DOCTORMANAGEMENT_HDR_HOSPITALS')
+								span.required.hidden(aria-required="true") &nbsp;*&nbsp;
+							if(user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+								if (hospitals.length > 1)
+									h5#doctor-hospital
+								else
+									h5 !{ hospitals[0].description }
+							else
+								h5 #{ userHospital }
+				.row
+					.col-md-12
+						.form-group
+							h4= __('_DOCTORMANAGEMENT_HDR_DOCTOR_STATUS')
+							label.font-size-16
+								input#active-status.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="active-status" disabled)
+								| #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_ACTIVE_STATE') }
+				.row#create-doctor-row.hidden
+					.col-md-12
+						.btn-group.pull-right.margin-left-25.padding-top-15
+							button#doctor-save-button.btn.btn-lg.green-haze= __('_COMMON_SAVE')
+						.btn-group.pull-right.padding-top-15
+							button#doctor-cancel-button.btn.btn-lg.btn-default= __('_COMMON_CANCEL')
+

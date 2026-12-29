@@ -1,0 +1,273 @@
+.row.margin-top-15
+    .col-md-8
+        h4= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_INTRO_MSG')
+    .col-md-4
+        #display-mode-group(style="float:right;")
+            p.font-lg.font-blue-hoki.margin-bottom-0= __('_PLACEMANAGEMENT_BASE_SCHEDULES_DISPLAY_24H_MODE_LABEL')
+                input#base-schedule-display-mode-switch(type="checkbox" name="base-schedule-display-mode-switch")
+//- DAYS THAT CAN BE CLICKED
+.row.margin-top-15
+    .col-md-9
+        .btn-group.base-schedule-days
+            a.base-schedule-day-button.icon-btn
+            a.base-schedule-day-button.icon-btn
+            a.base-schedule-day-button.icon-btn
+            a.base-schedule-day-button.icon-btn
+            a.base-schedule-day-button.icon-btn
+            a.base-schedule-day-button.icon-btn
+            a.base-schedule-day-button.icon-btn
+        .btn-group.base-schedule-days.margin-left-25
+            a.base-schedule-day-button.icon-btn
+                .day-name=__('_PLACEMANAGEMENT_CONFIGURATION_HOLIDAY_LABEL')
+    .col-md-3
+        if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT)
+            button#approve-planned-hours-btn.btn.btn-lg.green-haze.pull-right(data-qa="place-management-button-approve-schedule")
+                i.fa.fa-check &nbsp;
+                span=__('_PLACEMANAGEMENT_APPROVE_PLANNED_HOURS_BUTTON_LABEL')
+//- SCHEDULE TITLE - NB OF OPEN SLOTS
+.row.margin-top-15.margin-bottom-15
+    .col-md-5.center-text.center-block(style="padding:0;")
+        h3
+            u#base-schedule-current-label= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_CURRENT_LABEL')
+            .form-group
+                .row.margin-top-15
+                    .col-xs-6.col-md-offset-3
+                        select#base-schedule-select.form-control
+    .col-md-1.center-text.center-block
+        i.fa.fa-arrow-right#header-center-arrow(style="font-size:40px;")
+    .col-md-6.center-text.center-block(style="padding:0;")
+        h3
+            u= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_PROPOSED_LABEL')
+        button#save-schedule-button.btn.btn-lg.green-haze.center-block(data-qa="place-management-button-save-schedule")
+            i.fa.fa-floppy-o &nbsp;
+            span #{ __('_PLACEMANAGEMENT_SAVE_SCHEDULE_BTN') }
+
+//- SCHEDULES
+.row
+    .col-md-5
+        .form-group#schedule-hours-form-group.center-block(style="border: 2px solid lightgrey;")
+            .row.margin-top-15
+                .col-md-12.col-xl-5
+                    #schedule-open-hour-group
+                        .row
+                            .col-md-11.col-md-offset-1
+                                p.font-lg.font-grey-cascade= __('_PLACEMANAGEMENT_SCHEDULE_OPEN_AT')
+                        .row
+                            .col-md-8.col-md-offset-1.col-xl-8.col-xl-offset-1
+                                div.time-picker-preview-group#schedule-time-picker-open-hour-group(style="display:inline-table;")
+                                    input.time-picker-preview.form-control.timepicker#schedule-time-picker-open-hour(type="text", style="cursor:not-allowed;", size="16", disabled readonly, name="openTime", value=""  data-qa="place-management-schedule-time-picker-open-time")
+                                    span.input-group-btn#schedule-timepicker-open-hour-clock-btn
+                                        button.btn.default(type="button" style="cursor:not-allowed;")
+                                            i.fa.fa-clock-o
+                .col-md-12.col-xl-7
+                    #schedule-close-hour-group
+                        .row
+                            .col-md-11.col-md-offset-1
+                                p.font-lg.font-grey-cascade= __('_PLACEMANAGEMENT_SCHEDULE_CLOSE_AT')
+                        .row
+                            .col-md-8.col-md-offset-1.col-xl-6.col-xl-offset-1
+                                div.time-picker-preview-group#schedule-time-picker-close-hour-group(style="display:inline-table;")
+                                    input.time-picker-preview.form-control.timepicker#schedule-time-picker-close-hour(type="text", style="cursor:not-allowed;", size="16", disabled readonly, name="closeTime", value="" data-qa="place-management-schedule-time-picker-close-time")
+                                    span.input-group-btn#schedule-timepicker-close-hour-clock-btn
+                                        button.btn.default(type="button" style="cursor:not-allowed;")
+                                            i.fa.fa-clock-o
+            if (canConfigurePatientLimit)
+                -
+                    const options = [999]
+
+                    for (var i = 0; i < 85; i++) {
+                        options.push(i);
+                    }
+                .row
+                    .col-md-12.col-xl-5
+                        #schedule-patient-limit-config-group
+                            .row
+                                .col-md-11.col-md-offset-1.col-xl-10.col-xl-offset-1
+                                    p.font-lg.font-grey-cascade
+                                        i.fa.fa-lock
+                                        | &nbsp;#{__('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_PATIENT_LIMIT_LABEL')}&nbsp;
+                                        i.fa.fa-info-circle.patient-limit-label-info
+                            .row
+                                .col-md-8.col-md-offset-1
+                                    select#schedule-patient-limit-config-select.form-control(name="patientLimit" style="cursor:not-allowed;" disabled readonly)
+                                        each opt, index in options
+                                            if (opt === 0)
+                                            else if (opt === 999)
+                                                option(value="999").selected= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_NO_LIMIT_LABEL')
+                                            else
+                                                option(value=opt) #{ opt }
+                    .col-md-12.col-xl-7
+                        #schedule-unknown-patient-limit-config-group
+                            .row
+                                .col-md-11.col-md-offset-1.col-xl-10.col-xl-offset-1
+                                    p.font-lg.font-grey-cascade
+                                        i.fa.fa-unlock-alt
+                                        | &nbsp;#{__('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_UNKNOWN_PATIENT_LIMIT_LABEL')}&nbsp;
+                                        i.fa.fa-info-circle.unknown-patient-limit-label-info
+                            .row
+                                .col-md-8.col-md-offset-1.col-xl-6.col-xl-offset-1
+                                    select#schedule-unknown-patient-limit-config-select.form-control(name="unknownPatientLimit" style="cursor:not-allowed;" disabled readonly)
+                                        each opt, index in options
+                                            if (opt === 999)
+                                                option(value="999").selected= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_NO_LIMIT_LABEL')
+                                            else if (opt === 0)
+                                                option(value="0")= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_KNOWN_PATIENT_ONLY_LABEL')
+                                            else
+                                                option(value=opt) #{ opt }
+
+                #schedule-base-schedule-patient-limits-full-day-option-template.hidden
+                    -
+                        const options2 = []
+
+                        for (var i = 85; i < 145; i++) {
+                            options2.push(i);
+                        }
+                    each opt2, index in options2
+                        option.base-schedule-full-day-option(value=opt2) #{ opt2 }
+                .row
+                    .col-md-12.col-xl-6
+                        .row.margin-top-15
+                            .col-md-11.col-md-offset-1
+                                h4#nb-open-slot-label-readonly
+            .row.margin-left-10.margin-right-10.margin-bottom-10
+                .col-md-12
+                    #base-schedule-overlay-container
+                        div#base-schedule-overlay-skin
+                        table#base-schedule-readonly-table.table.table-striped.table-bordered.rdvTable.smallPreview
+                            thead
+                                tr.bg-blue-hoki
+                                    th.rdvHour
+                                        h4= __('_PLACEMANAGEMENT_PREVIEW_TABLE_LBL_HOUR')
+                                    th
+                                        h4.base-schedule-header-title
+                            tbody
+    .col-md-1
+        i.fa.fa-arrow-right#schedule-center-arrow(style="font-size:40px;")
+    .col-md-6
+        .form-group#planned-hours-form-group.center-block(style="border: 2px solid lightgrey;")
+            .row.margin-top-15
+                .col-md-12.col-xl-5
+                    #open-hour-group
+                        .row
+                            .col-md-11.col-md-offset-1
+                                p.font-lg.font-blue-hoki= __('_PLACEMANAGEMENT_SCHEDULE_OPEN_AT')
+                        .row
+                            .col-md-7.col-md-offset-1
+                                div.time-picker-preview-group#time-picker-open-hour-group(style="display:inline-table;")
+                                    input.time-picker-preview.form-control.timepicker#time-picker-open-hour(type="text", size="16", readonly, name="openTime", value=""  data-qa="place-management-time-picker-open-time")
+                                    span.input-group-btn#timepicker-open-hour-clock-btn
+                                        button.btn.default(type="button")
+                                            i.fa.fa-clock-o
+                .col-md-12.col-xl-7
+                    #close-hour-group
+                        .row
+                            .col-md-11.col-md-offset-1
+                                p.font-lg.font-blue-hoki= __('_PLACEMANAGEMENT_SCHEDULE_CLOSE_AT')
+                        .row
+                            .col-md-7.col-md-offset-1.col-xl-5.col-xl-offset-1
+                                div.time-picker-preview-group#time-picker-close-hour-group(style="display:inline-table;")
+                                    input.time-picker-preview.form-control.timepicker#time-picker-close-hour(type="text", size="16", readonly, name="closeTime", value="" data-qa="place-management-time-picker-close-time")
+                                    span.input-group-btn#timepicker-close-hour-clock-btn
+                                        button.btn.default(type="button")
+                                            i.fa.fa-clock-o
+            .row
+                .col-md-12.col-xl-5
+                    .row
+                        .col-md-11.col-md-offset-1
+                            span.help-block#planned-hours-help-block.hidden #{ __('_PLACEMANAGEMENT_PLANNED_HOURS_FORM_ERROR') }
+                            span.help-block#planned-hours-time-help-block.hidden #{ __('_PLACEMANAGEMENT_PLANNED_HOURS_FORM_TIME_ERROR') }
+
+            if (canConfigurePatientLimit)
+                -
+                    const options = [999]
+
+                    for (var i = 0; i < 85; i++) {
+                        options.push(i);
+                    }
+                .row
+                    .col-md-12.col-xl-5
+                        #patient-limit-config-group
+                            .row
+                                .col-md-11.col-md-offset-1
+                                    p.font-lg.font-blue-hoki
+                                        i.fa.fa-lock
+                                        | &nbsp;#{__('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_PATIENT_LIMIT_LABEL')}&nbsp;
+                                        i.fa.fa-info-circle.patient-limit-label-info
+                            .row
+                                .col-md-7.col-md-offset-1
+                                    select#patient-limit-config-select.form-control(name="patientLimit" style="cursor:pointer;")
+                                        each opt, index in options
+                                            if (opt === 0)
+                                            else if (opt === 999)
+                                                option(value="999").selected= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_NO_LIMIT_LABEL')
+                                            else
+                                                option(value=opt) #{ opt }
+                    .col-md-12.col-xl-7
+                        #unknown-patient-limit-config-group
+                            .row
+                                .col-md-11.col-md-offset-1
+                                    p.font-lg.font-blue-hoki
+                                        i.fa.fa-unlock-alt
+                                        | &nbsp;#{__('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_UNKNOWN_PATIENT_LIMIT_LABEL')}&nbsp;
+                                        i.fa.fa-info-circle.unknown-patient-limit-label-info
+                            .row
+                                .col-md-7.col-md-offset-1.col-xl-5.col-xl-offset-1
+                                    select#unknown-patient-limit-config-select.form-control(name="unknownPatientLimit" style="cursor:pointer;")
+                                        each opt, index in options
+                                            if (opt === 999)
+                                                option(value="999").selected= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_NO_LIMIT_LABEL')
+                                            else if (opt === 0)
+                                                option(value="0")= __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_KNOWN_PATIENT_ONLY_LABEL')
+                                            else
+                                                option(value=opt) #{ opt }
+
+                #base-schedule-patient-limits-full-day-option-template.hidden
+                    -
+                        const options2 = []
+
+                        for (var i = 85; i < 145; i++) {
+                            options2.push(i);
+                        }
+                    each opt2, index in options2
+                        option.base-schedule-full-day-option(value=opt2) #{ opt2 }
+                .row
+                    .col-md-12.col-xl-6
+                        .row.margin-top-15
+                            .col-md-11.col-md-offset-1
+                                h4#nb-open-slot-label
+            .row.margin-left-10.margin-bottom-10
+                .col-md-11
+                    table#base-schedule-table.table.table-striped.table-bordered.rdvTable.smallPreview
+                        thead
+                            tr.bg-blue-hoki
+                                th.rdvHour
+                                    h4= __('_PLACEMANAGEMENT_PREVIEW_TABLE_LBL_HOUR')
+                                th
+                                    h4.base-schedule-header-title
+                        tbody
+<!-- Clinic creation section -->
+.row#create-schedule-row.hidden
+    .col-md-12
+        .btn-group.pull-left.padding-top-15
+            button.place-reload-page-btn.btn.btn-lg.btn-default
+                i.fa.fa-arrow-left
+                | &nbsp; #{ __('_PLACEMANAGEMENT_RETURN_TO_PENDING_CLINIC_LIST') }
+        .btn-group.pull-right.padding-top-15
+            button#create-schedule-save-button.btn.btn-lg.green-haze= __('_PLACEMANAGEMENT_CREATE_SAVE_AND_NEXT_BUTTON')
+        .btn-group.pull-right.padding-top-15(style="padding-right: 25px;")
+            button#create-schedule-skip-step-button.btn.btn-lg.red.skip-step-button
+                i.fa.fa-share &nbsp;
+                span #{ __('_PLACEMANAGEMENT_CREATE_SKIP_STEP_BUTTON') }
+<!-- END Clinic creation section -->
+.row
+    .col-md-12
+        .portlet.box.green-haze#schedules-list-whole-portlet
+            .portlet-title.portlet-title-clickable
+                .caption.caption-md#schedules-list-title
+                    i.fa.fa-list
+                    span &nbsp;#{ __('_PLACEMANAGEMENT_BASE_SCHEDULES') }&nbsp;
+            .portlet-body
+                #portlet-schedules-list-table
+                    .row
+                        .col-md-12.center-block.position-relative
+                            table#schedules-list-table.table.table-striped.table-bordered

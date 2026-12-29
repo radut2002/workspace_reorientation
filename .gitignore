@@ -1,0 +1,26 @@
+.idea/workspace.xml
+.idea/misc.xml
+lib/refactor rdv.js
+node_modules
+.idea/
+newrelic_agent.log
+.env
+.env.local
+.env.qa
+.env.devtest
+logs/
+npm-debug.log
+test/reports/
+download/
+.nyc_output/
+/setup/reorientation-test/injectData.js
+locales/
+to-translate/
+.vscode/
+.scannerwork/
+setup/generator/generated
+setup/TestData/db_rdvs_createTestData.local.js
+license-checker-result/
+/flexera_output/
+/data/db
+test/automated/

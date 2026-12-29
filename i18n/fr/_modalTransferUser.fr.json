@@ -1,0 +1,7 @@
+{
+    "_MODAL_TRANSFER_USER_TITLE": "Transfert d'un utilisateur",
+    "_MODAL_TRANSFER_USER_SELECTED_USERNAME": "Nom de l'utilisateur :",
+    "_MODAL_TRANSFER_USER_SELECTED_USEREMAIL": "Courriel de l'utilisateur :",
+    "_MODAL_TRANSFER_USER_TRANSFER_BUTTON": "Confirmer la demande",
+    "_MODAL_TRANSFER_USER_MESSAGE": "Le gestionnaire du nouveau lieu de pratique recevra une demande d'activation pour cet utilisateur. Une fois l'activation faite, l'utilisateur sera désactivé pour votre lieu de pratique. Utilisez cette procédure si l’utilisateur a inscrit le mauvais lieu de pratique lors de la création de son compte."
+}

@@ -1,0 +1,66 @@
+extends profile
+
+block topPageStyles
+    link(href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css') rel="stylesheet" type="text/css")
+    link(href=getVersionedPath('/assets/global/plugins/select2/css/select2-bootstrap.min.css') rel="stylesheet" type="text/css")
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+
+
+block profile-content
+    .portlet.light
+        .portlet-body.form
+            form.request-form(action="" method="put")
+                input#email(type="hidden" value=user.email)                
+                .margin-bottom-15=__('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TITLE')
+                #request-form-places.form-group.margin-bottom-15
+                    label.control-label.profile-label= __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_PLACE')
+                    select#workplace.form-control.select2(type='select' name="newlieuPratique")
+                        option(value="")=""
+                        optgroup(label=__('_AUTH_HOSPITALS') + ' (' + places.hospitals.length + '/' + places.hospitals.length + ')')
+                            each h in places.hospitals
+                                option(value=h.placeId)= h.description
+                        optgroup(label=__('_AUTH_CLINICS') + ' (' + places.clinics.length + '/' + places.clinics.length + ')')
+                            each c in places.clinics
+                                option(value=c.placeId)= c.description
+                #request-form-options.form-group.margin-bottom-15
+                    label.control-label.profile-label= __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_CHANGE_TYPE_LABEL')
+                    .row
+                        .col-lg-6
+                            .row
+                                .col-xs-1.text-align-right
+                                    input#request-transfer(type='radio' value='transfer' name='requestoptions' disabled=!isTransferValid checked=isTransferValid)
+                                .col-xs-11
+                                    .bold= __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TRANSFER_TITLE')
+                                    .italic= __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TRANSFER_EXPLANATION')
+                        .col-lg-6
+                            .row
+                                .col-xs-1.text-align-right
+                                    input#request-add(type='radio' value='add' name='requestoptions' checked=!isTransferValid)
+                                .col-xs-11
+                                    .bold= __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_ADD_TITLE')
+                                    .italic= __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_ADD_EXPLANATION')
+            .form-actions
+                .row
+                    .col-md-12.text-right
+                        button#request-cancel-btn.btn.btn-default(type="button")= __('_COMMON_CANCEL')
+                        button#request-submit-btn.btn.btn-success(type="submit")= __('_COMMON_SAVE_MODIFICATIONS')
+
+block pageScripts
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.full.min.js'))       
+    script(src=getVersionedPath('/assets/other/fuse.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+
+    script.
+        var __places = !{ JSON.stringify( places ) };
+        var __i18n = {
+            authPlacePlaceholder: "#{ __('_AUTH_PLACE_PLACEHOLDER')}",
+            authNoResultsFound: "#{ __('_COMMON_NO_RESULTS_FOUND')}",
+            profileLocationChangeRequestSaveMessage: "#{ __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_SAVE_MESSAGE') }",
+            profileAccountUserProfilSaveTitle: "#{ __('_PROFILE_ACCOUNT_USER_PROFIL_SAVE_TITLE') }",
+            profileAccountChangeRequestProceedErrorTooltip: "#{ __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_PROCEED_ERROR_TOOLTIP') }",
+        };
+    
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/select2Common.js'))
+    script(src=getVersionedPath('/scripts/placesCommonController.js'))
+    script(src=getVersionedPath('/scripts/userProfileChangeLocationRequestController.js'))

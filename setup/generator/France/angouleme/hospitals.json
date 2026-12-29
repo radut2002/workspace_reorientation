@@ -1,0 +1,29 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "Rond point de Girac, 16959 Angoulême, France",
+    "formattedAddress": "Rond point de Girac, 16959 Angoulême, France",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "92",
+      "93",
+      "94",
+      "95"
+    ],
+    "parentPlaces": [
+      "90"
+    ],
+    "sectorIds": [
+      90,
+      91
+    ],
+    "name": "Hôpital Angoulême 91",
+    "description": "Hôpital Angoulême 91",
+    "placeId": "91"
+  }
+]

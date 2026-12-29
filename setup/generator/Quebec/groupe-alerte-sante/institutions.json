@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Établissement Groupe Alerte Santé",
+    "description": "Établissement Groupe Alerte Santé",
+    "placeType": "ciusss",
+    "registrable": false,
+    "active": true,
+    "address": "440 Boulevard Sainte-Foy, Longueuil, QC J4J 5G5",
+    "formattedAddress": "440 Boulevard Sainte-Foy, Longueuil, QC J4J 5G5, Canada",
+    "phone": "555-555-5555",
+    "logoImage": "logo_generic.png",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "131"
+    ],
+    "parentPlaces": [],
+    "licenseType": "full",
+    "locale": "fr",
+    "timezone": "America/New_York",
+    "placeId": "130"
+  }
+]

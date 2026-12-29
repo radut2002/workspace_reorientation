@@ -1,0 +1,28 @@
+
+---
+places:
+  institutions:
+  - "Établissement Angoulême (90)"
+  hospitals:
+  - "Hôpital Angoulême 91 (91)"
+  clinics:
+  - "Clinique 92 (92)"
+  - "Clinique 93 (93)"
+  - "Clinique 94 (94)"
+  - "Clinique 95 (95)"
+sectors:
+  - "Secteur Ouest (90)"
+  - "Secteur Sud (91)"
+users:
+  - "GestEtablissement Angoulême (gestetablissement.90@ang.logibec.com)"
+  - "InfTriage Angoulême (inftriage.91@ang.logibec.com)"
+  - "InfSearch Angoulême (infsearch.91@ang.logibec.com)"
+  - "AgtClinic Angoulême (agtclinic.92@ang.logibec.com)"
+  - "GestClinic Angoulême (gestclinic.92@ang.logibec.com)"
+  - "AgtClinic Angoulême (agtclinic.93@ang.logibec.com)"
+  - "GestClinic Angoulême (gestclinic.93@ang.logibec.com)"
+  - "AgtClinic Angoulême (agtclinic.94@ang.logibec.com)"
+  - "GestClinic Angoulême (gestclinic.94@ang.logibec.com)"
+  - "AgtClinic Angoulême (agtclinic.95@ang.logibec.com)"
+  - "GestClinic Angoulême (gestclinic.95@ang.logibec.com)"
+

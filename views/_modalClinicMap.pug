@@ -1,0 +1,34 @@
+<!-- Clinic maps modal. -->
+- var formatter = new Intl.NumberFormat(specificLocale);
+.hidden
+    #sector-maps-modal-title
+        i.fa.fa-map-marker
+        span.caption-subject.font-green-haze.bold.uppercase &nbsp;#{ __('_MODALCLINICMAP_TITLE') }
+    each sector in sectors
+        .row(id='sector-' + sector.sectorId + '-maps-modal-body')
+            .col-md-12
+                .portlet.light
+                    .portlet-body
+                        ul.nav.nav-tabs
+                            each clinic, index in sector.clinics
+                                li(class=(index === 0 ? 'active' : ''))
+                                    a.clinic-map-tab(
+                                        href='#clinic-' + clinic.placeId + '-map',
+                                        data-toggle="tab",
+                                        data-clinic-id=clinic.placeId
+                                    ) #{ clinic.description }
+                        .tab-content
+                            each clinic, index in sector.clinics
+                                - var classes = [ 'tab-pane', 'fade' ];
+                                - if (index === 0) classes = classes.concat('active', 'in');
+                                div(id='original-clinic-' + clinic.placeId + '-map', class=classes)
+                                    h4 #{ __('_MODALCLINICMAP_DISTANCE') }&nbsp;
+                                        span(class="bold clinic-" + clinic.placeId + "-distance-info") 
+                                          i.fa.fa-spinner.fa-pulse
+                                    h4 #{ __('_MODALCLINICMAP_TIME_TO_TRAVEL') }&nbsp;
+                                        span(class="bold clinic-" + clinic.placeId + "-duration-info")
+                                          i.fa.fa-spinner.fa-pulse
+                                    div(class='clinic-' + clinic.placeId + '-map-container clinic-map-container')
+                                        div
+                                            i.fa.fa-spinner.fa-pulse
+                                    div(class="clinic-" + clinic.placeId + "-copyrights center-text")

@@ -1,0 +1,25 @@
+#add-clinics-section-template.hidden
+    .add-clinics-to-sector-panel.hidden
+        .portlet.light
+            .portlet-title
+                .caption
+                    i.fa.fa-plus.font-green-sharp
+                    span.caption-subject.font-green-sharp.bold.uppercase
+                        | &nbsp; #{ __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SECTION_TITLE') } &nbsp;
+                        span.add-clinics-to-sector-selected-sector-name
+            .portlet-body.form
+                .row
+                    .col-md-12.text-right
+                        .margin-bottom-15.text-align-left  
+                            span.add-clinics-to-sector-nb-clinics-to-add.font-size-16= __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NB_CLINICS_TO_ADD_LABEL')
+                        .margin-bottom-20
+                            select.clinics-multiselect
+                        .margin-bottom-15.text-align-left.add-clinics-to-sector-non-floating-clinic-error.hidden
+                            i.fa.fa-exclamation-triangle.font-yellow-lemon
+                            | &nbsp; #{ __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NON_FLOATING_CLINIC_ERROR') }
+                        button.add-clinics-to-sector-cancel-btn.btn.btn-danger(type="button")
+                            i.fa.fa-times 
+                            | &nbsp; #{ __('_COMMON_CANCEL') }
+                        button.add-clinics-to-sector-add-btn.btn.btn-success.default.disabled(type="button")
+                            i.fa.fa-floppy-o
+                            | &nbsp; #{ __('_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_BUTTON_LABEL') }

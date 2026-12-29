@@ -1,0 +1,20 @@
+<!-- Modal Save Planned Hours -->
+.hidden
+    #save-planned-hours-help-content
+        .row
+            .col-md-12.form-inline
+                label.font-lg.font-blue-hoki= __('_MODALSAVEPLANNEDHOURS_DATE_EFFECTIVE_LBL')
+                .input-group.date.date-picker.date-picker-effective-date-group(style="width: 180px")
+                    input.date-picker-effective-date.form-control(type="text", size="16", readonly, name="dateEffective", value="")
+                    span.input-group-btn.date-picker-calendar-button
+                        button.btn.default(type="button")
+                            i.fa.fa-calendar
+        .row.save-planned-modal-warning.hidden
+            .col-md-12
+                h5
+                    span.fa.fa-exclamation-triangle.color-orange
+                    | &nbsp;
+                    span= __('_MODALSAVEPLANNEDHOURS_WARNING_MSG')
+        .row
+            .col-md-offset-2.col-md-8
+                .margin-top-10.margin-bottom-10 __plannedHours

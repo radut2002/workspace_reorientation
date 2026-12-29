@@ -1,0 +1,47 @@
+.row#configuration-panel.hidden
+    .col-md-12
+        .portlet.light
+            .portlet-title.portlet-title-clickable
+                .caption
+                    i.fa.fa-cogs.font-green-sharp
+                    span.caption-subject.font-green-sharp.bold.uppercase 
+                        span &nbsp; #{ __('_PLACEMANAGEMENT_CONFIGURATION_PORTLET_TITLE') }
+                        span#configuration-selected-clinic-name
+                .tools
+                    a.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+            .portlet-body
+                .row
+                    .col-md-12
+                        .tabbable-custom.teal-tab-custom
+                            ul.nav.nav-tabs
+                                li.active
+                                    a(href='#basic-info' data-toggle="tab", aria-expanded="true")
+                                        .caption.caption-md
+                                            i.fa.fa-info-circle
+                                            span &nbsp;#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_TITLE') }&nbsp;
+                                li
+                                    a#base-schedule-nav-tab(href='#base-schedule' data-toggle="tab", aria-expanded="true")
+                                        .caption.caption-md
+                                            i.fa.fa-calendar
+                                            span &nbsp; #{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_NAV_TAB_MSG') } &nbsp;
+                                li
+                                    a#exclusion-blocs-nav-tab(href='#exclusion-blocs' data-toggle="tab", aria-expanded="true")
+                                        .caption.caption-md
+                                            i.fa.fa-ban
+                                            span &nbsp; #{ __('_PLACEMANAGEMENT_EXCLUSION_BLOCS_TITLE')} &nbsp;
+                            .tab-content
+                                .tab-pane.fade.active.in(id='basic-info')
+                                    include _placeConfigBasicInfos
+                                .tab-pane.fade(id='base-schedule')
+                                    include _placeConfigBaseSchedule
+                                .tab-pane.fade(id='exclusion-blocs')
+                                    .row
+                                        .col-md-12
+                                            #exclusion-blocs-table
+                                            #exclusion-blocs-template.display-none
+                                                .exclusion-complaint-wrapper
+                                                    span.margin-left-40.excluded-complaint#pathology-name
+                                                    span.excluded-complaint-id.display-none#pathology-id
+                                    .row
+                                        .col-md-12
+                                            include _placeExclusionBlocks

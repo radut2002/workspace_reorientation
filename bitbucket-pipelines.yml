@@ -1,0 +1,48 @@
+
+# -----
+# Build pipeline for Logibec Redirection with tests
+image: node:11.12.0
+clone:
+  depth: full
+pipelines:
+  branches:
+    master:
+    - step:
+        name: Build and Run unit tests
+        caches:
+        - node
+        script:
+        - date #Get date with current timezone
+        - npm install
+        - npm run createLanguageFiles
+        - npm run sonarqube-scanner
+        - npm run --silent compatibility-checker
+    - step:
+        name: DB dataset init
+        image: mongo
+        script:
+        # Flush testbuild data collections
+        - mongo "$DB_SCHEME://$DB_URI_SHELL" -u $DB_ADMIN_USER -p $DB_ADMIN_PASSWORD --eval "db.dropDatabase();"
+        # Inject fresh testbuild data
+        - cd setup/reorientation-qa
+        - mongo "$DB_SCHEME://$DB_URI_SHELL" -u $DB_USER -p $DB_PASSWORD runAllScripts_automated.js
+    - step:
+        name: Deploy to testbuild
+        script:
+        - git push https://heroku:$HEROKU_API_KEY_BUILD@git.heroku.com/$HEROKU_APP_NAME_BUILD.git HEAD:master -f
+    - step:
+        name: Automated tests
+        caches:
+        - docker
+        image: katalonstudio/katalon:7.2.3
+        services:
+        - docker
+        script:
+        - katalonc.sh -browserType="Chrome" -retry=0 -statusDelay=15 -executionProfile="Build" -testSuiteCollectionPath="Test Suites/MasterSuite" -projectPath=./test/automated -reportFolder=./test-reports -apiKey=$KATALON_API_KEY
+        after-script:
+        # Do something with the report
+        - echo "after script has run!"
+    - step:
+        name: Deploy to CI
+        script:
+        - git push https://heroku:$HEROKU_API_KEY@git.heroku.com/$HEROKU_APP_NAME.git HEAD

@@ -1,0 +1,18 @@
+.portlet.light.col-lg-10.col-lg-offset-1.col-xl-8.col-xl-offset-2
+    .portlet-title 
+        .caption 
+            i.fa.fa-external-link.font-green-sharp
+            span.caption-subject.font-green-sharp.bold.uppercase
+                span &nbsp; #{ __('_EXT_SYS_REDIRECTION_TITLE') }
+    .portlet-body.form.font-size-14
+        p #{ __('_EXT_SYS_REDIRECTION_PARA_1') }
+        p.bold #{ __('_EXT_SYS_REDIRECTION_PARA_3')}
+        p.bold #{ __('_SCHEDULE_TAKE_RDV_COMPLAINT') }
+            | #{selectedComplaint.longName}
+        if (suspectedCovid)
+            p.custom-pandemic-text-color.bold #{ __('_CONFIRMRDV_PATIENT_COVID_MSG') }
+        p #{ __('_EXT_SYS_REDIRECTION_PARA_2') }
+        .row.form-actions
+            .col-lg-12.text-align-right
+                button.btn.btn-success(type='button')#take-ext-appt-button 
+                    | #{ __('_EXT_SYS_REDIRECTION_COMPLETE_REDIRECTION_BUTTON') }

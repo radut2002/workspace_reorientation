@@ -1,0 +1,25 @@
+{
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_EYE_BUTTON_TOOLTIP": "Aperçu des instructions du bon de rendez-vous",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_TICKET_PREVIEW_TEXT": "<b>Vous devez vous présenter au cabinet 30 minutes avant l'heure de votre rendez-vous</b> (voir encadré ci-dessous). Selon l’affluence au cabinet, certains délais peuvent se produire. Si vous ne pouvez pas vous présenter au rendez-vous, communiquez le plus tôt possible avec le cabinet pour annuler celui-ci. Il sera attribué à une autre personne.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_POSSIBLE_PHONE_TICKET_PREVIEW_TEXT": "<b>Vous devez vous présenter au cabinet 30 minutes avant l'heure de votre rendez-vous</b> (voir encadré ci-dessous). Selon l’affluence au cabinet, certains délais peuvent se produire. Si vous ne pouvez pas vous présenter au rendez-vous, communiquez le plus tôt possible avec le cabinet pour annuler celui-ci. Il sera attribué à une autre personne. Avant votre rendez-vous, il est possible que le cabinet vous appelle au numéro de téléphone que vous avez fourni à l’inscription de l’urgence.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AFTER_SCHEDULING_TICKET_PREVIEW_TEXT": "<b>Vous devez vous diriger à votre domicile. Le cabinet entrera en contact téléphonique</b> avec vous au numéro de téléphone que vous avez fourni à l’inscription de l’urgence. Il est important de vous présenter à votre rendez-vous même si le cabinet ne vous a pas contacté. Le cabinet vous appellera <b>dans les prochaines heures.</b> L’heure prévue du rendez-vous (encadré ci-dessous) pourrait changer.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AT_SCHEDULED_TICKET_PREVIEW_TEXT": "<b>Vous devez vous diriger à votre domicile. Le cabinet entrera en contact téléphonique</b> avec vous au numéro de téléphone que vous avez fourni à l’inscription de l’urgence. Il est important de vous présenter à votre rendez-vous même si le cabinet ne vous a pas contacté. Le cabinet vous appellera <b>dans l’intervalle entre</b> 1 heure avant et 1 heure après l’heure de votre rendez-vous (encadré ci-dessous).",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_OTHER_DIRECTIVES_TICKET_PREVIEW_TEXT": "<b>Vous devez suivre les directives particulières qui vous sont remises à l’urgence.</b> Dans ce cas, ne tenez pas compte des informations incluses dans l’encadré ci-dessous.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_OWN_PATIENT_ONLY_STATUS_MESSAGE": "Le statut «&nbsp;Patients connus au cabinet seulement&nbsp;» est maintenant %s.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_OWN_PATIENT_ONLY_STATUS_TOOLTIP": "Indique que le cabinet reçoit uniquement des patients dont le médecin de famille travaille au cabinet. Une confirmation supplémentaire sera demandée lors de la prise de rendez-vous.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_SUPPORT_PANDEMIC_STATUS_HEADER": "Accepte des cas de COVID-19 au cabinet",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_OWN_PATIENT_STATUS_DETAILS": "Les limites partielles de patients non connus au cabinet paramétrées dans l'horaire de base (s'il y a lieu) ne s'appliqueront pas si ce statut est actif.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_UNKNOWN_PATIENT_LIMIT_TOOTLIP": "Une fois que la limite de patients non connus est atteinte, toutes les plages ouvertes restantes demanderont une confirmation que le patient est connu au cabinet avant de fixer un rendez-vous.",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLINIC_NAME_HEADER": "Nom abrégé du cabinet",
+    "_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_CLINIC_DESCRIPTION_HEADER": "Nom complet du cabinet",
+    "_PLACEMANAGEMENT_PREVIEW_TABLE_LBL_WARN_SELECT": "Sélectionnez un cabinet",
+    "_PLACEMANAGEMENT_PLACE_CONFIGURATION_SUPPORT_PANDEMIC_TOOLTIP": "Cabinet spécial recevant des cas connus ou suspectés de pandémie (COVID-19)",
+    "_PLACEMANAGEMENT_EDITABLE_PHONE_NUMBER_TOOLTIP": "Modifier le numéro de téléphone du cabinet médical.",
+    "_PLACEMANAGEMENT_EDITABLE_ADDRESS_TOOLTIP": "Modifier l'adresse du cabinet médical.",
+    "_PLACEMANAGEMENT_ADDRESS_PLACEHOLDER": "Adresse du cabinet médical",
+    "_PLACEMANAGEMENT_CREATE_CLINIC_BUTTON": "Création de cabinet",
+    "_PLACEMANAGEMENT_MODAL_DELETE_PENDING_PLACE_CONFIRMATION_TITLE": "Suppression du brouillon de configuration d'un cabinet",
+    "_PLACEMANAGEMENT_MODAL_DELETE_PENDING_PLACE_CONFIRMATION_MSG": "Êtes-vous certain de vouloir supprimer le brouillon de la configuration du cabinet «&nbsp;%clinicName&nbsp;» ?",
+    "_PLACEMANAGEMENT_TOAST_DELETE_PENDING_PLACE_SUCCESS_MSG": "Le brouillon de configuration du cabinet «&nbsp;%clinicName&nbsp;» a été supprimé avec succès."
+}
+

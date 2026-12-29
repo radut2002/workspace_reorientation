@@ -1,0 +1,7 @@
+{
+    "_EXT_SYS_REDIRECTION_TITLE": "Appointment with an External System",
+    "_EXT_SYS_REDIRECTION_PARA_1": "If the destination clinic is not available among your partner clinics or if you want to use another appointment scheduling system (e.g. Quebec Medical Appointment Scheduler, Doctolib, etc.), please complete the redirection process. You will then be able to book an appointment in the other system.",
+    "_EXT_SYS_REDIRECTION_PARA_2": "This confirms that the redirection steps have been successfully completed and that the redirection is safe. A confirmation number will be generated that you can enter as a reference in your other systems.",
+    "_EXT_SYS_REDIRECTION_PARA_3": "The medical algorithm used by Logibec Redirection has been proven safe when the appointment is on the same day or the next day.",
+    "_EXT_SYS_REDIRECTION_COMPLETE_REDIRECTION_BUTTON": "Complete the redirection"
+}

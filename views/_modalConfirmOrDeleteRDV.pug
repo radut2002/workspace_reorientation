@@ -1,0 +1,17 @@
+<!-- Delete rendez-vous modal. -->
+.hidden
+    #delete-rdv-modal-title #{ __('_MODALCONFIRMDELETE_TITLE')}
+    #delete-rdv-modal-body
+        p.bold #{ __('_MODALCONFIRMDELETE_SELECTED_PATIENT_ID')}
+        p#modal-confirm-rdv-patient-id(style="margin-bottom: 10px;")
+        p.bold #{ __('_MODALCONFIRMDELETE_SCHEDULED_DATE')}
+        p#modal-confirm-rdv-date(style="margin-bottom: 10px;")
+        p.bold #{ __('_SCHEDULECLINIC_PLACE_CREATOR_LABEL') }
+        p#modal-confirm-rdv-place-creator(style="margin-bottom: 10px;")
+        #personalized-spec-section.hidden
+            p.bold #{ __('_PLACEMANAGEMENT_PERSONALIZED_SPECIFICATION_INFO_LABEL') }
+            p#modal-confirm-rdv-personalized-spec(style="margin-bottom: 10px;")
+        p.bold #{ __('_SCHEDULECLINIC_PLACE_COMPLAINT_LABEL') }
+        p#modal-confirm-rdv-complaint(style="margin-bottom: 10px;")
+        p#modal-confirm-rdv-covid.custom-pandemic-text-color.h4.bold(style="margin-bottom: 10px;") #{ __('_CONFIRMRDV_PATIENT_COVID_MSG') }
+        p#delete-rdv-warning-message.h4.bold(style="margin-bottom: 10px;") #{ __('_MODALCONFIRMDELETE_WARNING')}

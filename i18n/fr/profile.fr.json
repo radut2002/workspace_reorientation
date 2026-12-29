@@ -1,0 +1,20 @@
+{
+    "_PROFILE_HEADER_TITLE": "Profil utilisateur",
+    "_PROFILE_HEADER_DESCRIPTION": "Visualisation et modification de votre profil",
+    "_PROFILE_ACCOUNT_SETTINGS_MENU": "Paramètres du compte",
+    "_PROFILE_ACCOUNT_USER_PROFIL_SAVE_TITLE": "Profil de l'utilisateur",
+    "_PROFILE_ACCOUNT_USER_PROFIL_SAVE_MESSAGE": "Le profil de l'utilisateur a été enregistré avec succès.",
+    "_PROFILE_ACCOUNT_PHONE": "Numéro de téléphone",
+    "_PROFILE_ACCOUNT_EXTENSION": "Numéro de poste",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_MENU": "Demande de changement de lieu de pratique",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_MENU_WRONG_VALUE": "Valeur invalide pour le type de changement de lieu de pratique",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TITLE": "Le gestionnaire du lieu de pratique sélectionné recevra une demande d’enregistrement similaire à une demande de création d'un nouveau compte.",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_PLACE": "Nouveau lieu de pratique",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_CHANGE_TYPE_LABEL": "Type de demande",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TRANSFER_TITLE": "Transfert",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TRANSFER_EXPLANATION": "Utilisez cette option pour changer de lieu de pratique (l’ancien lieu sera désactivé).",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_ADD_TITLE": "Ajout",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_ADD_EXPLANATION": "Utilisez cette option si vous désirez que votre profil soit activé dans plusieurs lieux de pratique. Une fois votre profil activé par le gestionnaire, vous devrez choisir votre lieu de pratique lors de chaque connexion.",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_PROCEED_ERROR_TOOLTIP": "Vous devez sélectionner un lieu avant de procéder.",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_SAVE_MESSAGE": "La demande de changement a été enregistrée avec succès."
+}

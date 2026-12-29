@@ -1,0 +1,24 @@
+
+---
+places:
+  institutions:
+  - "CQ (70)"
+  hospitals:
+  - "CQ-config-1 (71)"
+  - "CQ-config-2 (72)"
+  - "CQ-no-external (73)"
+  - "CQ-Main (74)"
+  - "CQ-ext-partners (75)"
+  - "CQ-external (76)"
+  - "CQ-exclusion (77)"
+  - "CQ-covid (78)"
+  - "CQ-CNESST (79)"
+  - "CQ-sector-list (81)"
+  - "CQ-Sisters (82)"
+  clinics:
+
+sectors:
+  - "Shared-sector (20)"
+  - "CQ-only-covid (21)"
+users:
+  - "Admin admin@logibec.com"

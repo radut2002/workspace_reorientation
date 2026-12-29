@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'REOR-missingIcons';
+  src:  url('REOR-missingIcons.eot');
+  src:  url('REOR-missingIcons.eot#iefix') format('embedded-opentype'),
+  url('REOR-missingIcons.ttf') format('truetype'),
+  url('REOR-missingIcons.woff') format('woff'),
+  url('REOR-missingIcons.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="reoricon-"]:before, [class*=" reoricon-"]:before,
+[class^="reoricon-"]:after, [class*=" reoricon-"]:after {
+  font-family: REOR-missingIcons;
+  font-style: normal;
+  margin-left: 0;
+  font-size: 32px;
+}
+
+.reoricon-tissue:before {
+  content: "\e900";
+}
+.reoricon-allergy-mod:before {
+  content: "\e901";
+}
+.reoricon-abcess-mod:before {
+  content: "\e902";
+}
+.reoricon-phlyc-mod:before {
+  content: "\e903";
+}

@@ -1,0 +1,842 @@
+{
+    "_id": {
+        "$oid": "55649dd04afa061100297ead"
+    },
+    "name": "Abrasion de la peau",
+    "complaintId": 101,
+    "longName": "Abrasion de la peau",
+    "specialMessage": "",
+    "CIs": [
+        "Secondaire à un trauma majeur"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55649e0d4afa061100297eae"
+    },
+    "name": "Abcès cutané",
+    "complaintId": 102,
+    "longName": "Abcès cutané",
+    "specialMessage": "",
+    "CIs": [
+        "Fièvre",
+        "Patient immuno-supprimé",
+        "Rougeur qui progresse rapidement",
+        "Localisation péri ou ischio-rectale"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55649e754afa061100297eaf"
+    },
+    "name": "Brûlure ou engelure",
+    "complaintId": 103,
+    "longName": "Brûlure / engelure mineure",
+    "specialMessage": "",
+    "CIs": [
+        "Atteinte circonférencielle",
+        "\u003e 5-10 % de la surface corporelle",
+        "Localisation : visage, organes génitaux externes",
+        "Causé par appareil sous pression",
+        "Non superficielle"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55649e8f4afa061100297eb0"
+    },
+    "name": "Échardes",
+    "complaintId": 104,
+    "longName": "Échardes",
+    "specialMessage": "",
+    "CIs": [
+        "Aucune contre-indication."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55649ee44afa061100297eb1"
+    },
+    "name": "Éruption cutanée",
+    "complaintId": 105,
+    "longName": "Éruption cutanée",
+    "specialMessage": "",
+    "CIs": [
+        "Fièvre",
+        "Symptômes respiratoires",
+        "Atteinte des muqueuses",
+        "Doute de réaction allergique",
+        "Doute de cellulite",
+        "Présence de pétéchies ou de purpura",
+        "Non localisée",
+        "Douleur sévère (6/10 et +)"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557701936582661100145ca2"
+    },
+    "name": "Lacération mineure",
+    "complaintId": 106,
+    "longName": "Lacération mineure",
+    "specialMessage": "",
+    "CIs": [
+        "Si RV en clinique impossible ≤ 24 hres pour la main et le visage",
+        "Si RV en clinique impossible ≤ 24 hres pour le reste",
+        "Saignement actif",
+        "Tentative de suicide",
+        "Atteinte à: langue, palais mou, cou, périnée, OGE",
+        "ATCD de trouble de la coagulation",
+        "Sous Anti-coagulant ou anti-plaquettaire",
+        "Signe d’infection",
+        "Altération des signes neuro-vasculaires distals à la plaie",
+        "Trauma pénétrant",
+        "Morsure",
+        "Doute de fracture sous jacente",
+        "Incapacité de bouger les articulations à proximitées (doute d’atteinte ligamentaire ou tendineuse)",
+        "Non mineure",
+        "Chez la clientèle pédiatrique: si sédation probable pour réparation"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577024b6582661100145ca4"
+    },
+    "name": "Ongle incarné ou panaris",
+    "complaintId": 107,
+    "longName": "Ongle incarné / panaris (rougeur / douleur ou inflammation au pourtour de  l’ongle)",
+    "specialMessage": "",
+    "CIs": [
+        "Aucune contre-indication."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577027b6582661100145ca5"
+    },
+    "name": "Phlyctène",
+    "complaintId": 108,
+    "longName": "Phlyctène",
+    "specialMessage": "",
+    "CIs": [
+        "Non localisée"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557702a16582661100145ca6"
+    },
+    "name": "Piqûre insecte",
+    "complaintId": 109,
+    "longName": "Piqûre d’insecte",
+    "specialMessage": "",
+    "CIs": [
+        "Doute de cellulite",
+        "Doute de réaction allergique"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557702b66582661100145ca7"
+    },
+    "name": "Poux",
+    "complaintId": 110,
+    "longName": "Poux",
+    "specialMessage": "",
+    "CIs": [
+        "Aucune contre-indication."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557702c86582661100145ca8"
+    },
+    "name": "Verrues",
+    "complaintId": 111,
+    "longName": "Verrues",
+    "specialMessage": "",
+    "CIs": [
+        "Aucune contre-indication."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557702e46582661100145ca9"
+    },
+    "name": "Constipation",
+    "complaintId": 201,
+    "longName": "Constipation",
+    "specialMessage": "",
+    "CIs": [
+        "Avec douleur abdominale"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577033a6582661100145caa"
+    },
+    "name": "Douleur abdo chronique",
+    "complaintId": 202,
+    "longName": "Douleur abdominale chronique",
+    "specialMessage": "",
+    "CIs": [
+        "Fièvre",
+        "Perte de poids",
+        "Rectorragie",
+        "Obésité morbide (IMC \u003e 40 kg/m²)",
+        "Durée de moins d'un mois"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557703b46582661100145cab"
+    },
+    "name": "Dysphagie chronique",
+    "complaintId": 203,
+    "longName": "Dysphagie chronique",
+    "specialMessage": "",
+    "CIs": [
+        "Dyspnée",
+        "Doute de réaction allergique",
+        "Durée de moins d'un mois"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557703fb6582661100145cac"
+    },
+    "name": "Gastro-entérite",
+    "complaintId": 204,
+    "longName": "Gastro-entérite (Diarrhées)",
+    "specialMessage": "",
+    "CIs": [
+        "Présence de signes de déshydratation modérée à sévère",
+        "Présence de sang dans les diarrhées",
+        "Incapacité à s’hydrater par la bouche",
+        "Incontinence fécale",
+        "Avec douleur abdominale significative"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557704686582661100145cad"
+    },
+    "name": "Hémorroïde ou fissure anale",
+    "complaintId": 205,
+    "longName": "Douleur - démangeaison - doute d’hémorroïde ou de fissure anale",
+    "specialMessage": "",
+    "CIs": [
+        "Fièvre",
+        "Rectorragie significative",
+        "Perte de poids",
+        "Doute d’abcès péri ou ischio-rectal"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557704a66582661100145cae"
+    },
+    "name": "Vomissement",
+    "complaintId": 206,
+    "longName": "Vomissement",
+    "specialMessage": "",
+    "CIs": [
+        "Glycémie \u003e 15 (à prendre pour chaque cas)",
+        "Présence de signes de déshydratation modérée à sévère",
+        "Avec douleur abdominale significative",
+        "Incapacité à s'hydrater par la bouche",
+        "Patient diabétique"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557704c86582661100145caf"
+    },
+    "name": "Contraception urgence",
+    "complaintId": 301,
+    "longName": "Demande pour contraception d’urgence",
+    "specialMessage": "",
+    "CIs": [
+        "Aucune contre-indication."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557704e56582661100145cb0"
+    },
+    "name": "Dépistage ITSS",
+    "complaintId": 302,
+    "longName": "Dépistage ITSS",
+    "specialMessage": "",
+    "CIs": [
+        "Agression sexuelle (référé HDM ?)"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557705146582661100145cb1"
+    },
+    "name": "Symptôme de vaginite ou ITSS",
+    "complaintId": 303,
+    "longName": "Symptôme de vaginite, balanite, ITSS (écoulement vaginal ou uréthral, mauvaise odeur, prurit, rougeur ou sécrétiom au niveau du gland ou du prépuce)",
+    "specialMessage": "",
+    "CIs": [
+        "Agression sexuelle (référé HDM ?)",
+        "Douleur abdominale / pelvienne",
+        "Doute de grossesse",
+        "Chirurgie ou curetage récent"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577053a6582661100145cb2"
+    },
+    "name": "Test de grossesse",
+    "complaintId": 304,
+    "longName": "Demande de test de grossesse",
+    "specialMessage": "",
+    "CIs": [
+        "Douleur abdominale / pelvienne",
+        "Saignement vaginal"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577059e6582661100145cb3"
+    },
+    "name": "Syndrome allure grippale",
+    "complaintId": 401,
+    "longName": "Syndrome d’allure grippale",
+    "specialMessage": "",
+    "CIs": [
+        "Patient âgé de moins de 3 mois",
+        "Aspect moche",
+        "Femme enceinte",
+        "Obésité morbide (IMC \u003e 40 kg/m²)",
+        "Dyspnée",
+        "Toute douleur thoracique",
+        "Vomissements important",
+        "Cyanose",
+        "Raideur du cou",
+        "Somnolence, confusion",
+        "Convulsions",
+        "Déshydratation",
+        "Voyage récent dans un pays à risque"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557705f46582661100145cb4"
+    },
+    "name": "Cervicalgie",
+    "complaintId": 501,
+    "longName": "Cervicalgie",
+    "specialMessage": "N.B. des radiographies sont disponibles sur place aux cliniques et un accès privilégié aux cliniques d'orthopédie des hôpitaux est offerte si besoin",
+    "CIs": [
+        "Trauma ou manipulation cervicale",
+        "Altération des signes neuro-vasculaire des membres supérieurs ou inférieurs",
+        "Symptôme neurologique central",
+        "Incontinence urinaire ou fécale",
+        "Fièvre",
+        "Perte de poids significative",
+        "Dysphagie ou odynophagie"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577063e6582661100145cb5"
+    },
+    "name": "Lombalgie",
+    "complaintId": 503,
+    "longName": "Lombalgie",
+    "specialMessage": "N.B. des radiographies sont disponibles sur place aux cliniques et un accès privilégié aux cliniques d'orthopédie des hôpitaux est offerte si besoin",
+    "CIs": [
+        "Trauma significatif",
+        "Altération des signes neuro-vasculaire des membres inférieurs",
+        "Incontinence urinaire ou fécale",
+        "Fièvre",
+        "Douleur abdominale associée",
+        "Perte de poids significative",
+        "Utilisateur de drogue IV",
+        "Patient avec néoplasie active",
+        "Grossesse"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557706a16582661100145cb6"
+    },
+    "name": "Douleur musculaire ou articulaire",
+    "complaintId": 502,
+    "longName": "Douleur musculaire ou articulaire",
+    "specialMessage": "N.B. des radiographies sont disponibles sur place aux cliniques et un accès privilégié aux cliniques d'orthopédie des hôpitaux est offerte si besoin",
+    "CIs": [
+        "Polytrauma",
+        "Douleur à un membre accompagnée de froideur, pâleur, paresthésie ou une absence de pouls périphérique",
+        "Déformation évidente nouvelle de l’articulation ou de l’os touché",
+        "Fracture ouverte",
+        "Traumatisme pénétrant",
+        "Oedème et/ou douleur (risque de thrombophlébite)",
+        "Rougeur (risque de cellulite)",
+        "Fièvre"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557706ec6582661100145cb7"
+    },
+    "name": "Trauma à un membre",
+    "complaintId": 504,
+    "longName": "Trauma à un membre",
+    "specialMessage": "N.B. des radiographies sont disponibles sur place aux cliniques et un accès privilégié aux cliniques d'orthopédie des hôpitaux est offerte si besoin",
+    "CIs": [
+        "Polytrauma",
+        "Douleur à un membre accompagnée de froideur, pâleur, paresthésie ou une absence de pouls périphérique",
+        "Déformation évidente nouvelle de l’articulation ou de l’os touché",
+        "Fracture ouverte",
+        "Traumatisme pénétrant",
+        "Doute de fracture de la hanche",
+        "Doute de luxation de l’épaule",
+        "Autre articulation que: pied, cheville, genou, poignet, coude, main, ou épaule"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577072f6582661100145cb8"
+    },
+    "name": "Trauma crânien mineur",
+    "complaintId": 505,
+    "longName": "Trauma crânien mineur",
+    "specialMessage": "N.B. des radiographies sont disponibles sur place aux cliniques et un accès privilégié aux cliniques d'orthopédie des hôpitaux est offerte si besoin",
+    "CIs": [
+        "Patient de 65 ans ou plus",
+        "Polytrauma",
+        "Perte de conscience",
+        "Vomissement",
+        "Amnésie de l’événement",
+        "Glasgow \u003c 15",
+        "Douleur cervicale",
+        "Patient sous anticoagulant ou anti-plaquettaire"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557707676582661100145cb9"
+    },
+    "name": "HTA",
+    "complaintId": 601,
+    "longName": "HTA",
+    "specialMessage": "",
+    "CIs": [
+        "Toutes plaintes liées à HTA (DRS, céphalée ou autre symptôme neuro, dyspnée, palpitation)",
+        "TA ≥ 180/110 persistante plus de 20 minutes au repos (à reprendre par infirmière du triage)",
+        "Antécédent MCAS"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557707a86582661100145cba"
+    },
+    "name": "Infection urinaire",
+    "complaintId": 602,
+    "longName": "Symptôme d’ infection urinaire",
+    "specialMessage": "",
+    "CIs": [
+        "Douleur loge rénale ou douleur abdominale / pelvienne",
+        "Rétention urinaire",
+        "Vomissement",
+        "Fièvre",
+        "Retrait de sonde récent (ou tout autre intervention urologique)"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557707ed6582661100145cbb"
+    },
+    "name": "Corps étranger oculaire",
+    "complaintId": 701,
+    "longName": "Corps étranger oculaire",
+    "specialMessage": "",
+    "CIs": [
+        "Saignement actif au niveau de l’œil",
+        "Changement de la vision",
+        "Anisocorie",
+        "Pupille déformée",
+        "Exposition à des substances chimiques",
+        "Plaie pénétrante ou trauma",
+        "Brûlure thermique ou chimique de l’oeil",
+        "Corps étranger métallique"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557708206582661100145cbc"
+    },
+    "name": "Sécrétion ou rougeur oculaire",
+    "complaintId": 702,
+    "longName": "Sécrétion (écoulements) ou rougeur oculaire",
+    "specialMessage": "",
+    "CIs": [
+        "Trauma",
+        "Changement de la vision",
+        "Douleur (peut être réorienté si prurit seulement)"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557708546582661100145cbd"
+    },
+    "name": "Acouphène",
+    "complaintId": 801,
+    "longName": "Acouphène",
+    "specialMessage": "",
+    "CIs": [
+        "Possibilité d'intoxication volontaire ou involontaire à l'aspirine."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577086a6582661100145cbe"
+    },
+    "name": "Allergies saisonnières",
+    "complaintId": 802,
+    "longName": "Allergies saisonnières avec congestion nasale",
+    "specialMessage": "",
+    "CIs": [
+        "Aucune contre-indication."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577088c6582661100145cbf"
+    },
+    "name": "Douleur ou bouchon oreille",
+    "complaintId": 803,
+    "longName": "Douleur ou bouchon oreille",
+    "specialMessage": "",
+    "CIs": [
+        "Doute de corps étranger",
+        "Doute de cellulite"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557708e36582661100145cc0"
+    },
+    "name": "Douleur dentaire",
+    "complaintId": 804,
+    "longName": "Douleur dentaire",
+    "specialMessage": "Suggérer visite chez le dentiste.",
+    "CIs": [
+        "Dyspnée",
+        "Trismus (incapacité d’ouvrir la bouche)",
+        "Incapacité à avaler",
+        "Déjà sous antibiotique",
+        "Changement de la voix de novo"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577090c6582661100145cc1"
+    },
+    "name": "Épistaxis non active",
+    "complaintId": 805,
+    "longName": "Épistaxis non active",
+    "specialMessage": "",
+    "CIs": [
+        "Dyspnée",
+        "ATCD de trouble de la coagulation",
+        "Sous ATCO ou anti-plaquettaire"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557709246582661100145cc2"
+    },
+    "name": "Fracture du nez",
+    "complaintId": 806,
+    "longName": "Fracture du nez",
+    "specialMessage": "",
+    "CIs": [
+        "Dyspnée",
+        "Épistaxis active"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "5577093e6582661100145cc3"
+    },
+    "name": "Herpès buccal",
+    "complaintId": 807,
+    "longName": "Herpès buccal localisé",
+    "specialMessage": "",
+    "CIs": [
+        "Signe d’infection"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557709866582661100145cc4"
+    },
+    "name": "Mal de gorge",
+    "complaintId": 808,
+    "longName": "Mal de gorge",
+    "specialMessage": "",
+    "CIs": [
+        "Doute de réaction allergique",
+        "Dyspnée",
+        "Incapacité à avaler",
+        "Voix de type caverneuse",
+        "Luette non centrale",
+        "Masse asymétrique visible à l'arrière gorge"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557709a66582661100145cc5"
+    },
+    "name": "Surdité",
+    "complaintId": 809,
+    "longName": "Surdité",
+    "specialMessage": "",
+    "CIs": [
+        "Apparition subite"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "557709d86582661100145cc6"
+    },
+    "name": "Symptôme de rhume",
+    "complaintId": 810,
+    "longName": "Symptôme de rhume (congestion nasale, IVRS, rhinite, toux)",
+    "specialMessage": "",
+    "CIs": [
+        "Dyspnée"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770a066582661100145cc7"
+    },
+    "name": "Ulcère ou abcès buccal",
+    "complaintId": 811,
+    "longName": "Ulcère ou abcès buccal",
+    "specialMessage": "",
+    "CIs": [
+        "Aucune contre-indication."
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770a256582661100145cc8"
+    },
+    "name": "Asthme",
+    "complaintId": 901,
+    "longName": "Asthme",
+    "specialMessage": "",
+    "CIs": [
+        "Apparition ou aggravation rapide des symptômes",
+        "Dyspnée chez un patient de 50 ans ou plus",
+        "Diagnostic d'asthme non confirmé"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770a396582661100145cc9"
+    },
+    "name": "Toux chronique",
+    "complaintId": 902,
+    "longName": "Toux chronique",
+    "specialMessage": "",
+    "CIs": [
+        "Durée de moins d'un mois"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770a796582661100145cca"
+    },
+    "name": "Anxiété ou symptôme dépressif",
+    "complaintId": 1001,
+    "longName": "Anxiété ou symptôme dépressif",
+    "specialMessage": "Favoriser le lieu ou le médecin de famille pratique.",
+    "CIs": [
+        "Idée suicidaire ou ATCD suicidaire",
+        "Non accompagné",
+        "Agité (modéré à sévère)",
+        "Crise d’hyperventilation active",
+        "Doute d’intoxication",
+        "Hallucination"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770af66582661100145ccb"
+    },
+    "name": "Insomnie",
+    "complaintId": 1002,
+    "longName": "Insomnie",
+    "specialMessage": "Favoriser le lieu ou le médecin de famille pratique.",
+    "CIs": [
+        "Idée suicidaire ou ATCD suicidaire",
+        "Agité",
+        "Hallucination"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770b406582661100145ccc"
+    },
+    "name": "Problemes psy chroniques",
+    "complaintId": 1003,
+    "longName": "Problèmes psychiatriques chroniques",
+    "specialMessage": "Favoriser le lieu ou le médecin de famille pratique.",
+    "CIs": [
+        "Idée suicidaire ou ATCD suicidaire",
+        "Non accompagné",
+        "Agité",
+        "Hallucination",
+        "Problème non stable"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770bd26582661100145cce"
+    },
+    "name": "Hématurie",
+    "complaintId": 1101,
+    "longName": "Hématurie",
+    "specialMessage": "",
+    "CIs": [
+        "Non intermittente",
+        "Rétention",
+        "Anticoagulé",
+        "Procédure intra-hospitalière récente liée à la plainte"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770bf06582661100145ccf"
+    },
+    "name": "Billet absence ou formulaire",
+    "complaintId": 1201,
+    "longName": "Billet d’absence ou formulaire",
+    "specialMessage": "Aviser le patient que le billet d’absence ou le formulaire sera remplis selon le jugement du médecin et des délais d’attente plus long que la norme du projet (1 heure) peuvent survenir.",
+    "CIs": [
+        "Suivi actif à l'hôpital pour la pathologie (physique ou psychiatrique) impliquée"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770c3a6582661100145cd0"
+    },
+    "name": "Renouvellement médicaments",
+    "complaintId": 1204,
+    "longName": "Renouvellement de médicaments",
+    "specialMessage": "Aviser le patient que la prescription sera remplis selon le jugement du médecin.",
+    "CIs": [
+        "Prescription récente du dit médicament (en bas de 3 mois) si celui-ci à été prescrit à votre hôpital",
+        "Modification des signes et symptômes ayant mené à la prescription du dit médicament si celui-ci à été prescrit à votre hôpital",
+        "Doute d’intoxication au dit médicament"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770c746582661100145cd1"
+    },
+    "name": "Changement de pansement",
+    "complaintId": 1202,
+    "longName": "Changement de pansement",
+    "specialMessage": "",
+    "CIs": [
+        "Suivi à l'hôpital demandé"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770c976582661100145cd2"
+    },
+    "name": "Plainte depuis un mois, stable",
+    "complaintId": 1203,
+    "longName": "Plainte qui dure depuis plus d'un mois",
+    "specialMessage": "",
+    "CIs": [
+        "Toute douleur thoracique",
+        "Symptôme non stable, progressif",
+        "Dyspnée aigue ou progressive",
+        "Dyspnée chez un patient de 50 ans ou plus"
+    ],
+    "__v": 0
+}
+{
+    "_id": {
+        "$oid": "55770cd76582661100145cd3"
+    },
+    "name": "P5",
+    "complaintId": 1301,
+    "longName": "Tous les P5",
+    "specialMessage": "",
+    "CIs": [
+        "Toute douleur thoracique",
+        "Douleur abdominale / pelvienne",
+        "Dyspnée chez un patient de 50 ans ou plus",
+        "Morsure",
+        "Perte d’autonomie",
+        "Plaie avec risque de consultation avec un spécialiste",
+        "Retour à la demande du médecin de l’urgence",
+        "Doute d’abus physique ou sexuel"
+    ],
+    "__v": 0
+}

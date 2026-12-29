@@ -1,0 +1,11 @@
+{
+    "_ABOUT_TITLE": "À propos de cette application",
+    "_ABOUT_LICENSES_TABLE_HEADER_COMPONENT": "Composant",
+    "_ABOUT_LICENSES_TABLE_HEADER_VERSION": "Version",
+    "_ABOUT_LICENSES_TABLE_HEADER_URL": "Adresse URL",
+    "_ABOUT_LICENSES_TABLE_HEADER_LICENSE_NAME": "Nom de la licence",
+    "_ABOUT_TECHNO_SECTION": "Technologies",
+    "_ABOUT_TECHNO_TEXT": "L’application est hébergée sur des services infonuagiques à haute disponibilité. Son utilisation ne nécessite donc qu’un accès à Internet, une résolution minimale de 1280x800 ainsi qu’un navigateur supporté (Chrome, Firefox, Edge, etc.). Également, l’application n’utilise aucune donnée nominative.",
+    "_ABOUT_LIBRARIES_SECTION": "Bibliothèques et licences",
+    "_ABOUT_LIBRARIES_BTN": "Obtenir la liste des bibliothèques de source libre utilisées"
+}

@@ -1,0 +1,19 @@
+[
+    {
+        "password": "$2a$10$Cj8/.LfTII3URX8aZYubwuud.6uiJ3sC.gVlDJOjlcP44zmN3nghy",
+        "telephone": "",
+        "activated": true,
+        "dateRegistered": "Mon Sep 13 2021 16:42:37 GMT-0400 (heure d’été de l’Est)",
+        "deleted": false,
+        "failedLoginAttempts": 0,
+        "lockHistory": [],
+        "lockedUntil": null,
+        "sessionToken": "",
+        "locale": "fr-fr",
+        "email": "cq-admin@logibec.com",
+        "role": "admin",
+        "lieuPratique": "00",
+        "nom": "Admin",
+        "prenom": "Admin"
+      }
+]

@@ -1,0 +1,33 @@
+
+---
+places:
+  institutions:
+  - "Établissement CISSS Ouest de l'Ile (140)"
+  hospitals:
+  - "Hôpital CISSS Ouest de l'Ile 141 (141)"
+  - "Hôpital CISSS Ouest de l'Ile 142 (142)"
+  - "Hôpital CISSS Ouest de l'Ile 143 (143)"
+  clinics:
+  - "Clinique 144 (144)"
+  - "Clinique 145 (145)"
+  - "Clinique 146 (146)"
+sectors:
+  - "Secteur 1 (30)"
+users:
+- "GestEtablissement CISSS Ouest de l'Ile (gestetablissement.140@ouest.logibec.com)"
+- "GestInstallation CISSS Ouest de l'Ile (gestinstallation.141@ouest.logibec.com)"
+- "GestInstallation CISSS Ouest de l'Ile (gestinstallation.142@ouest.logibec.com)"
+- "GestInstallation CISSS Ouest de l'Ile (gestinstallation.143@ouest.logibec.com)"
+- "InfTriage CISSS Ouest de l'Ile (inftriage.1.141@ouest.logibec.com)"
+- "InfTriage CISSS Ouest de l'Ile (inftriage.2.141@ouest.logibec.com)"
+- "InfTriage CISSS Ouest de l'Ile (inftriage.1.142@ouest.logibec.com)"
+- "InfTriage CISSS Ouest de l'Ile (inftriage.2.142@ouest.logibec.com)"
+- "InfTriage CISSS Ouest de l'Ile (inftriage.1.143@ouest.logibec.com)"
+- "InfTriage CISSS Ouest de l'Ile (inftriage.2.143@ouest.logibec.com)"
+- "AgtClinic CISSS Ouest de l'Ile (agtclinic.144@ouest.logibec.com)"
+- "AgtClinic CISSS Ouest de l'Ile (agtclinic.145@ouest.logibec.com)"
+- "AgtClinic CISSS Ouest de l'Ile (agtclinic.146@ouest.logibec.com)"
+- "GestClinic CISSS Ouest de l'Ile (gestclinic.144@ouest.logibec.com)"
+- "GestClinic CISSS Ouest de l'Ile (gestclinic.145@ouest.logibec.com)"
+- "GestClinic CISSS Ouest de l'Ile (gestclinic.146@ouest.logibec.com)"
+

@@ -1,0 +1,125 @@
+extends _layout
+
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+
+block vars
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    div.page-container
+        <!-- BEGIN PAGE HEAD -->
+        div.page-head
+            div.container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                div.page-title
+                    h1 Gestionnaire d'utilisateurs
+                    small Modification et activation des utilisateurs
+                <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        div.page-content
+            div.container-fluid
+                <!-- BEGIN PAGE CONTENT INNER -->
+                div.row
+                    div.col-md-12
+                        div.portlet.light
+                            div.portlet-title
+                                div.caption
+                                    i.fa.fa-bank.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase  Table des plaintes
+                                div.tools
+                                    a.config(href="#portlet-config" data-toggle="modal")
+                            div.portlet-body
+                                table.table.table-striped.table-hover.table-bordered#complaintTable
+                                    thead
+                                        tr.blue-soft
+                                            th.sorting Id
+                                            th Nom
+                                    tbody
+                                        each complaint in allComplaints
+                                            tr
+                                                td= complaint.complaintId
+                                                td= complaint.name
+                div.row.hidden
+                    div.col-md-12
+                        div.portlet.light
+                            div.portlet-title
+                                div.caption
+                                    i.fa.fa-plus.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase  Ajout d'une Plainte
+                                div.tools
+                                    a.expand(href="javascript:;" data-original-title="" title="")
+                            div.portlet-body.form(style="display: none;")
+                                <!-- Being form -->
+                                form.form-horizontal.addComplaintForm(action="/addComplaint" method="post")
+                                    div.form-body
+                                        if error
+                                            div.alert.alert-danger.display-hide(style="display: block;")
+                                                button.close(data-close="alert")
+                                                span= error
+                                        h3.form-section
+                                            |Informations
+                                        div.form-group
+                                            label.col-md-3.control-label Id :
+                                            div.col-md-4
+                                                input.form-control.input-circle(type="number" placeholder="XXYY (xx = #groupe, yy = #plainte)" name="id" maxlength=4)
+                                        div.form-group
+                                            label.col-md-3.control-label Nom court de la plainte
+                                            div.col-md-4
+                                                input.form-control.input-circle(type="text" placeholder="Nom court" name="name")
+                                        div.form-group
+                                            label.col-md-3.control-label Nom complet (long) de la plainte
+                                            div.col-md-4
+                                                input.form-control.input-circle(type="text" placeholder="Nom long" name="longName")
+                                        div.form-group
+                                            label.col-md-3.control-label Indication spéciale (sous-titre)
+                                            div.col-md-4
+                                                div.col-md-4
+                                                input.form-control.input-circle(type="text" placeholder="Indication Spéciale" name="specialMessage")
+                                        h3.form-section
+                                            |Contre Indications (une par ligne)
+                                        div.dynamicCI
+                                            div.form-group
+                                                label.col-md-3.control-label CI :
+                                                div.col-md-4
+                                                    input.form-control.input-circle(type="text" placeholder="Contre Indication" name="CIs[]")
+                                        div.col-md-offset-3.col-md-9
+                                            a.btn.blue-hoki.inline-block.addCIBox
+                                                i(class="fa fa-plus")
+                                                |  Ajouter une CI
+
+                                        h3.form-section
+                                            |Conseils au patient
+                                        div.form-group.last
+                                            label.col-md-3.control-label fichier pdf de conseils au patient :
+                                            div.col-md-4
+                                                input.form-control.input-circle(type="text" placeholder="Path du fichier sur le serveur" name="advice")
+                                    div.form-actions
+                                        div.row
+                                            div.col-md-offset-3.col-md-9
+                                                button.btn.btn-lg.green-haze.inline-block(type="submit")
+                                                    i(class="fa fa-plus")
+                                                    |  Ajouter la plainte
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/complaintsController.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->
+

@@ -1,0 +1,238 @@
+
+extends _layout
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2-bootstrap.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/icheck/skins/all.css'))
+block vars
+
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    div.page-container
+        <!-- BEGIN PAGE HEAD -->
+        div.page-head
+            div.container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                div.page-title
+                    h1= __('_USERMANAGEMENT_PAGE_TITLE')
+                    small= __('_USERMANAGEMENT_SUB_TITLE')
+                <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        mixin getTableLocalizedRole(role)
+            if (role === roleTypes.GESTIONNAIREETABLISSEMENT)
+                | #{ __('_USERMANAGEMENT_TABLE_GEST_ETAB') }
+            else if (role === roleTypes.PROFILSTATISTICS)
+                | #{ __('_USERMANAGEMENT_TABLE_PROFIL_STATS') }
+            else if (role === roleTypes.GESTIONNAIREINSTALLATION)
+                | #{ __('_USERMANAGEMENT_TABLE_GEST_INST') }
+            else if (role === roleTypes.GESTIONNAIRECLINIC)
+                | #{ __('_USERMANAGEMENT_TABLE_GEST_CLINIC') }
+            else if (role === roleTypes.AGENTCLINIC)
+                | #{ __('_USERMANAGEMENT_TABLE_AGT_CLINIC') }
+            else if (role === roleTypes.INFSEARCH)
+                | #{ __('_USERMANAGEMENT_TABLE_INF_SEARCH') }
+            else if (role === roleTypes.INFTRIAGE)
+                | #{ __('_USERMANAGEMENT_TABLE_INF_TRIAGE') }
+            else if (role === roleTypes.TRIAGEREADONLY)
+                | #{ __('_USERMANAGEMENT_TABLE_TRIAGE_READ_ONLY') }
+            else if (role === roleTypes.UNSET)
+                | #{ __('_USERMANAGEMENT_UNSET_ROLE') }
+
+        .page-content
+            .container-fluid
+                <!-- BEGIN PAGE CONTENT INNER -->
+                .row
+                    .col-md-12
+                        .portlet.light
+                            .portlet-title
+                                .caption
+                                    i.fa.fa-group.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase= __('_USERMANAGEMENT_TABLE_TITLE')
+                                .tools
+                                    .form-group.pull-right.margin-bottom-0
+                                        .icheck-list
+                                            label.font-green-sharp
+                                                input#show-deleted-user-checkbox.icheck(type="checkbox" data-checkbox="icheckbox_square-grey" name="showDeletedUser")
+                                                | &nbsp;#{ __('_USERMANAGEMENT_DISPLAY_DELETED_USERS') }
+
+                            .portlet-body
+                                table.table.table-striped.table-hover.table-bordered#user-management-table(data-qa="user-management-table-users-information")
+                                    thead
+                                        tr.blue-soft
+                                            th.sorting
+                                                | #{ __('_USERMANAGEMENT_HDR_EMAIL') }
+                                            th
+                                                | #{ __('_USERMANAGEMENT_HDR_LAST_NAME') }
+                                            th
+                                                | #{ __('_USERMANAGEMENT_HDR_FIRST_NAME') }
+                                            th
+                                                | #{ __('_USERMANAGEMENT_HDR_PHONE') }
+                                            th
+                                                | #{ __('_USERMANAGEMENT_HDR_ROLE') }
+                                            th
+                                                | #{ __('_USERMANAGEMENT_HDR_PLACE') }
+                                            th
+                                                i.fa.fa-check
+                                            if (user.role === roleTypes.ADMIN)
+                                                th
+                                                    i.fa.fa-key
+                                            if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.GESTIONNAIRECLINIC)
+                                                th
+                                                    | #{ __('_USERMANAGEMENT_LINK_TRANSFERT') }
+                                            if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.GESTIONNAIRECLINIC)
+                                                th
+                                                    | #{ __('_USERMANAGEMENT_LINK_DELETE') }
+                                            th.hidden
+                                            th.hidden
+                                            th.hidden
+                                            th.hidden
+                                            th.hidden
+                                            th.hidden
+                                            th.hidden
+                                            th.hidden
+                                    tbody
+                                        each tableUser, index in allUsers
+                                            -
+                                                // Compute css to inject to tr element.
+                                                var classToInject = '';
+                                                if (!tableUser.activated && !tableUser.deleted) classToInject += "danger ";
+                                                if (tableUser.deleted) classToInject += "grey-salt ";
+                                            tr(class=classToInject)
+                                                td
+                                                    | #{tableUser.email}
+                                                td.tableUser-lastname
+                                                    | #{tableUser.nom}
+                                                td.tableUser-firstname
+                                                    | #{tableUser.prenom}
+                                                td
+                                                    | #{tableUser.telephone}
+                                                    if(tableUser.extension)
+                                                        | &nbsp;&num;#{tableUser.extension}
+                                                td.tableUser-role
+                                                    +getTableLocalizedRole(tableUser.role)
+                                                td.tableUser-lieu
+                                                    | #{tableUser.place.name}
+                                                if (!tableUser.activated)
+                                                    td(data-sort="0")
+                                                        if (!tableUser.deleted)
+                                                            a.activateUser(href="/userManagement")
+                                                                i.fa.fa-ban.font-red-soft
+                                                        else
+                                                            a(href="javascript:;")
+                                                                | -
+                                                else
+                                                    td(data-sort="1")
+                                                        a.deactivateUser(href="/userManagement")
+                                                            i.fa.fa-check.font-green-soft
+                                                if (user.role === roleTypes.ADMIN)
+                                                    td
+                                                        a.edit(href="javascript:;")
+                                                            | #{ __('_USERMANAGEMENT_LINK_REINIT') }
+                                                if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.GESTIONNAIRECLINIC)
+                                                    if (!tableUser.isMultipleLocationUser && !tableUser.deleted)
+                                                        td(data-sort="0")
+                                                            a.transferUser(href="javascript:;")
+                                                                i.fa.fa-share.font-green-soft
+                                                    else
+                                                        td(data-sort="1")
+                                                            if (!tableUser.deleted)
+                                                                a.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="top" data-animation="false" title=__('_USERMANAGEMENT_TRANSFER_USERS_DISABLE_TOOLTIP'))
+                                                                    | -
+                                                            else 
+                                                                a(href="javascript:;")
+                                                                    | -
+                                                if (user.role === roleTypes.ADMIN || user.role === roleTypes.GESTIONNAIREETABLISSEMENT || user.role === roleTypes.GESTIONNAIREINSTALLATION || user.role === roleTypes.GESTIONNAIRECLINIC)
+                                                    if (!tableUser.deleted && tableUser.canBeDeleted)
+                                                        td(class=classToInject data-sort="0")
+                                                            a.delete-user-button(href="javascript:;")
+                                                                i.fa.fa-trash-o
+                                                    else if (!tableUser.deleted && !tableUser.canBeDeleted)
+                                                        td(class=classToInject data-sort="0")
+                                                            a.custom-disabled.tooltips(href="javascript:;" data-toggle="tooltip" data-placement="top" data-animation="false" title=__('_USERMANAGEMENT_DELETED_USERS_DISABLE_TOOLTIP'))
+                                                                i.fa.fa-trash-o
+                                                    else
+                                                        td(class=classToInject data-sort="1")
+                                                            a(href="javascript:;")
+                                                                | -
+                                                td.tableUser-place-type.hidden
+                                                    | #{tableUser.place.placeType}
+                                                td.tableUser-place-id.hidden
+                                                    | #{tableUser.place.placeId}
+                                                td.tableUser-place-parents.hidden
+                                                    | #{tableUser.place.parentPlaces}
+                                                td.tableUser-place-registrable.hidden
+                                                    | #{tableUser.place.registrable}
+                                                td.tableUser-isMultipleLocationUser.hidden
+                                                    | #{tableUser.isMultipleLocationUser}
+                                                td.tableUser-roleType.hidden
+                                                    | #{tableUser.role}
+                                                td.tableUser-requestedChangeType.hidden
+                                                    | #{tableUser.requestedChangeType}
+                                                td.tableUser-currentPlaceName.hidden
+                                                    | #{tableUser.place.currentPlaceName}
+    include _modalUserActivate
+
+    include _modalUserDelete
+
+    include _modalUserTranfer
+
+    include _modalUserDeactivate
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    if(locale !== 'en')
+        script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/i18n/' + locale + '.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    script(src=getVersionedPath('/assets/global/plugins/icheck/icheck.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.full.min.js'))
+    script(src=getVersionedPath('/assets/other/fuse.min.js'))
+    script(src=getVersionedPath('/assets/other/linq.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script.
+        var __places = !{ JSON.stringify( places ) };
+        var __userRole = "#{ user.role }";
+        var __roleTypes = !{ JSON.stringify(roleTypes) };
+        var __i18n = {
+            cancelBtn: "#{ __('_COMMON_CANCEL')}",
+            locale: "#{ locale }",
+            all: "#{ __('_COMMON_ALL')}",
+            yes: "#{ __('_COMMON_YES')}",
+            no: "#{ __('_COMMON_NO')}",
+            authPlacePlaceholder: "#{ __('_AUTH_PLACE_PLACEHOLDER')}",
+            authNoResultsFound: "#{ __('_COMMON_NO_RESULTS_FOUND')}",
+            deleteUserMessage: "#{ __('_USERMANAGEMENT_DELETE_USER_MESSAGE')}",
+            toastUserDeleted: "#{ __('_INFO_TOAST_USER_DELETED')}",
+            toastUserActivated: "#{ __('_INFO_TOAST_USER_ACTIVATED')}",
+            toastUserTransfered: "#{ __('_INFO_TOAST_USER_TRANSFER')}",
+            toastTypeUserStatus: "#{ __('_INFO_TOAST_TYPE_USER_STATUS')}",
+            toastUserDeactivated: "#{ __('_INFO_TOAST_USER_DEACTIVATED')}",
+            modalActivationTitle: "#{ __('_USERMANAGEMENT_MODAL_ACTIVATION_TITLE')}",
+            modalActivateBtnLabel: "#{ __('_USERMANAGEMENT_BTN_ACTIVATE_USER')}",
+            modalActivateSelect2NoResultMsg: "#{ __('_USERMANAGEMENT_MODAL_ACTIVATE_USER_DOWNGRADE_HOSPITAL_SELECT2_NO_RESULTS_MSG') }",
+            modalActivateSelect2PlaceholderMsg: "#{ __('_USERMANAGEMENT_MODAL_ACTIVATE_USER_DOWNGRADE_HOSPITAL_SELECT2_PLACEHOLDER_MSG') }",
+            modalDeactivateUserTitle: "#{ __('_USERMANAGEMENT_MODAL_DEACTIVATE_USER_TITLE') }",
+            modalDeactivateUserBtnLabel: "#{ __('_USERMANAGEMENT_BTN_DEACTIVATE_USER') }",
+            modalDeleteUserBtnLabel: "#{ __('_MODAL_CONFIRM_DELETE_USER_DELETE_BUTTON')}",
+            modalRequestTypeAdd: "#{ __('_USERMANAGEMENT_MODAL_REQUEST_TYPE_ADD')}",
+            modalRequestTypeNew: "#{ __('_USERMANAGEMENT_MODAL_REQUEST_TYPE_NEW')}",
+            modalRequestTypeTransfer: "#{ __('_USERMANAGEMENT_MODAL_REQUEST_TYPE_TRANSFER')}",
+            modalTransferUserTitle: "#{ __('_MODAL_TRANSFER_USER_TITLE')}",
+            modalTransferUserBtnLabel: "#{ __('_MODAL_TRANSFER_USER_TRANSFER_BUTTON')}",
+            modalRequestTypeActivation: "#{ __('_USERMANAGEMENT_MODAL_REQUEST_TYPE_ACTIVATION')}",
+        };
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/services/userService.js'))
+    script(src=getVersionedPath('/scripts/select2Common.js'))
+    script(src=getVersionedPath('/scripts/usersController.js'))
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

@@ -1,0 +1,58 @@
+extends _layoutExternal
+block topPageStyles
+    link(href=getVersionedPath('/assets/global/css/login.min.css') rel="stylesheet" type="text/css")
+block vars
+
+block content
+    .content
+        <!-- BEGIN LOGIN FORM -->
+        form.reset-form(action="/submitNewPass" method="post")
+            h3.form-title= __('_PASSRESET_TITLE')
+            .alert.alert-danger.display-hide
+                button.close(data-close="alert")
+            .form-group
+                input(type="hidden", name="_csrf", value=csrfToken)
+                input(type="hidden", name="token", value=resetToken)
+                input#email(type="hidden" name="email" value=userEmail)
+                <!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+                label.control-label.visible-ie8.visible-ie9= __('_PASSRESET_NEW_PASSWORD')
+                input.form-control.form-control-solid.placeholder-no-fix(type="password" autocomplete="off" placeholder=__('_PASSRESET_NEW_PASSWORD') id="passwordFirst" name="password")
+            .form-group
+                label.control-label.visible-ie8.visible-ie9= __('_PASSRESET_NEW_PASSWORD_CONFIRM')
+                input.form-control.form-control-solid.placeholder-no-fix(type="password" autocomplete="off" placeholder=__('_PASSRESET_NEW_PASSWORD_CONFIRM') name="passwordConfirm")
+            .form-actions
+                button.btn.btn-success.uppercase(type="submit")= __('_PASSRESET_SUBMIT_TITLE')
+        <!-- END LOGIN FORM -->
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    br
+    <!-- END LOGIN PAGE -->
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    if (locale !== 'en')
+        script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/localization/messages_' + locale + '.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/passResetController.js'))
+    script.
+        var __passwordRegEx = !{ passwordRegEx };
+        var __i18n = {
+            passwordValidation: "#{ __('_PASSRESET_PASSWORD_VALIDATION') }",
+            passwordEqualTo: "#{ __('_PASSRESET_PASSWORD_EQUAL_TO') }",
+            prohibitedWordValidation: "#{__('_AUTH_PASSWORD_CONTAINS_REOR_KEYWORD_EMAIL_DOMAIN_ERROR_MSG')}"
+        };
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

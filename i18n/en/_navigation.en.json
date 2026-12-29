@@ -1,0 +1,15 @@
+{
+  "_NAVIGATION_DASHBOARD": "Dashboard",
+  "_NAVIGATION_PROFILE": "Profile",
+  "_NAVIGATION_CRITERIA": "Criteria",
+  "_NAVIGATION_GLOBALS": "Universal",
+  "_NAVIGATION_CATEGORIES": "Categories",
+  "_NAVIGATION_SPECIFIC_CRITERIA": "Specific criteria",
+  "_NAVIGATION_HOME": "Home",
+  "_NAVIGATION_READ_ONLY_SCHEDULE": "Schedule - View Only",
+  "_NAVIGATION_MANAGEMENT": "Administration",
+  "_NAVIGATION_LEGACY_STATISTICS": "Statistics (Legacy)",
+  "_NAVIGATION_RENDEZ_VOUS": "Appointments",
+  "_NAVIGATION_ALL_CLINICS": "All clinics",
+  "_NAVIGATION_SCHEDULE_MANAGEMENT": "Schedule management"
+}

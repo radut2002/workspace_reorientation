@@ -1,0 +1,18 @@
+{
+  "_SELECTCATEGORY_TITLE": "Sélection de la spécialité et du problème",
+  "_SELECTCATEGORY_DERMATOLOGICAL": "Dermatologie",
+  "_SELECTCATEGORY_GASTROINTESTINAL": "Gastroentérologie",
+  "_SELECTCATEGORY_OBSTETRIC": "Gynécologie - Obstétrique",
+  "_SELECTCATEGORY_MICROBIOLOGY": "Microbiologie",
+  "_SELECTCATEGORY_MUSCULOSKELETAL": "Musculo-Squelettique",
+  "_SELECTCATEGORY_NEPHROLOGY": "Néphrologie",
+  "_SELECTCATEGORY_OPHTHALMOLOGY": "Ophtalmologie",
+  "_SELECTCATEGORY_EAR_NOSE_THROAT": "Oto-rhino-laryngologie (ORL)",
+  "_SELECTCATEGORY_RESPIRATORY": "Pulmonaire",
+  "_SELECTCATEGORY_PSYCHIATRIC": "Psychiatrie",
+  "_SELECTCATEGORY_GENITOURINARY": "Urologie",
+  "_SELECTCATEGORY_MISCELLANEOUS": "Divers",
+  "_SELECTCATEGORY_P5": "P5",
+  "_SELECTCATEGORY_TRIAL_MODE_COMPLAINT_TOOLTIP": "Cette plainte n'est pas disponible avec votre plan de licence actuelle",
+  "_SELECTCATEGORY_TRIAL_MODE_LABEL_TITLE": "Les plaintes disponibles sont limitées en raison de la licence d'évaluation en cours de votre établissement."
+}

@@ -1,0 +1,22 @@
+{
+    "_SCHEDULECLINIC_TITLE": "Horaire de la %s",
+    "_SCHEDULECLINIC_SUB_TITLE": "Gestion des rendez-vous des patients inscrits",
+    "_SCHEDULECLINIC_NEXT_DAY": "- - - Journée suivante - - -",
+    "_SCHEDULECLINIC_EMPTY_DATA": "Erreur - EmptyData",
+    "_SCHEDULECLINIC_CHANGE_STATUS_TITLE": "Changement de statut",
+    "_SCHEDULECLINIC_SELECTED_PATIENT":"Patient sélectionné :",
+    "_SCHEDULECLINIC_APPOINTMENT_DATE":"Date prévue du RDV :",
+    "_SCHEDULECLINIC_PLACE_CREATOR_LABEL": "Provenance :",
+    "_SCHEDULECLINIC_PLACE_CREATOR_HEADER_LABEL": "Provenance",
+    "_SCHEDULECLINIC_PLACE_COMPLAINT_LABEL": "Plainte :",
+    "_SCHEDULECLINIC_REVERTED_RDV_STATUS": "Le statut du rendez-vous a été rétabli avec succès de « %s » à « %t ».",
+    "_SCHEDULECLINIC_CONFIRMATION_REVERT_RDV_STATUS": "Voulez-vous vraiment rétablir le statut du rendez-vous de « %current » à « %previous »?",
+    "_SCHEDULECLINIC_REVERT_RDV_STATUS_TITLE": "Rétablissement de statut d'un rendez-vous",
+    "_SCHEDULECLINIC_REVERT_RDV_STATUS_TOOLTIP": "Cliquez pour rétablir le statut précédent du rendez-vous",
+    "_SCHEDULECLINIC_APPOINTMENT_INFO_LABEL": "Information sur le rendez-vous",
+    "_SCHEDULECLINIC_APPOINTMENT_HOUR_LABEL": "Heure du rendez-vous",
+    "_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_TITLE": "Statuts des rendez-vous en cours &#8212 ",
+    "_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_P1": "Veuillez modifier le statut des rendez-vous de la liste suivante afin de clore le suivi de chacun.",
+    "_SCHEDULECLINIC_MODAL_NON_FINAL_STATUS_APPT_P2": "Il est important d'indiquer si le patient s’est présenté ou non à son rendez-vous. Cette étape facilite le suivi de projet et contribue à l’amélioration du processus de réorientation pour vous et pour les patients.",
+    "_SCHEDULECLINIC_SPECIALIZED_SPECIFICATION_LABEL": "Affectation de la clinique :"
+}

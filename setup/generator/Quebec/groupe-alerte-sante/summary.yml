@@ -1,0 +1,36 @@
+
+---
+places:
+  institutions:
+  - "Établissement Groupe Alerte Santé (130)"
+  hospitals:
+  - "Hôpital Groupe Alerte Santé 131 (131)"
+  clinics:
+  - "Clinique 132 (132)"
+  - "Clinique 133 (133)"
+  - "Clinique 134 (134)"
+  - "Clinique 135 (135)"
+  - "Clinique 136 (136)"
+  - "Clinique 137 (137)"
+sectors:
+  - "Secteur Secteur 1 (40)"
+  - "Secteur Secteur 2 (41)"
+  - "Secteur Secteur 3 (42)"
+users:
+- "GestEtablissement Groupe Alerte Santé (gestetablissement.130@alertesante.logibec.com)"
+- "InfTriage Groupe Alerte Santé (inftriage.1.131@alertesante.logibec.com)"
+- "InfTriage Groupe Alerte Santé (inftriage.2.131@alertesante.logibec.com)"
+- "InfTriage Groupe Alerte Santé (inftriage.3.131@alertesante.logibec.com)"
+- "AgtClinic Groupe Alerte Santé (agtclinic.132@alertesante.logibec.com)"
+- "AgtClinic Groupe Alerte Santé (agtclinic.133@alertesante.logibec.com)"
+- "AgtClinic Groupe Alerte Santé (agtclinic.134@alertesante.logibec.com)"
+- "AgtClinic Groupe Alerte Santé (agtclinic.135@alertesante.logibec.com)"
+- "AgtClinic Groupe Alerte Santé (agtclinic.136@alertesante.logibec.com)"
+- "AgtClinic Groupe Alerte Santé (agtclinic.137@alertesante.logibec.com)"
+- "GestClinic Groupe Alerte Santé (gestclinic.132@alertesante.logibec.com)"
+- "GestClinic Groupe Alerte Santé (gestclinic.133@alertesante.logibec.com)"
+- "GestClinic Groupe Alerte Santé (gestclinic.134@alertesante.logibec.com)"
+- "GestClinic Groupe Alerte Santé (gestclinic.135@alertesante.logibec.com)"
+- "GestClinic Groupe Alerte Santé (gestclinic.136@alertesante.logibec.com)"
+- "GestClinic Groupe Alerte Santé (gestclinic.137@alertesante.logibec.com)"
+

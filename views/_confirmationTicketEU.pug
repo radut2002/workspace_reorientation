@@ -1,0 +1,229 @@
+<!-- Printing confirmation -->
+<!-- FR -->
+.row#print-confirmation-fr.hidden
+	.col-md-12
+		.portlet.light
+			.portlet-body
+				.col-xs-12.col-sm-12.col-md-12.col-lg-12
+					.row
+						.col-xs-4.col-sm-4.col-md-4.col-lg-4
+							img.pull-left(src=getVersionedPath('/images/etablissementLogos/' + rootPlaceLogoImage), style="width: 160px; height: 80px;")
+						.col-xs-4.col-sm-4.col-md-4.col-lg-4(style="text-align: center;")
+							h5(style="text-align: center;")
+								strong
+									span(style="text-decoration: underline;") Logibec Réorientation
+							img(src=getVersionedPath('/images/common/reorlogibec_logo.png'), style="width: 50px;")
+						.col-xs-4.col-sm-4.col-md-4.col-lg-4
+				.row(style="text-align: center;")
+					.col-xs-12.col-sm-12.col-md-12.col-lg-12
+						h4(style="font-weight: bold;")  Réorientation vers une consultation de médecine générale
+				.row(style="text-align: justify;")
+					.col-xs-12.col-sm-12.col-md-12.col-lg-12
+						p Madame, Monsieur,
+						p Vous vous êtes présenté à l’accueil des urgences du #{creatorInstallation}, votre état ne nécessite pas de prise en charge immédiate. Pour éviter d’attendre aux urgences, l’infirmière d’accueil a organisé votre réorientation vers un confrère de médecine de ville et vous a donné ce bon de rendez-vous. Vous avez accepté la recommandation de l’infirmière.
+						<!-- confirmation rdv extra (based on rdv type)-->
+						p <b>Instructions :</b>
+						if(foundRdvInfo.rdvType === rdvTypes.REGULAR)
+							ul(style="list-style:none;")
+								li <b>Vous devez vous présenter au cabinet 30 minutes avant l'heure de votre rendez-vous</b> (voir encadré ci-dessous). Selon l’affluence au cabinet, certains délais peuvent se produire. Si vous ne pouvez pas vous présenter au rendez-vous, communiquez le plus tôt possible avec le cabinet pour annuler celui-ci. Il sera attribué à une autre personne.
+								<!-- Additionnal static sentence, for angouleme only, will adapt later -->
+								if (user.lieuPratique === '40' || user.lieuPratique === '41')
+									li.bold Afin de vérifier que tout est en ordre merci de bien vouloir téléphoner au cabinet aux heures ouvrables afin de valider votre rendez-vous.
+						else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_POSSIBLE_PHONE)
+							ul(style="list-style:none;")
+								li <b>Vous devez vous présenter au cabinet 30 minutes avant l'heure de votre rendez-vous</b> (voir encadré ci-dessous). Selon l’affluence au cabinet, certains délais peuvent se produire. Si vous ne pouvez pas vous présenter au rendez-vous, communiquez le plus tôt possible avec le cabinet pour annuler celui-ci. Il sera attribué à une autre personne. Il est possible, qu’avant votre rendez-vous, le cabinet entre en contact téléphonique avec vous au numéro de téléphone que vous avez fourni à l’inscription de l’urgence.
+						else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_PERSONALIZED_INSTRUCTIONS || foundRdvInfo.rdvType === rdvTypes.PHONE_PERSONALIZED_INSTRUCTIONS)
+							ul(style="list-style:none;")
+								li !{ clinicInfo.appointmentTypeInstructions.find(function (instr) { return instr.appointmentType === foundRdvInfo.rdvType; }).instructions['fr'] }
+						else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AFTER_APPOINTMENT_IS_SCHEDULE)
+							ul(style="list-style:none;")
+								li <b>Vous devez vous diriger à votre domicile. Le cabinet entrera en contact téléphonique</b> avec vous au numéro de téléphone que vous avez fourni à l’inscription de l’urgence. Il est important de vous présenter à votre rendez-vous même si le cabinet ne vous a pas contacté. Le cabinet vous appellera <b>dans les prochaines heures.</b> L’heure prévue du rendez-vous (encadré ci-dessous) pourrait changer.
+						else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AT_TIME_OF_APPOINTMENT)
+							ul(style="list-style:none;")
+								li <b>Vous devez vous diriger à votre domicile. Le cabinet entrera en contact téléphonique</b> avec vous au numéro de téléphone que vous avez fourni à l’inscription de l’urgence. Il est important de vous présenter à votre rendez-vous même si le cabinet ne vous a pas contacté. Le cabinet vous appellera <b>dans l’intervalle entre</b> 1 heure avant et 1 heure après l’heure de votre rendez-vous (encadré ci-dessous).
+						else if (foundRdvInfo.rdvType === rdvTypes.OTHERS)
+							ul(style="list-style:none;")
+								li <b>Vous devez suivre les directives particulières qui vous sont remises à l’urgence.</b> Dans ce cas, ne tenez pas compte des informations incluses dans l’encadré ci-dessous.
+						p Avant de partir du service des urgences, l’infirmière vous a informé :
+						ul
+							li Des signes cliniques à surveiller
+							li De la nécessité en cas d'aggravation:
+								ul
+									li Soit de revenir aux urgences si votre état vous le permet
+									li Soit de composer le 15
+						h5 ** Important ** :
+							u L’infimière d’accueil n’a pas fait de diagnostic. Il est important de consulter le médecin au rendez-vous qui vous a été fourni.
+				.row
+					.col-xs-12.col-sm-12.col-md-12.col-lg-1
+					p _______________________________________________________________________________________________________
+						.col-xs-6.col-sm-6.col-md-6.col-lg-6
+							h5(style="font-weight: bold;") Le rendez-vous suivant a été pris pour vous :
+							if (clinicInfo || foundRdvInfo.doctor != null)
+								h4(style="font-weight: bold;" data-qa='confirmRDV-print-confirmation-label-clinic-name') #{clinicInfo ? clinicInfo.description : foundRdvInfo.doctor.name}
+								p(data-qa='confirmRDV-print-confirmation-label-clinic-address') #{clinicInfo ? clinicInfo.address : foundRdvInfo.doctor.address}
+								p Téléphone : #{clinicInfo ? clinicInfo.phone : foundRdvInfo.doctor.phone}
+								if ( foundRdvInfo.idClinic != null || foundRdvInfo.hasExternalAppointmentDateTime)
+									p Le :&nbsp;
+										span(style="font-weight: bold;" data-qa='confirmRDV-print-confirmation-label-clinic-date')#confirm-date-fr
+									p À :&nbsp;
+										span(style="font-weight: bold;" data-qa='confirmRDV-print-confirmation-label-clinic-hour')#confirm-time-fr
+							p Numéro de référence :&nbsp;
+								span(style="font-weight: bold;" data-qa='confirmRDV-print-confirmation-label-ref-number')#confirmPatientId= foundRdvInfo.idPatient
+							p Motif de réorientation :&nbsp;
+								if (specificLocale.toLowerCase() === 'en-ca')
+									span(style="font-weight: bold;" data-qa='confirmRDV-print-confirmation-label-clinical-condition')#confirmComplaint= foundRdvInfo.complaintNames.fr
+								else
+									span(style="font-weight: bold;" data-qa='confirmRDV-print-confirmation-label-clinical-condition')#confirmComplaint= (specificLocale.toLowerCase() === 'fr-ca') ? foundRdvInfo.complaintNames[locale] : foundRdvInfo.complaintNames[specificLocale]
+								if (foundRdvInfo.suspectedCovid)
+									div.text-center.bold Patient également connu/suspecté de la COVID-19
+							p Type de rendez-vous :&nbsp;
+								if (foundRdvInfo.rdvType === rdvTypes.REGULAR)
+									span.bold.text-center Rendez-vous en personne
+								else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_POSSIBLE_PHONE)
+									span.bold.text-center Rendez-vous en personne avec possibilité d’appel téléphonique
+								else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_PERSONALIZED_INSTRUCTIONS)
+									span.bold.text-center Rendez-vous en personne
+								else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AFTER_APPOINTMENT_IS_SCHEDULE)
+									i.fa.fa-phone.bigIcon &nbsp;
+									span.bold.text-center Rendez-vous téléphonique
+								else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AT_TIME_OF_APPOINTMENT)
+									i.fa.fa-phone.bigIcon &nbsp;
+									span.bold.text-center Rendez-vous téléphonique
+								else if (foundRdvInfo.rdvType === rdvTypes.PHONE_PERSONALIZED_INSTRUCTIONS)
+									i.fa.fa-phone.bigIcon &nbsp;
+									span.bold.text-center Rendez-vous téléphonique
+								else if (foundRdvInfo.rdvType === rdvTypes.OTHERS)
+									span.bold.text-center Autres directives
+							if (!clinicInfo)
+								span Rendez-vous externe
+						if (clinicInfo || foundRdvInfo.doctor)
+							.col-xs-4
+								.row
+									.col-xs-12
+										img#confirmClinicMap(src='/staticmap/' + user.lieuPratique + '/' + (clinicInfo ? clinicInfo.placeId : foundRdvInfo.doctor.doctorId) +'?language=fr' + (clinicInfo ? '&destinationType=place' : '&destinationType=doctor'), style="width: 100%; max-height: 250px;")
+							.col-xs-2
+								.row
+									.col-xs-12
+										img.qr-code(name='qrCodeTicket' alt="QrCode for " + (clinicInfo ? clinicInfo.formattedAddress : foundRdvInfo.doctor.formattedAddress))
+									.row
+										.col-xs-12
+											p.qr-code-text-small.center-text Scannez ce code avec votre téléphone intelligent pour obtenir le chemin depuis votre position vers le cabinet.
+					p _______________________________________________________________________________________________________
+				.row
+					.col-xs-12.col-sm-12.col-md-12.col-lg-12
+						p Pensez bien à prendre votre carte vitale ou attestation de CMU ainsi que votre carte de mutuelle.
+						p Le médecin libère du temps pour vous, il est important d’honorer ce rendez-vous.
+
+<!-- EN -->
+.row#print-confirmation-en.hidden
+	.col-md-12
+		.portlet.light
+			.portlet-body
+				.col-xs-12.col-sm-12.col-md-12.col-lg-12
+					.row
+						.col-xs-4.col-sm-4.col-md-4.col-lg-4
+							img.pull-left(src=getVersionedPath('/images/etablissementLogos/' + rootPlaceLogoImage), style="width: 160px; height: 80px;")
+						.col-xs-4.col-sm-4.col-md-4.col-lg-4(style="text-align: center;")
+							h5(style="text-align: center;")
+								strong
+									span(style="text-decoration: underline;") Logibec Redirection
+							img(src=getVersionedPath('/images/common/reorlogibec_logo.png'), style="width: 50px;")
+						.col-xs-4.col-sm-4.col-md-4.col-lg-4
+				.row(style="text-align: center;")
+					.col-xs-12.col-sm-12.col-md-12.col-lg-12
+						h4(style="font-weight: bold;")  Redirection to a General Practitioner's Office
+				.row(style="text-align: justify;")
+					.col-xs-12.col-sm-12.col-md-12.col-lg-12
+						p Dear Sir, Madam,
+							p You visited the emergency department of the "#{creatorInstallation}" for a health condition that has been assessed as non-urgent by the triage nurse.
+								| To avoid waiting at the emergency department, the nurse has recommended that you be redirected to a medical doctor's office.
+								| You have accepted the nurse’s recommendation.
+						p <b>Instructions :</b>
+						<!-- confirmation rdv extra (based on rdv type)-->
+						if(foundRdvInfo.rdvType === rdvTypes.REGULAR)
+							ul(style="list-style:none;")
+								li <b>You must arrive at the doctor's office 30 minutes before your appointment time (see box below).</b> Depending on the number of patients at the office, delays may occur. If you cannot attend your appointment, please contact the doctor's office as soon as possible to cancel it. The appointment will be given to someone else.
+								if (user.lieuPratique === '40' || user.lieuPratique === '41')
+									li.bold Please call the doctor's office during business hours to confirm your appointment and check that everything is in order.
+						else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_POSSIBLE_PHONE)
+							ul(style="list-style:none;")
+								li <b>You must arrive at the doctor's office 30 minutes before your appointment time (see box below).</b> Depending on the number of patients at the office, delays may occur. If you cannot attend your appointment, please contact the doctor's office as soon as possible to cancel it. The appointment will be given to someone else. Before your appointment, the doctor's office may contact you at the phone number you provided when registering for the emergency room.
+						else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_PERSONALIZED_INSTRUCTIONS || foundRdvInfo.rdvType === rdvTypes.PHONE_PERSONALIZED_INSTRUCTIONS)
+							ul(style="list-style:none;")
+								li !{ clinicInfo.appointmentTypeInstructions.find(function (instr) { return instr.appointmentType === foundRdvInfo.rdvType; }).instructions['en'] }
+						else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AFTER_APPOINTMENT_IS_SCHEDULE)
+							ul(style="list-style:none;")
+								li <b>You must return home. The doctor's office will contact you by phone</b> at the number you provided when you registered at the emergency department. It is important to show up for your appointment even if the office did not contact you. The doctor's office will call you <b>within the next few hours.</b> The scheduled appointment time (see box below) is subject to change.
+						else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AT_TIME_OF_APPOINTMENT)
+							ul(style="list-style:none;")
+								li <b>You must return home. The doctor's office will contact you by phone</b> at the number you provided when you registered at the emergency department. It is important to show up for your appointment even if the office did not contact you. The doctor's office will call you <b>within the hour preceding or following</b> your appointment time. The scheduled appointment time (see box below) is subject to change.
+						else if (foundRdvInfo.rdvType === rdvTypes.OTHERS)
+							ul(style="list-style:none;")
+								li <b>You must follow the specific instructions given to you at the emergency department. In this case, disregard the information included in the box below.</b>
+						p Prior to leaving the emergency department, the nurse provided you with the following information :
+							br
+							ul
+								li Clinical signs to watch out for
+								li What to do if your condition appears to be deteriorating :
+									ul
+										li Return to the emergency department if your condition allows it, or
+										li Dial 15
+						h5 ** Important ** :
+							u The intake nurse has not made a diagnosis. It is essential to attend the appointment that has been scheduled for you to see the physician.
+				.row
+					.col-xs-12.col-sm-12.col-md-12.col-lg-12
+						p _______________________________________________________________________________________________________
+						.col-xs-6.col-sm-6.col-md-6.col-lg-6
+							h5(style="font-weight: bold;") An appointment has been made for you at:
+							if (clinicInfo || foundRdvInfo.doctor != null)
+								h4(style="font-weight: bold;") #{clinicInfo ? clinicInfo.description : foundRdvInfo.doctor.name}
+								p #{clinicInfo ? clinicInfo.address : foundRdvInfo.doctor.address}
+								p Phone: #{clinicInfo ? clinicInfo.phone : foundRdvInfo.doctor.phone}
+								if ( foundRdvInfo.idClinic != null || foundRdvInfo.hasExternalAppointmentDateTime)
+									p On:&nbsp;
+										span(style="font-weight: bold;")#confirm-date-en
+									p At:&nbsp;
+										span(style="font-weight: bold;")#confirm-time-en
+							p Reference No.:&nbsp;
+								span(style="font-weight: bold;")#confirmPatientId= foundRdvInfo.idPatient
+							p Reason of redirection:&nbsp;
+								span(style="font-weight: bold;")#confirmComplaint= foundRdvInfo.complaintNames.en
+								if (foundRdvInfo.suspectedCovid)
+									div.text-center.bold Patient also known/suspected COVID-19
+							p Appointment type:&nbsp;
+								if (foundRdvInfo.rdvType === rdvTypes.REGULAR)
+									span.bold.text-center In-person appointment
+								else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_POSSIBLE_PHONE)
+									span.bold.text-center In-person appointment with the possibility of a phone call
+								else if (foundRdvInfo.rdvType === rdvTypes.REGULAR_PERSONALIZED_INSTRUCTIONS)
+									span.bold.text-center In-person appointment
+								else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AFTER_APPOINTMENT_IS_SCHEDULE)
+									i.fa.fa-phone.bigIcon &nbsp;
+									span.bold.text-center Phone appointment
+								else if (foundRdvInfo.rdvType === rdvTypes.PHONE_AT_TIME_OF_APPOINTMENT)
+									i.fa.fa-phone.bigIcon &nbsp;
+									span.bold.text-center Phone appointment
+								else if (foundRdvInfo.rdvType === rdvTypes.PHONE_PERSONALIZED_INSTRUCTIONS)
+									i.fa.fa-phone.bigIcon &nbsp;
+									span.bold.text-center Phone appointment
+								else if (foundRdvInfo.rdvType === rdvTypes.OTHERS)
+									span.bold.text-center Other directives
+							if (!clinicInfo)
+								span External appointment
+						if (clinicInfo || foundRdvInfo.doctor)
+							.col-xs-4
+								.row
+									.col-xs-12
+										img#confirmClinicNameEN(src='/staticmap/' + user.lieuPratique + '/' + (clinicInfo ? clinicInfo.placeId : foundRdvInfo.doctor.doctorId) +'?language=en' + (clinicInfo ? '&destinationType=place' : '&destinationType=doctor'),, style="width: 100%; max-height: 250px;")
+							.col-xs-2
+								.row
+									.col-xs-12
+										img.qr-code(name='qrCodeTicket' alt="QrCode for " + (clinicInfo ? clinicInfo.formattedAddress : foundRdvInfo.doctor.formattedAddress))
+								.row
+									.col-xs-12
+										p.qr-code-text-small Scan this code with your smartphone to get directions from your location to the doctor's office.
+						p _______________________________________________________________________________________________________
+				.row
+					.col-xs-12.col-sm-12.col-md-12.col-lg-12
+						p Remember to bring your Vitale card or PUMA certificate as well as your mutual card.
+						p The physician has reserved time for you, it is therefore important to show up for your appointment.

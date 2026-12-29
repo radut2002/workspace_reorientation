@@ -1,0 +1,9 @@
+{
+    "_MODAL_CONFIRM_DELETE_USER_TITLE": "User Deletion",
+    "_MODAL_CONFIRM_DELETE_USER_SELECTED_USERNAME": "Username :",
+    "_MODAL_CONFIRM_DELETE_USER_SELECTED_USEREMAIL": "User email :",
+    "_MODAL_CONFIRM_DELETE_USER_DELETE_BUTTON": "Delete user",
+    "_MODAL_CONFIRM_DELETE_USER_WARNING_1": "Warning, the deletion is irreversible!",
+    "_MODAL_CONFIRM_DELETE_USER_WARNING_2": "Note that the same email address <b>cannot</b> be used for a new user.",
+    "_MODAL_CONFIRM_DELETE_USER_MESSAGE": "If the user entered the wrong place of practice when creating his account, use the transfer option in the user table."
+}

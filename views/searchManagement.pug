@@ -1,0 +1,226 @@
+extends _layout
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+block vars
+
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    .page-container
+        <!-- BEGIN PAGE HEAD -->
+        .page-head
+            .container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                .page-title
+                    h1= __('_SEARCHMANAGEMENT_TITLE')
+                    small= __('_SEARCHMANAGEMENT_SUBTITLE')
+                <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        .page-content
+            .container-fluid
+                <!-- BEGIN PAGE CONTENT INNER -->
+                .row
+                    .col-md-12
+                        .portlet.light
+                            .portlet-title
+                                .caption
+                                    i.fa.fa-search.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase= __('_SEARCHMANAGEMENT_SEARCH_CAPTION')
+                                .tools.hidden
+                                    a.config(href="#portlet-config" data-toggle="modal")
+                            .portlet-body.form
+                                <!-- Being form -->
+                                form.form-horizontal.search-appt-by-id(action="" method="post")
+                                    .form-body
+                                        if error
+                                            .alert.alert-danger.hidden(style="display: block;")
+                                                button.close(data-close="alert")
+                                                span= error
+                                        .row
+                                            .col-md-6
+                                                .form-group
+                                                    h4.col-md-6.text-align-right #{ __('_SEARCHMANAGEMENT_REFERENCE_NUMBER') }
+                                                    .col-md-6
+                                                        input#id-rdv.form-control(type="number" placeholder="00000000" name="idRdv" maxlength="10")
+                                            .col-md-6
+                                                button.btn.btn-md.green-haze.inline-block(type="submit")
+                                                    i.fa.fa-search
+                                                    | &nbsp;#{ __('_SEARCHMANAGEMENT_GET_RENDEZ_VOUS_DETAILS') }
+                .row
+                    .col-md-12
+                        .portlet.light
+                            .portlet-title
+                                .caption
+                                    i.fa.fa-list.font-green-sharp
+                                    span.caption-subject.font-green-sharp.bold.uppercase= __('_SEARCHMANAGEMENT_RESULT')
+                                .tools.hidden
+                                    a.config(href="#portlet-config" data-toggle="modal")
+                            .portlet-body.form
+                                .row
+                                    .col-md-12
+                                        .col-md-3
+                                            h4.text-align-right= __('_SEARCHMANAGEMENT_REFERENCE_NUMBER')
+                                        .col-md-4
+                                            h4#id-patient.bold= __('_SEARCHMANAGEMENT_PLEASE_SEARCH_FOR_A_RENDEZ_VOUS')
+                                h4.form-section= __('_SEARCHMANAGEMENT_RENDEZ_VOUS_DETAILS')
+                                .row
+                                    .col-md-12
+                                        .row#labels-row.hidden
+                                            .col-md-9.col-md-offset-3
+                                                span.label.label-sm#external-rdv-label.hidden= __('_SEARCHMANAGEMENT_EXTERNAL_APPOINTMENT')
+                                        .row
+                                            .col-md-3
+                                                h4#origin-clinic-label.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_ORIGIN_HOSPITAL')
+                                            .col-md-9
+                                                h4#origin-clinic-description.bold.margin-bottom-0 &mdash;
+                                        .row
+                                            .col-md-3
+                                                h4#appointment-type-label.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_RENDEZ_VOUS_TYPE_LABEL')
+                                            .col-md-9
+                                                h4#appointment-type-name.bold.margin-bottom-0 &mdash;
+                                        .row
+                                            .col-md-3
+                                                h4#clinic-label.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_CLINIC')
+                                            .col-md-9
+                                                h4#clinic-name.bold.margin-bottom-0 &mdash;
+                                        .row
+                                            .col-md-3
+                                                h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_TIME')
+                                            .col-md-9
+                                                h4#rdv-time.bold.margin-bottom-0 &mdash;
+                                        .row
+                                            .col-md-3
+                                                h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_COMPLAINT')
+                                            .col-md-9
+                                                h4#rdv-complaint.bold.margin-bottom-0 &mdash;
+                                        #suspected-covid-msg-row.row.hidden
+                                            .col-md-3
+                                            .col-md-9
+                                                h4.custom-pandemic-text-color.bold.margin-bottom-0 #{ __('_CONFIRMRDV_PATIENT_COVID_MSG') }
+                                        .row
+                                            .col-md-3
+                                                h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_CURRENT_STATUS')
+                                            .col-md-9
+                                                h4#rdv-status.bold.margin-bottom-0 &mdash;
+                                h4.form-section= __('_SEARCHMANAGEMENT_STATUS_DETAILS')
+                                .row
+                                    .col-md-4
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_TAKEN_AT')
+                                    .col-md-2
+                                        h4#event_time_taken.bold.margin-bottom-0 &mdash;
+                                    .col-md-2
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_BY_NURSE')
+                                    .col-md-4
+                                        h4#event_user_taken.bold.margin-bottom-0 &mdash;
+                                .row.clinic-events
+                                    .col-md-4
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_PATIENT_ARRIVED_AT')
+                                    .col-md-2
+                                        h4#event_time_arrived.bold.margin-bottom-0 &mdash;
+                                    .col-md-2
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_CONFIRMED_BY')
+                                    .col-md-4
+                                        h4#event_user_arrived.bold.margin-bottom-0 &mdash;
+                                .row.clinic-events
+                                    .col-md-4
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_SEEN_BY_PHYSICIAN_AT')
+                                    .col-md-2
+                                        h4#event_time_seen.bold.margin-bottom-0 &mdash;
+                                    .col-md-2
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_CONFIRMED_BY')
+                                    .col-md-4
+                                        h4#event_user_seen.bold.margin-bottom-0 &mdash;
+                                .row.clinic-events
+                                    .col-md-4
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_PATIENT_DID_NOT_SHOW_AT')
+                                    .col-md-2
+                                        h4#event_time_cancelled.bold.margin-bottom-0 &mdash;
+                                    .col-md-2
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_CONFIRMED_BY')
+                                    .col-md-4
+                                        h4#event_user_cancelled.bold.margin-bottom-0 &mdash;
+                                .row.clinic-events
+                                    .col-md-4
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_PATIENT_LEFT_AT')
+                                    .col-md-2
+                                        h4#event_time_left.bold.margin-bottom-0 &mdash;
+                                    .col-md-2
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_CONFIRMED_BY')
+                                    .col-md-4
+                                        h4#event_user_left.bold.margin-bottom-0 &mdash;
+                                .row.clinic-events
+                                    .col-md-4
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_SENT_BACK_TO_HOSPITAL_AT')
+                                    .col-md-2
+                                        h4#event_time_returned.bold.margin-bottom-0 &mdash;
+                                    .col-md-2
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_CONFIRMED_BY')
+                                    .col-md-4
+                                        h4#event_user_returned.bold.margin-bottom-0 &mdash;
+                                .row.clinic-events
+                                    .col-md-4
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_DELETE_AT')
+                                    .col-md-2
+                                        h4#event_time_removed.bold.margin-bottom-0 &mdash;
+                                    .col-md-2
+                                        h4.text-align-right.margin-bottom-0= __('_SEARCHMANAGEMENT_BY_NURSE')
+                                    .col-md-4
+                                        h4#event_user_removed.bold.margin-bottom-0 &mdash;
+
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script.
+        var __rdvTypes = !{ JSON.stringify( rdvTypes ) };
+        var __i18n = {
+            locale: "#{ locale }",
+            commonWarning: "#{ __('_COMMON_WARNING') }",
+            rvIdRequired: "#{ __('_SEARCHMANAGEMENT_RV_ID_REQUIRED') }",
+            rvIdMaxLength: "#{ __('_SEARCHMANAGEMENT_RV_ID_MAX_LENGTH') }",
+            rvIdNumber: "#{ __('_SEARCHMANAGEMENT_RV_ID_MAX_LENGTH') }",
+            rvFoundTitle: "#{ __('_SEARCHMANAGEMENT_RV_FOUND_TITLE') }",
+            rvFoundMessage: "#{ __('_SEARCHMANAGEMENT_RV_FOUND_MESSAGE') }",
+            rvNotFoundTitle: "#{ __('_SEARCHMANAGEMENT_RV_NOT_FOUND_TITLE') }",
+            rvNotFoundMessage: "#{ __('_SEARCHMANAGEMENT_RV_NOT_FOUND_MESSAGE') }",
+            labelClinic: "#{ __('_SEARCHMANAGEMENT_CLINIC') }",
+            labelDoctor: "#{ __('_SEARCHMANAGEMENT_DOCTOR') }",
+            configurationBasicInfoReorTypeRegularLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR')}",
+            configurationBasicInfoReorTypeRegularPossiblePhoneLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_POSSIBLE_PHONE')}",
+            configurationBasicInfoReorTypeRegularPersonalizedInstructions: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_REGULAR_PERSONALIZED_INSTRUCTIONS')}",
+            configurationBasicInfoReorTypePhoneFollowingLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_RDV_TYPE_PHONE_AFTER_SCHEDULING')}",
+            configurationBasicInfoReorTypePhoneScheduledLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_AT_SCHEDULED')}",
+            configurationBasicInfoReorTypePhonePersonalizedInstructionsLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_PHONE_PERSONALIZED_INSTRUCTIONS')}",
+            configurationBasicInfoReorTypeOtherDirectivesLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_REOR_TYPE_OTHER_DIRECTIVES')}",
+            configurationBasicInfoUpdatedNotificationTitle: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASIC_INFO_UPDATED_NOTIFICATION_TITLE')}",
+        };
+    script(src = getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/services/rdvService.js'))
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/placesConfigBasicInfoController.js'))
+    script(src=getVersionedPath('/scripts/utilsPlacesCommon.js'))
+    script(src=getVersionedPath('/scripts/searchController.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->
+

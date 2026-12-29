@@ -1,0 +1,293 @@
+[
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5705d619bcd473e61185d"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "14770 Boul de Pierrefonds Suite 100, Pierrefonds, QC H9H 4Y6",
+    "formattedAddress": "14770 Boul de Pierrefonds Suite 100, Pierrefonds, QC H9H 4Y6, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "141",
+      "142",
+      "143"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 144",
+    "description": "Clinique 144",
+    "placeId": "144"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5705d619bcd473e61185d"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "955 Boul Saint-Jean, Pointe-Claire, QC H9R 5K3",
+    "formattedAddress": "955 Boul Saint-Jean, Pointe-Claire, QC H9R 5K3, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "141",
+      "142",
+      "143"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 145",
+    "description": "Clinique 145",
+    "placeId": "145"
+  },
+  {
+    "placeType": "clinic",
+    "schedules": [
+      {
+        "hours": {
+          "mon": {
+            "open": 480,
+            "close": 1020
+          },
+          "tue": {
+            "open": 480,
+            "close": 1020
+          },
+          "wed": {
+            "open": 480,
+            "close": 1020
+          },
+          "thu": {
+            "open": 480,
+            "close": 1020
+          },
+          "fri": {
+            "open": 480,
+            "close": 1020
+          },
+          "sat": {
+            "open": 480,
+            "close": 1020
+          },
+          "sun": {
+            "open": 480,
+            "close": 1020
+          },
+          "holiday": {
+            "open": 480,
+            "close": 480
+          }
+        },
+        "blockedHours": {
+          "mon": [],
+          "tue": [],
+          "wed": [],
+          "thu": [],
+          "fri": [],
+          "sat": [],
+          "sun": [],
+          "holiday": []
+        },
+        "openSlotAgreementAmount": {
+          "mon": 17,
+          "tue": 17,
+          "wed": 17,
+          "thu": 17,
+          "fri": 17,
+          "sat": 17,
+          "sun": 17,
+          "holiday": 0
+        },
+        "dateFrom": {
+          "$date": "2015-06-15T04:00:00.000Z"
+        },
+        "dateTo": {
+          "$date": "4000-01-01T04:00:00.000Z"
+        },
+        "approvalDate": null,
+        "approvedFrom": "",
+        "_id": {
+          "$oid": "5eb5705d619bcd473e61185d"
+        }
+      }
+    ],
+    "holidays": [],
+    "punctualClosures": [],
+    "excludedPathologies": [],
+    "registrable": true,
+    "active": true,
+    "address": "175 Av Stillview, Pointe-Claire, QC H9R 4S3",
+    "formattedAddress": "175 Av Stillview, Pointe-Claire, QC H9R 4S3, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [],
+    "parentPlaces": [
+      "141",
+      "142",
+      "143"
+    ],
+    "sisterClinics": [],
+    "sisterClinicType": null,
+    "plannedHours": [],
+    "home": false,
+    "supportPandemic": false,
+    "name": "Clinique 146",
+    "description": "Clinique 146",
+    "placeId": "146"
+  }
+]

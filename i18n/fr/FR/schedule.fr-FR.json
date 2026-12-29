@@ -1,0 +1,14 @@
+{
+    "_SCHEDULE_NO_COVIC_CLINICS_TITLE": "Cabinet acceptant les cas COVID-19",
+    "_SCHEDULE_NO_CLINICS_TITLE": "Aucun cabinet configuré",
+    "_SCHEDULE_NO_COVIC_CLINICS_MESSAGE": "Aucun cabinet n'est configuré pour accepter les cas de COVID-19. Veuillez contacter votre administrateur pour plus d'informations.",
+    "_SCHEDULE_NO_CLINICS_MESSAGE": "Aucun cabinet n'est configuré. Veuillez contacter votre administrateur pour plus d'informations.",
+    "_SCHEDULE_SEARCH_WITH_POSTAL_CODE_MAP_LABEL": "12345",
+    "_SCHEDULE_SEARCH_WITH_MAP_LABEL": "Rechercher un cabinet à travers la carte",
+    "_SCHEDULE_SEARCH_WITH_CLINIC_NAME_IN_MAP_INPUT_LABEL": "Tapez un nom de cabinet",
+    "_SCHEDULE_SEARCH_WITH_CLINIC_NAME_TITLE": "Cabinet : ",
+    "_SCHEDULE_PP_APPT_COMPLAINT_MOTIVE_LABEL": "Motif de réorientation",
+    "_SCHEDULE_MASK_PANEL_TITLE": "Masquer les cabinets qui : ",
+    "_SCHEDULE_SEARCH_TOOLTIP_MASK_TOGGLE": "Afficher le panneau pour afficher/masquer les marqueurs des cabinets",
+    "_SCHEDULE_MAP_SELECTED_CLINIC_TITLE": "Cabinet sélectionnée"
+}

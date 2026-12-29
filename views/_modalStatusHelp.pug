@@ -1,0 +1,78 @@
+<!-- Modal help -->
+- var seeAllStatuses = !(user.role === roleTypes.AGENTCLINIC || user.role === roleTypes.GESTIONNAIRECLINIC);
+.hidden
+    .row#help-content
+        .col-md-12
+            table.table.table-striped.table-bordered.rdvTable
+                thead
+                    tr
+                        th.col-md-8
+                            h4 #{ __('_STATUSHELP_HDR_DESCRIPTION') }
+                        th.col-md-4
+                            h4 #{ __('_STATUSHELP_HDR_ICON_AND_COLOR') }
+                tbody
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_CLOSED_CLINIC') }
+                        td.closedClinic.modalHelpClosedSlot
+                            i.fa.fa-times
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_BLOCKED_CLINIC') }
+                        td.blockedClinic
+                            i.fa.fa-ban
+
+                    if (seeAllStatuses)
+                        tr
+                            td
+                                | #{ __('_STATUSHELP_LOCKED_CLINIC') }
+                            td.locked
+                                i.fa.fa-lock
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_TAKE_RDV') }
+                        td.takeRDV(style="cursor: default;")
+                            i.fa.fa-plus-square
+                    
+                    if (seeAllStatuses)
+                        tr
+                            td
+                                | #{ __('_STATUSHELP_TAKE_RDV_PATIENT_ONLY') }
+                            td.takeRDV(style="cursor: default;")
+                                i.fa.fa-unlock-alt
+                    tr
+                        td
+                            | #{ __('_COMMON_RV_STATUS_TAKEN') }
+                        td.goingRDV(style="cursor: default;")
+                            i.fa.fa-cab
+                            |  12345678
+                    tr
+                        td
+                            | #{ __('_COMMON_RV_STATUS_CANCELLED') }
+                        td.absentRDV(style="cursor: default;")
+                            i.fa.fa-cab
+                            |  12345678
+                    tr
+                        td
+                            | #{ __('_STATUSHELP_WAITING_RDV') }
+                        td.waitingRDV(style="cursor: default;")
+                            i.fa.fa-history
+                            |  12345678
+                    tr
+                        td
+                            | #{ __('_COMMON_RV_STATUS_LEFT') }
+                        td.absentRDV(style="cursor: default;")
+                            i.fa.fa-history
+                            |  12345678
+                    tr
+                        td
+                            | #{ __('_COMMON_RV_STATUS_SEEN') }
+                        td.seenRDV(style="cursor: default;")
+                            i.fa.fa-check
+                            |  12345678
+                    tr
+                        td
+                            | #{ __('_COMMON_RV_STATUS_RETURNED') }
+                        td.returnedRDV(style="cursor: default;")
+                            i.fa.fa-ambulance
+                            |  12345678

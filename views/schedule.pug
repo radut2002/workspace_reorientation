@@ -1,0 +1,271 @@
+extends _layout
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/datatables.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/icheck/skins/all.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/other/typeahead.js-0.10.4/css/typeahead.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css'))
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('/stylesheets/icons/mapsIcons/reor-mapsIcons.css'))
+block vars
+block content
+    <!-- BEGIN PAGE CONTAINER -->
+    .page-container
+        .content-wrapper
+            <!-- BEGIN PAGE HEAD -->
+            .page-head
+                .container-fluid
+                    <!-- BEGIN PAGE TITLE -->
+                    .page-title.custom-schedule-mode-space
+                        h1 #{title}
+                        small #{ __('_SCHEDULE_SUB_TITLE') }
+                        .tabbable-line.margin-top-10
+                            ul.nav.nav-tabs.rdv-mode-list
+                                li.active#rdv-mode-sectors-selector
+                                    a(href='#rdv-mode-by-sectors-section', data-toggle="tab" aria-expanded="true")
+                                        .caption.caption-md.font-green-sharp
+                                            i.fa.fa-th
+                                            span #{ __('_SCHEDULE_RDV_MODE_SECTORS_SELECTOR_LABEL') }
+                                li#rdv-mode-map-selector
+                                    a(href='#rdv-mode-by-map-section', data-toggle="tab" aria-expanded="true")
+                                        .caption.caption-md.font-green-sharp
+                                            i.fa.fa-map-marker
+                                            span #{ __('_SCHEDULE_RDV_MODE_MAP_SELECTOR_LABEL') }
+                                if (hasDoctorRedirection || user.role === roleTypes.ADMIN)
+                                    li#rdv-mode-pp-selector
+                                        a(href='#rdv-mode-by-pp-section', data-toggle="tab" aria-expanded="true")
+                                            .caption.caption-md.font-green-sharp
+                                                i.fa.fa-user-md
+                                                span #{ __('_SCHEDULE_RDV_MODE_PP_SELECTOR_LABEL') }
+                                if (useExternalSystems || user.role === roleTypes.ADMIN)
+                                    li#rdv-mode-external-selector
+                                        a(href='#rdv-mode-by-external-section', data-toggle="tab" aria-expanded="true")
+                                            .caption.caption-md.font-green-sharp
+                                                i.fa.fa-external-link
+                                                span #{ __('_SCHEDULE_RDV_MODE_EXTERNAL_SELECTOR_LABEL') }
+                    .page-toolbar
+                        if (reorExtendedScheduleMode)
+                            .margin-top-40#display-sectors-style-control
+                                input#email(type="hidden" value=user.email)
+                                br
+                                br
+                                label #{ __('_SCHEDULE_DISPLAY_MODE_LABEL') }
+                                #display-mode-btn.btn-group.margin-left-15
+                                    button#simple-schedule-btn.btn.btn-default
+                                        | #{ __('_SCHEDULE_SIMPLE_SCHEDULE_BUTTON') }
+                                    button#extended-schedule-btn.btn.btn-default
+                                        | #{ __('_SCHEDULE_EXTENDED_SCHEDULE_BUTTON') }
+                    <!-- END PAGE TITLE -->
+            <!-- END PAGE HEAD -->
+        <!-- BEGIN PAGE CONTENT -->
+        .page-content
+            .container-fluid
+                <!-- BEGIN PAGE BREADCRUMB -->
+                ul.page-breadcrumb.breadcrumb
+                    li
+                        span #{ __('_SCHEDULE_SELECTED_COMPLAINT') }
+                        i.fa.fa-circle
+                    li.active
+                        span#selectedComplaint #{selectedComplaint.name}
+                <!-- END PAGE BREADCRUMB -->
+                <!-- BEGIN PAGE CONTENT INNER -->
+                .row.hidden#ie-warning
+                    .col-md-12
+                        .note.note-danger
+                            h4.font-red-sunglo.bold #{ __('_COMMON_ATTENTION') }
+                            p #{ __('_SCHEDULE_IE_WARNING_LABEL') }
+                .tab-content#schedule-rdv-mode-sections
+                    .tab-pane.fade.active.in#rdv-mode-by-sectors-section
+                        include _scheduleRDVBySectors
+                    .tab-pane.fade#rdv-mode-by-map-section
+                        include _scheduleRDVByMap
+                    if (hasDoctorRedirection || user.role === roleTypes.ADMIN)
+                        .tab-pane.fade#rdv-mode-by-pp-section
+                            include _scheduleRDVByPP
+                    if (useExternalSystems || user.role === roleTypes.ADMIN)
+                        .tab-pane.fade#rdv-mode-by-external-section
+                            include _scheduleRDVByExternal
+
+            include _modalStatusHelp
+            include _modalClinicMap
+            include _modalConfirmOrDeleteRDV
+            include _modalTakeRdv
+
+            <!-- Clinic location warning modal. -->
+            .hidden
+                #location-warning-modal-title
+                    i.fa.fa-exclamation-triangle
+                    span.caption-subject.font-green-haze.bold.uppercase &nbsp;#{ __('_SCHEDULE_MODAL_WARNING') }
+                #location-warning-modal-body
+                    .row
+                        .col-md-12
+                            h3
+                                | #{ __('_SCHEDULE_MODAL_TITLE') }
+                            - var ownPatientClinic = [];
+                            - var csstPatientClinic = [];
+                            each sector, index in sectors
+                                each clinic in sector.clinics
+                                    if (clinic.ownPatientOnly)
+                                        - ownPatientClinic = ownPatientClinic.concat(clinic.description)
+                                    if (clinic.sisterClinicType === sisterClinicTypes.cnesst)
+                                        - csstPatientClinic = csstPatientClinic.concat(clinic.description)
+                            if (ownPatientClinic.length)
+                                div.simple-list-header
+                                    i.fa.fa-exclamation-triangle
+                                    span.simple-list  !{ __n('_SCHEDULE_MODAL_OWN_PATIENT_MESSAGE', ownPatientClinic.length, ownPatientClinic[0]) }
+                                if (ownPatientClinic.length > 1)
+                                    div
+                                        span.simple-list
+                                            ul
+                                                each clinic in ownPatientClinic
+                                                    li #{ clinic }
+                            if (ownPatientClinic.length && csstPatientClinic.length)
+                                hr
+                            if (csstPatientClinic.length)
+                                div.simple-list-header
+                                    i.fa.fa-exclamation-triangle
+                                    span.simple-list  !{ __n('_SCHEDULE_MODAL_CSST_ONLY_MESSAGE', csstPatientClinic.length, csstPatientClinic[0] ) }
+                                if (csstPatientClinic.length > 1)
+                                    div
+                                        span.simple-list
+                                            ul
+                                                each clinic in csstPatientClinic
+                                                    li #{ clinic }
+    <!-- END PAGE CONTAINER -->
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/select2/js/select2.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/datatables.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/lodash/lodash.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/icheck/icheck.js'))
+    script(src=getVersionedPath('https://maps.googleapis.com/maps/api/js?key=' + gmapsApiKey + '&libraries=places&language=' + locale))
+    script(src=getVersionedPath('https://unpkg.com/@googlemaps/markerclustererplus/dist/index.min.js'))
+    script(src=getVersionedPath('/assets/other/linq.min.js'))
+    script(src=getVersionedPath('/assets/other/moment.min.js'))
+    script(src=getVersionedPath('/assets/other/locale/' + specificLocale + '.js'))
+    script(src=getVersionedPath('/scripts/utilsDate.js'))
+    script(src=getVersionedPath('/assets/other/typeahead.js-0.10.4/dist/typeahead.bundle.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js'))
+    script(src=getVersionedPath('/assets/other/typeahead-addresspicker-0.1.4/dist/typeahead-addresspicker.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/icheck/icheck.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/services/rdvService.js'))
+    script(src=getVersionedPath('/scripts/scheduleCommon.js'))
+    - sectorMap = {};
+    - clinicMap = {};
+    each sector in sectors
+      each clinic in sector.clinics
+        -
+            clinicMap[clinic.placeId] = {
+                name: clinic.name,
+                description: clinic.description,
+                sisterClinicType: clinic.sisterClinicType,
+                ownPatientOnly: clinic.ownPatientOnly,
+                personalizedSpecification: clinic.personalizedSpecification
+            };
+    each sector in sectors
+        -
+            sectorMap[sector.sectorId] = {
+                clinicIds: sector.clinicIds
+            };
+    script.
+        var __isExtendedScheduleMode = "#{ reorExtendedScheduleMode }";
+        var __reorInstance = "#{ reorInstance }";
+        var __countryRestrictions = "#{ countryRestrictions }";
+        var __isSimpleDisplayMode = #{ isSimpleDisplayMode };
+        var __isAddingDropDown = #{ isAddingDropDown };
+        var __currentPlace = "#{ user.lieuPratique }";
+        var __selectedComplaint = !{ JSON.stringify(selectedComplaint) };
+        var __hospitalIds = !{ JSON.stringify(hospitalIds) };
+        var __clinics = !{ JSON.stringify(clinicMap) };
+        var __sectors = !{ JSON.stringify(sectorMap) };
+        var __isPandemicComplaint = #{ isPandemicComplaint };
+        var __hasDoctorRedirection = #{ hasDoctorRedirection };
+        var __placeTypes = !{ JSON.stringify(placeTypes) };
+        var __suspectedCovid = #{ suspectedCovid };
+        var __rdvTypes = !{ JSON.stringify(rdvTypes) };
+        var __mapIconsUrl = {
+            hospital: '!{ getVersionedPath('/images/icons/GmapsIcons/marker_v2_hospital_red_optimized.png') }',
+            clinicAvailable: '!{ getVersionedPath('/images/icons/GmapsIcons/marker_v2_clinic_greenjungle_optimized.png') }',
+            clinicUnavailable: '!{ getVersionedPath('/images/icons/GmapsIcons/marker_v2_clinic_greycascade_optimized.png') }',
+            clinic: '!{ getVersionedPath('/images/icons/GmapsIcons/marker_v2_clinic_bluesteel_optimized.png') }',
+            cluster: '!{ getVersionedPath('/images/icons/GmapsIcons/marker_v2_clinic_greenjungle_optimized1.png') }'
+        };
+        var __phoneNumberRegex = !{ phoneNumber.regex };
+        var __phoneNumberMask = '#{ phoneNumber.mask }';
+        var __i18n = {
+            locale: "#{ locale }",
+            specificLocale: "#{ specificLocale }",
+            cancelBtn: "#{ __('_COMMON_CANCEL') }",
+            okBtn: "#{ __('_COMMON_OK') }",
+            dataLoading: "#{ __('_COMMON_DATA_LOADING') }",
+            commonOtherSectors: "#{ __('_COMMON_OTHER_SECTORS_TAB') }",
+            commonNight: "#{ __('_COMMON_NIGHT') }",
+            commonAM: "#{ __('_COMMON_AM') }",
+            commonPM: "#{ __('_COMMON_PM') }",
+            commonEvening: "#{ __('_COMMON_EVENING') }",
+            commonClinicsLabel: "#{ __('_COMMON_AVAILABLE_CLINICS') }",
+            commonResultNotFound: "#{ __('_COMMON_NO_RESULTS_FOUND') }",
+            commonNoResultsFound: "#{ __('_COMMON_NO_RESULTS_FOUND') }",
+            commonPartnerHealthProfessionals: "#{ __('_COMMON_PARTNER_HEALTH_PROFESSIONALS') }",
+            commonDropdownFooter: "#{ __('_COMMON_DROPDOWN_FOOTER') }",
+            commonSchedulePhoneAppointmentOnlyLabel: "#{ __('_COMMON_SCHEDULE_PHONE_APPOINTMENT_ONLY') }",
+            commonCnesst: "#{ __('_COMMON_CNESST') }",
+            commonPandemic: "#{ __('_COMMON_PANDEMIC') }",
+            commonWarning: "#{ __('_COMMON_WARNING') }",
+            scheduleExcludedPathoLabel: "#{ __('_SCHEDULE_EXCLUDED_PATHO_TITLE') }",
+            scheduleOwnPatientOnlyLabel: "#{ __('_SCHEDULE_SUB_HDR_PATIENT_ONLY') }",
+            scheduleCnesstTooltip: "#{ __('_SCHEDULE_SUB_HDR_CSST_ONLY') }",
+            schedulePandemicTooltip: "#{ __('_SCHEDULE_SUB_HDR_PANDEMIC_ONLY') }",
+            takeRDVBtn: "#{ __('_SCHEDULE_TAKE_RDV_BUTTON') }",
+            modalTakeRDVTitle: "#{ __('_SCHEDULE_TAKE_RDV_TITLE') }",
+            deleteRDVBtn: "#{ __('_MODALCONFIRMDELETE_RDV_BUTTON') }",
+            excludedPathoMessage: "!{ __('_COMMON_EXCLUDED_PATHO_MESSAGE', selectedComplaint.name) }",
+            missingResources: "#{ __('_COMMON_MISSING_RESOURCES') }",
+            genericMissingResources: "#{ __('_SCHEDULE_GENERIC_NEEDED_RESOURCE') }",
+            modalStatusHelpTitle: "#{ __('_STATUSHELP_TITLE') }",
+            currentDate: "#{ __('_COMMON_CURRENT_DATE') }",
+            toastTypeError: "#{ __('_INFO_TOAST_TYPE_ERROR') }",
+            toastScheduleNoConnection: "#{ __('_INFO_TOAST_SCHEDULE_NO_CONNECTION') }",
+            errorFetchingDirection: "#{ __('_MODALCLINICMAP_ERROR_FETCHING_DIRECTION') }",
+            unavailable: "#{ __('_MODALCLINICMAP_UNAVAILABLE') }",
+            mapUnavailable: "#{ __('_MODALCLINICMAP_MAP_UNAVAILABLE') }",
+            takeRdvModalDisabledProceedButtonTooltip:"#{ __('_SCHEDULE_TAKE_RDV_MODAL_DISABLED_PROCEED_TOOLTIP') }",
+            ownPatientOnlyLabel: "#{ __('_PLACEMANAGEMENT_CONFIGURATION_BASE_SCHEDULE_KNOWN_PATIENT_ONLY_LABEL') }",
+            postalCodeSearchNoResultMsg: "#{ __('_SCHEDULE_SEARCH_WITH_POSTAL_CODE_TOAST_NO_RESULT_MSG') }",
+            postalCodeSearchError: "#{ __('_SCHEDULE_SEARCH_WITH_POSTAL_CODE_TOAST_ERROR') }",
+            searchClinicOnMapError: "#{ __('_SCHEDULE_SEARCH_CLINIC_ON_MAP_ERROR') }",
+            cnesstLabel: "#{ __('_COMMON_CNESST') }",
+            pandemicLabel: "#{ __('_COMMON_PANDEMIC') }",
+            mapInfoWindowSelectClinicTitleLabel: "#{ __('_SCHEDULE_MAP_INFO_WINDOW_SELECT_CLINIC_TITLE_LABEL') }",
+            mapInfoWindowSameAddrClinicsP1: "#{ __('_SCHEDULE_MAP_INFO_WINDOW_SAME_ADDR_CLINICS_P1') }",
+            mapInfoWindowSameAddrClinicsP2: "#{ __('_SCHEDULE_MAP_INFO_WINDOW_SAME_ADDR_CLINICS_P2') }"
+        };
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    script(src=getVersionedPath('/scripts/scheduleModesController.js'))
+    script(src=getVersionedPath('/scripts/scheduleProfessionalPartnerController.js'))
+    script(src=getVersionedPath('/scripts/scheduleExternalController.js'))
+    script(src=getVersionedPath('/scripts/clinicMapModalController.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsSelector.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsSearchClinicNameController.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsOpenSlotsController.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsSearchPostalCodeController.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsController.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsHelper.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsLocationService.js'))
+    script(src=getVersionedPath('/scripts/maps/mapsSchedulePanelController.js'))
+    script(src=getVersionedPath('/scripts/schedule.js'))
+    script(src=getVersionedPath('/scripts/services/userService.js'))
+    script(src=getVersionedPath('/scripts/services/placeService.js'))
+    script(src=getVersionedPath('/scripts/services/scheduleService.js'))
+    script(src=getVersionedPath('/scripts/services/googleMapService.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

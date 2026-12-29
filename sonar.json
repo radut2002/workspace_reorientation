@@ -1,0 +1,4 @@
+{
+    "sonarHost": "https://sonarqube.tools.logibec.cloud",
+    "sonarProjectKey": "logibec.cloud.reorientation:reorientation"
+}

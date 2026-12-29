@@ -1,0 +1,102 @@
+{
+  "name": "QA-EU",
+  "timezone": "Europe/Paris",
+  "locale": "fr-fr",
+  "userDomain": "sample.logibec.com",
+  "users": [
+    {
+      "role": "gestEtablissement",
+      "nbr": "1",
+      "placeType": "hospital"
+    }
+  ],
+  "sectors": [
+    {
+      "id": 20,
+      "name": "Shared-sector",
+      "clinicIds": []
+    },
+    {
+      "id": 21,
+      "name": "CQ-only-covid",
+      "clinicIds": [],
+      "supportPandemic": true
+    }
+  ],
+  "institutions": [
+    {
+      "placeId": "70",
+      "name": "CQ",
+      "description": "CQ"
+    }
+  ],
+  "hospitals": [
+    {
+      "placeId": "71",
+      "name": "CQ-config-1",
+      "description": "CQ-for-config-1",
+      "sectorIds": []
+    },
+    {
+      "placeId": "72",
+      "name": "CQ-config-2",
+      "description": "CQ-for-config-2",
+      "sectorIds": []
+    },
+    {
+      "placeId": "73",
+      "name": "CQ-no-external",
+      "description": "CQ-no-external-appt",
+      "sectorIds": [20]
+    },
+    {
+      "placeId": "74",
+      "name": "CQ-Main",
+      "description": "CQ-Main",
+      "sectorIds": [20]
+    },
+    {
+      "placeId": "75",
+      "name": "CQ-ext-partners",
+      "description": "CQ-external-partners-appt",
+      "sectorIds": []
+    },
+    {
+      "placeId": "76",
+      "name": "CQ-external",
+      "description": "CQ-external-appt",
+      "sectorIds": []
+    },
+    {
+      "placeId": "77",
+      "name": "CQ-exclusion",
+      "description": "CQ-exclusion-blocks",
+      "sectorIds": []
+    },
+    {
+      "placeId": "78",
+      "name": "CQ-covid",
+      "description": "CQ-covid",
+      "sectorIds": [21]
+    },
+    {
+      "placeId": "79",
+      "name": "CQ-CNESST",
+      "description": "CQ-CNESST",
+      "sectorIds": []
+    },
+    {
+      "placeId": "81",
+      "name": "CQ-sector-list",
+      "description": "CQ-sector-list",
+      "sectorIds": []
+    },
+    {
+      "placeId": "82",
+      "name": "CQ-Sisters",
+      "description": "CQ-with-without-sister-clinics",
+      "sectorIds": []
+    }
+  ],
+  "clinics": [ ]
+}

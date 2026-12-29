@@ -1,0 +1,22 @@
+{
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_ASSOCIATED_SECTORS_LABEL": "Secteurs associés",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_ASSOCIATED_SECTORS_COVID_FILTER_LABEL": "Cas de COVID-19 :",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_NO_SECTORS_FOR_HOSPITAL": "Aucun secteur associé n'est défini pour cet hôpital. Cliquez sur l'icône « + » pour ajouter un nouveau secteur.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_LANGUAGE": "Aperçu en : ",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_CLINIC_ORDER_SUCCESS_SAVE": "L'ordre des cliniques ou des secteurs a été enregistré  avec succès.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTORS_UPDATE_TITLE": "Secteurs mis à jour",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_UPDATE_TITLE": "Secteur mis à jour",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_UPDATE_SECTION_TITLE": "Glissez-déposez afin de réordonner les secteurs ou leurs cliniques associées.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_DISABLED_SAVE_BUTTON_TOOLTIP_MESSAGE": "Vous devez modifier l'ordre des cliniques ou des secteurs avant d’enregistrer les modifications.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_OPEN_ADD_CLINIC_BUTTON_LABEL": "Ajouter des cliniques",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SECTION_TITLE": "Ajouter des cliniques :",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_BUTTON_LABEL": "Ajouter les cliniques",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NB_CLINICS_TO_ADD_LABEL": "Vous pouvez ajouter jusqu'à %s clinique(s)",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NON_FLOATING_CLINIC_ERROR": "Attention, vous avez ajouté une ou plusieurs cliniques qui sont déjà disponibles dans d’autres secteurs.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SUCCESS_MESSAGE": "La clinique a été ajoutée au secteur avec succès.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINICS_SUCCESS_MESSAGE": "Les cliniques ont été ajoutées au secteur avec succès.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_DISABLED_BTN_TOOLTIP_MSG": "Un secteur ne peut contenir plus de quatre cliniques.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NO_CLINIC_SELECTED_DISABLED_BTN_TOOLTIP_MSG": "Vous devez ajouter au moins une clinique avant de pouvoir enregistrer.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SELECT2_MAX_SELECTED_WARNING_MSG": "Vous pouvez seulement sélectionner %s clinique(s)",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SELECT2_NO_CLINIC_WARNING_MSG": "Aucune clinique trouvée"
+}

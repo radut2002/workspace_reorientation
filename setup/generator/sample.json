@@ -1,0 +1,53 @@
+{
+  "name": "Paris",
+  "timezone": "Europe/Paris",
+  "locale": "fr",
+  "userDomain": "sample.logibec.com",
+  "sectors": [
+    {
+      "id": 500,
+      "name": "Nord",
+      "clinicIds": [ "SC01", "SC02", "SC03" ]
+    },
+    {
+      "id": 501,
+      "name": "Sud",
+      "clinicIds": [ "SC04", "SC05" ]
+    }
+  ],
+  "institutions": [
+    {
+      "placeId": "S00"
+    }
+  ],
+  "hospitals": [
+    {
+      "placeId": "SH1",
+      "sectorIds": [ 500 ]
+    },
+    {
+      "placeId": "SH2"
+    },
+    {
+      "placeId": "SH3",
+      "sectorIds": [ 501 ]
+    }
+  ],
+  "clinics": [
+    {
+      "placeId": "SC01"
+    },
+    {
+      "placeId": "SC02"
+    },
+    {
+      "placeId": "SC03"
+    },
+    {
+      "placeId": "SC04"
+    },
+    {
+      "placeId": "SC05"
+    }
+  ]
+}

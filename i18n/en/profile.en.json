@@ -1,0 +1,20 @@
+{
+    "_PROFILE_HEADER_TITLE": "User Profile",
+    "_PROFILE_HEADER_DESCRIPTION": "View and edit your profile",
+    "_PROFILE_ACCOUNT_SETTINGS_MENU": "Account settings",
+    "_PROFILE_ACCOUNT_USER_PROFIL_SAVE_TITLE": "User Profile",
+    "_PROFILE_ACCOUNT_USER_PROFIL_SAVE_MESSAGE": "The user's profile has been saved successfully.",
+    "_PROFILE_ACCOUNT_PHONE": "Telephone Number",
+    "_PROFILE_ACCOUNT_EXTENSION": "Extension Number",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_MENU": "Place of practice change request",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_MENU_WRONG_VALUE": "Invalide value for the type of practice change request",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TITLE": "The administrator of the selected place of practice will receive a request similar to a profile creation request.",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_PLACE": "New place of practice",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_CHANGE_TYPE_LABEL": "Request type",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TRANSFER_TITLE": "Transfer",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_TRANSFER_EXPLANATION": "Use this option if you are moving to a new place of practice (the existing place of practice will be deactivated).",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_ADD_TITLE": "Add",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_ADD_EXPLANATION": "Use this option if you want your profile to be activated in multiple places of practice. Once your profile is activated by the administrator, you will have to select a place of practice when logging in.",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_PROCEED_ERROR_TOOLTIP": "You must select a place before proceeding.",
+    "_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_SAVE_MESSAGE": "The change request was successfully saved."
+}

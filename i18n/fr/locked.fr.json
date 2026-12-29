@@ -1,0 +1,6 @@
+{
+    "_LOCKED_FORM_TITLE": "Compte verrouillé",
+    "_LOCKED_ALERT_MESSAGE_LINE1": "Votre compte utilisateur a été verrouillé suite à un trop grand nombre d'erreurs de connexion.",
+    "_LOCKED_ALERT_MESSAGE_LINE2": "Vous serez automatiquement redirigé vers la <a href='%s'>page de connexion</a> dans",
+    "_LOCKED_ALERT_MESSAGE_LINE3": "Vous pouvez aussi <a href='%s'>réinitialiser votre mot de passe</a>."
+}

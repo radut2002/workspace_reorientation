@@ -1,0 +1,18 @@
+{
+    "_MODALCLINICMAP_TITLE": "Cartes et distances des cliniques du secteur sélectionné",
+    "_MODALCLINICMAP_DISTANCE": "Distance :",
+    "_MODALCLINICMAP_DISTANCE_VALUE": "%s km",
+    "_MODALCLINICMAP_TIME_TO_TRAVEL": "Temps de déplacement :",
+    "_MODALCLINICMAP_X_MINUTES": {
+        "one": "%s minute",
+        "other": "%s minutes"
+    },
+    "_MODALCLINICMAP_X_HOURS": {
+        "one": "%s heure",
+        "other": "%s heures"
+    },
+    "_MODALCLINICMAP_TIME_TO_TRAVEL_VALUE": "environ %s",
+    "_MODALCLINICMAP_UNAVAILABLE": "non disponible",
+    "_MODALCLINICMAP_MAP_UNAVAILABLE": "La carte n'est pas disponible",
+    "_MODALCLINICMAP_ERROR_FETCHING_DIRECTION": "Impossible de récupérer les données de distance et de durée pour la clinique sélectionnée. Veuillez réessayer plus tard."
+}

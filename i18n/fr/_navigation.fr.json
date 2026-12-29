@@ -1,0 +1,15 @@
+{
+  "_NAVIGATION_DASHBOARD": "Tableau de bord",
+  "_NAVIGATION_PROFILE": "Profil",
+  "_NAVIGATION_CRITERIA": "Critères",
+  "_NAVIGATION_GLOBALS": "Globaux",
+  "_NAVIGATION_CATEGORIES": "Catégories",
+  "_NAVIGATION_SPECIFIC_CRITERIA": "Critères spécifiques",
+  "_NAVIGATION_HOME": "Accueil",
+  "_NAVIGATION_READ_ONLY_SCHEDULE": "Horaire - Visualisation seulement",
+  "_NAVIGATION_MANAGEMENT": "Administration",
+  "_NAVIGATION_LEGACY_STATISTICS": "Statistiques (legacy)",
+  "_NAVIGATION_RENDEZ_VOUS": "Rendez-vous",
+  "_NAVIGATION_ALL_CLINICS": "Toutes les cliniques",
+  "_NAVIGATION_SCHEDULE_MANAGEMENT": "Gestion des horaires"
+}

@@ -1,0 +1,66 @@
+extends _layoutExternal
+block topPageScripts
+	script(src="https://www.google.com/recaptcha/api.js?hl=" + locale)
+block topPageStyles
+	link(href=getVersionedPath('/assets/global/css/login.min.css') rel="stylesheet" type="text/css")
+	link(href=getVersionedPath('/assets/global/plugins/select2/css/select2.min.css') rel="stylesheet" type="text/css")
+	link(href=getVersionedPath('/assets/global/plugins/select2/css/select2-bootstrap.min.css') rel="stylesheet" type="text/css")
+	link(rel="stylesheet" type="text/css" href=getVersionedPath('assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+
+block vars
+
+block content
+
+	.content
+		<!-- BEGIN USER LOCATION FORM -->
+		form.login-form
+			h3.form-title= __('_AUTH_CONNECTION_LOCATION_TITLE')
+			//- This alert will be displayed if there is a validation error in the login form.
+			.alert.alert-danger.hidden
+				button.close(data-close="alert")
+				span= __('_AUTH_CONNECTION_MISSING_INFO_MESSAGE')
+			//- Display flash Messages (errors and infos)
+			if messages.error
+				.alert.alert-danger
+					button.close(data-close="alert")
+					span(data-qa="auth-login-message-error")= messages.error
+			if messages.info
+				.alert.alert-success
+					button.close(data-close="alert")
+					span(data-qa="auth-login-message-success")= messages.info
+			div.form-group
+				input(type="hidden", name="_csrf", value=csrfToken)
+				<!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+				each userLocation in userLocations
+					if (userLocation.role === userRoles.UNSET)
+						btn.btn.btn-success.center-text.margin-bottom-10.full-width.default.disabled.tooltips(data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_AUTH_LOCATION_MESSAGE') type="button" data-qa="set-user-location-button")
+							span= userLocation.name
+					else
+						a.btn.btn-success.center-text.margin-bottom-10.full-width.user-location-btn(value=userLocation.placeId data-qa="set-user-location-button")
+							if (user.lieuPratique !== userLocation.placeId)
+								span= userLocation.name
+							else
+								span.bold= userLocation.name
+			.form-actions
+				a.btn.btn-default(href="/logout")
+					span= __('_AUTH_BACK')
+	br
+	br
+	br
+	br
+	br
+	br
+	br
+	include _siteRedirectModal
+	<!-- END USER LOCATION PAGE -->
+block pageScripts
+	<!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+	<!-- BEGIN PAGE LEVEL PLUGINS -->
+	script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+
+	<!-- END PAGE LEVEL PLUGINS -->
+	<!-- BEGIN PAGE LEVEL SCRIPTS -->
+	script(src=getVersionedPath('/scripts/utils.js'))
+	script(src=getVersionedPath('/scripts/setUserLocationController.js'))
+	<!-- END PAGE LEVEL SCRIPTS -->
+	<!-- END JAVASCRIPTS -->

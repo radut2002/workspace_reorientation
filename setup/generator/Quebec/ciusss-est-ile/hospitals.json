@@ -1,0 +1,52 @@
+[
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "5655 rue Saint-Zotique Est, Montréal, Québec H1T 1P7",
+    "formattedAddress": "5655 rue Saint-Zotique Est, Montréal, Québec H1T 1P7, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "163",
+      "164",
+      "165"
+    ],
+    "parentPlaces": [
+      "160"
+    ],
+    "sectorIds": [
+      160
+    ],
+    "name": "Hôpital CUISSS Est de l'Ile 161",
+    "description": "Hôpital CUISSS Est de l'Ile 161",
+    "placeId": "161"
+  },
+  {
+    "placeType": "hospital",
+    "registrable": true,
+    "active": true,
+    "address": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4",
+    "formattedAddress": "5415 Boulevard de l'Assomption, Montréal, Québec H1T 2M4, Canada",
+    "phone": "555-555-5555",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "163",
+      "164",
+      "165"
+    ],
+    "parentPlaces": [
+      "160"
+    ],
+    "sectorIds": [
+      160
+    ],
+    "name": "Hôpital CUISSS Est de l'Ile 162",
+    "description": "Hôpital CUISSS Est de l'Ile 162",
+    "placeId": "162"
+  }
+]

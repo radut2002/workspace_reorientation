@@ -1,0 +1,22 @@
+[
+  {
+    "sectorId": 20,
+    "language": {
+      "fr": {
+        "name": "Shared-sector",
+        "description": "Shared-sector"
+      }
+    },
+    "clinicIds": []
+  },
+  {
+    "sectorId": 21,
+    "language": {
+      "fr": {
+        "name": "CQ-only-covid",
+        "description": "CQ-only-covid"
+      }
+    },
+    "clinicIds": []
+  }
+]

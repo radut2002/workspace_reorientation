@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Établissement Angoulême",
+    "description": "Établissement Angoulême",
+    "placeType": "ciusss",
+    "registrable": false,
+    "active": true,
+    "address": "Rond point de Girac, 16959 Angoulême, France",
+    "formattedAddress": "Rond point de Girac, 16959 Angoulême, France",
+    "phone": "555-555-5555",
+    "logoImage": "logo_generic.png",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "91"
+    ],
+    "parentPlaces": [],
+    "licenseType": "full",
+    "locale": "fr",
+    "timezone": "Europe/Paris",
+    "placeId": "90"
+  }
+]

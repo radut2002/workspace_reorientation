@@ -1,0 +1,77 @@
+.row#place-create-steps-panel.hidden
+	.col-md-12
+		.portlet.bg-white
+			.portlet-body
+				.mt-element-step
+					.row.step-line
+						.col-md-2.col-md-offset-2.mt-step-col.first#step-one(name='stepOne')
+							.mt-step-number.bg-white
+								i.fa.fa-info-circle
+							.mt-step-title
+								| #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_INFO') }
+							.mt-step-content
+								i.fa.fa-times
+						.col-md-2.mt-step-col#step-two(name='stepTwo')
+							.mt-step-number.bg-white
+								i.fa.fa-calendar
+							.mt-step-title
+								| #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_SCHEDULE') }
+							.mt-step-content
+								i.fa.fa-times
+						.col-md-2.mt-step-col#step-three(name='stepThree')
+							.mt-step-number.bg-white
+								i.fa.fa-ban
+							.mt-step-title
+								| #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_EXCLUSIONS') }
+							.mt-step-content
+								i.fa.fa-times
+						.col-md-2.mt-step-col.hidden#step-four(name='stepFour')
+							.mt-step-number.bg-white
+								i.fa.fa-sitemap
+							.mt-step-title
+								| #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_SECTOR_ASS') }
+							.mt-step-content
+								i.fa.fa-times
+						.col-md-2.mt-step-col.last#step-five(name='stepFive')
+							.mt-step-number.bg-white
+								i.fa.fa-thumbs-up
+							.mt-step-title
+								| #{ __('_PLACEMANAGEMENT_CREATE_HDR_BASIC_APPROVAL') }
+							.mt-step-content
+								i.fa.fa-times
+.row#place-steps-panel.hidden
+	.col-md-12
+		.portlet.light
+			.portlet-body
+				#panel-step-one.hidden(name='panelStepOne')
+					.row
+						.col-md-12
+							h3.bold.font-green.center-text.margin-bottom-10= __('_PLACEMANAGEMENT_CREATE_STEP1')
+						.col-md-11.col-md-offset-1
+							h4.italic= __('_PLACEMANAGEMENT_CREATE_STEP1_SUBTITLE')
+					.row
+						.col-md-11.col-md-offset-1
+							include _placeConfigBasicInfos
+				#panel-step-two.hidden(name='panelStepTwo')
+					.row
+						.col-md-12
+							h3.bold.font-green.center-text.margin-bottom-10= __('_PLACEMANAGEMENT_CREATE_STEP2')
+					.row
+						.col-md-12
+							include _placeConfigBaseSchedule
+				#panel-step-three.hidden(name='panelStepThree')
+					.row
+						.col-md-12
+							h3.bold.font-green.center-text.margin-bottom-10= __('_PLACEMANAGEMENT_CREATE_STEP3')
+					.row
+						.col-md-12
+							include _placeExclusionBlocks
+				#panel-step-five.hidden(name='panelStepFive')
+					.row
+						.col-md-12
+							h3.bold.font-green.center-text.margin-bottom-10= __('_PLACEMANAGEMENT_CREATE_STEP5')
+						.col-md-11.col-md-offset-1
+							h4.italic= __('_PLACEMANAGEMENT_CREATE_STEP5_SUBTITLE')
+					.row
+						.col-md-12
+							include _placeCreateApproval

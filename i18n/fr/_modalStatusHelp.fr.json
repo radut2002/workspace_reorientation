@@ -1,0 +1,11 @@
+{
+    "_STATUSHELP_TITLE": "Guide des statuts et couleurs",
+    "_STATUSHELP_HDR_DESCRIPTION": "Description du statut",
+    "_STATUSHELP_HDR_ICON_AND_COLOR": "Icône et couleur",
+    "_STATUSHELP_CLOSED_CLINIC": "Plage horaire non disponible",
+    "_STATUSHELP_BLOCKED_CLINIC": "Plage horaire bloquée : plainte exclue",
+    "_STATUSHELP_LOCKED_CLINIC": "Plage horaire bloquée : limite de patients atteinte",
+    "_STATUSHELP_TAKE_RDV": "Plage horaire disponible",
+    "_STATUSHELP_TAKE_RDV_PATIENT_ONLY": "Plage disponible : Patient avec méd. de famille à la clinique",
+    "_STATUSHELP_WAITING_RDV": "Premier contact établi (ex: patient arrivé, en attente)"
+}

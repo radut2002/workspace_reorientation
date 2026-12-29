@@ -1,0 +1,67 @@
+doctype html
+<!--[if IE 8]>
+<html lang="en" class="ie8 no-js">
+<![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9 no-js">
+<![endif]-->
+<!--[if !IE]><!-->
+html(lang=locale class="no-js")
+    <![endif]-->
+    <!-- BEGIN HEAD -->
+    head
+        block metadata
+            include _coreMeta
+        block pageMetadata
+        <!-- BEGIN TOP PAGE SCRIPTS -->
+        block topPageScripts
+        <!-- END TOP PAGE SCRIPTS -->
+        block coreGlobalStyles
+            include _coreGlobalStyles
+        <!-- BEGIN TOP PAGE STYLES -->
+        block topPageStyles
+        <!-- END TOP PAGE STYLES -->
+        block coreThemeStyles
+            include _coreThemeStyles
+        link(rel="shortcut icon" href=getVersionedPath('/favicon.ico') type="image/x-icon")
+        block vars
+    <!-- END HEAD -->
+    <!-- BEGIN BODY -->
+    block body
+        body.page-container-bg-solid
+            div.page-wrapper
+                div.page-wrapper-row
+                    div.page-wrapper-top
+                        <!-- BEGIN HEADER -->
+                        div.page-header
+                            block header
+                                include _pageHeader
+                            block navigation
+                                include _navigation
+                        <!-- END HEADER -->
+                div.page-wrapper-row.full-height
+                    div.page-wrapper-middle
+                        block content
+                div.page-wrapper-row
+                    div.page-wrapper-bottom
+                        block footer
+                            include _footer
+        block coreScripts
+            include _coreScripts
+
+        include _modalBuiltInTranslatorWarning
+        <!-- BEGIN APPLICATION GLOBAL SCRIPTS -->
+        script.
+            __preventReload = false;
+            __headerI18n = {
+                commonUnderstand: "#{ __('_COMMON_UNDERSTAND') }",
+                commonBuiltInTranslatorWarningTitle: "#{ __('_COMMON_BUILT_IN_TRANSLATOR_WARNING_TITLE') }",
+                languageChangeSuccessMessage: "#{ __('_HEADER_LANGUAGE_CHANGED_MESSAGE') }",
+                success: "#{ __('_INFO_TOAST_TYPE_SUCCESS') }"
+            };
+        script(src=getVersionedPath('/assets/global/plugins/bootbox/bootbox.min.js'))
+        script(src=getVersionedPath('/scripts/userMenuController.js'))
+        script(src=getVersionedPath('/scripts/builtInTranslatorController.js'))
+        <!-- END APPLICATION GLOBAL SCRIPTS -->
+        block pageScripts
+    <!-- END BODY -->

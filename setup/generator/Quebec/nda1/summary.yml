@@ -1,0 +1,23 @@
+
+---
+places:
+  institutions:
+  - "Établissement Nda1 (120)"
+  hospitals:
+  - "Hôpital Nda1 121 (121)"
+  clinics:
+  - "Clinique 122 (122)"
+  - "Clinique 123 (123)"
+  - "Clinique 124 (124)"
+  - "Clinique 125 (125)"
+sectors:
+  - "Secteur Nord (120)"
+  - "Secteur Sud (121)"
+users:
+- "GestEtablissement Nda1 (gestetablissement.120@nda1.logibec.com)"
+- "InfTriage Nda1 (inftriage.121@nda1.logibec.com)"
+- "InfTriage2 Nda1 (inftriage2.121@nda1.logibec.com)"
+- "InfTriage3 Nda1 (inftriage3.121@nda1.logibec.com)"
+- "InfTriage4 Nda1 (inftriage4.121@nda1.logibec.com)"
+- "InfTriage5 Nda1 (inftriage5.121@nda1.logibec.com)"
+

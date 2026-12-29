@@ -1,0 +1,135 @@
+[
+    {
+        "placeId": "99",
+        "appointmentType": "regular",
+        "schedules": [{
+            "blockedHours": {
+                "sun": [],
+                "sat": [],
+                "fri": [
+                    450,
+                    510,
+                    570,
+                    690,
+                    810,
+                    930,
+                    990,
+                    1050
+                ],
+                "thu": [
+                    450,
+                    510,
+                    570,
+                    690,
+                    810,
+                    930,
+                    990,
+                    1050
+                ],
+                "wed": [
+                    450,
+                    510,
+                    570,
+                    690,
+                    810,
+                    930,
+                    990,
+                    1050
+                ],
+                "tue": [
+                    450,
+                    510,
+                    570,
+                    690,
+                    810,
+                    930,
+                    990,
+                    1050
+                ],
+                "mon": [
+                    450,
+                    510,
+                    570,
+                    690,
+                    810,
+                    930,
+                    990,
+                    1050
+                ],
+                "holiday": []
+        },
+            "hours": {
+                "sun": {
+                    "open": 360,
+                    "close": 360
+                },
+                "sat": {
+                    "open": 540,
+                    "close": 1020
+                },
+                "fri": {
+                    "open": 420,
+                    "close": 1140
+                },
+                "thu": {
+                    "open": 420,
+                    "close": 1140
+                },
+                "wed": {
+                    "open": 420,
+                    "close": 1140
+                },
+                "tue": {
+                    "open": 420,
+                    "close": 1140
+                },
+                "mon": {
+                    "open": 420,
+                    "close": 1140
+                },
+                "holiday": {
+                    "open": 360,
+                    "close": 360
+                }
+        },
+            "openSlotAgreementAmount": {
+                "sun": 0,
+                "sat": 0,
+                "fri": 0,
+                "thu": 0,
+                "wed": 0,
+                "tue": 0,
+                "mon": 0,
+                "holiday": 0
+            },
+            "patientLimit": {
+                "sun": 999,
+                "sat": 999,
+                "fri": 999,
+                "thu": 999,
+                "wed": 999,
+                "tue": 999,
+                "mon": 999,
+                "holiday": 999
+            },
+            "unknownPatientLimit": {
+                "sun": 999,
+                "sat": 999,
+                "fri": 999,
+                "thu": 999,
+                "wed": 999,
+                "tue": 999,
+                "mon": 999,
+                "holiday": 999
+            },
+            "dateFrom": null,
+            "dateTo": null,
+            "approvalDate": null,
+            "approvedFrom": ""
+        }],
+        "excludedPathologies": [],
+        "punctualClosures": [],
+        "punctualOpenings": [],
+        "holidays": []
+    }
+]

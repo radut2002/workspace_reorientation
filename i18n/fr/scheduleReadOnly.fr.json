@@ -1,0 +1,6 @@
+{
+    "_SCHEDULEREADONLY_TITLE": "Horaire des cliniques en mode visualisation",
+    "_SCHEDULEREADONLY_SUB_TITLE": "Visualisation de la plage horaire des cliniques, principalement pour réimpression ou suppression d'un rendez-vous existant",
+    "_SCHEDULEREADONLY_NOTE_TITLE":"Attention! Mode visualisation seulement",
+    "_SCHEDULEREADONLY_NOTE_MESSAGE":"Vous ne pourrez pas prendre de rendez-vous sur cette page. Veuillez retourner à l'accueil pour recommencer le processus."
+}

@@ -1,0 +1,7 @@
+{
+    "_MODAL_TRANSFER_USER_TITLE": "User Transfer",
+    "_MODAL_TRANSFER_USER_SELECTED_USERNAME": "Username :",
+    "_MODAL_TRANSFER_USER_SELECTED_USEREMAIL": "User email :",
+    "_MODAL_TRANSFER_USER_TRANSFER_BUTTON": "Confirm request",
+    "_MODAL_TRANSFER_USER_MESSAGE": "The manager of the new place of practice will receive an activation request for this user. Once the activation is accepted, the user will be deactivated for your place of practice. Use this procedure if the user entered the wrong place of practice when creating his account."
+}

@@ -1,0 +1,16 @@
+{
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_CLINIC_ORDER_SUCCESS_SAVE": "L'ordre des cabinets ou des secteurs a été enregistré avec succès.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_UPDATE_SECTION_TITLE": "Glissez-déposez afin de réordonner les secteurs ou leurs cabinets associés.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_DISABLED_SAVE_BUTTON_TOOLTIP_MESSAGE": "Vous devez modifier l'ordre des cabinets ou des secteurs avant d’enregistrer les modifications.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_OPEN_ADD_CLINIC_BUTTON_LABEL": "Ajouter des cabinets",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SECTION_TITLE": "Ajouter des cabinets :",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_BUTTON_LABEL": "Ajouter les cabinets",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NB_CLINICS_TO_ADD_LABEL": "Vous pouvez ajouter jusqu'à %s cabinet(s)",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NON_FLOATING_CLINIC_ERROR": "Attention, vous avez ajouté un ou plusieurs cabinets qui sont déjà disponibles dans d’autres secteurs.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SUCCESS_MESSAGE": "Le cabinet a été ajouté au secteur avec succès.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINICS_SUCCESS_MESSAGE": "Les cabinets ont été ajoutés au secteur avec succès.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_DISABLED_BTN_TOOLTIP_MSG": "Un secteur ne peut contenir plus de quatre cabinets.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_NO_CLINIC_SELECTED_DISABLED_BTN_TOOLTIP_MSG": "Vous devez ajouter au moins un cabinet avant de pouvoir enregistrer.",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SELECT2_MAX_SELECTED_WARNING_MSG": "Vous pouvez seulement sélectionner %s cabinet(s)",
+    "_PLACEMANAGEMENT_HOSPITAL_CONFIG_SECTOR_ADD_CLINIC_SELECT2_NO_CLINIC_WARNING_MSG": "Aucun cabinet trouvé"
+}

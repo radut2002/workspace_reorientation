@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Établissement Nda1",
+    "description": "Établissement Nda1",
+    "placeType": "ciusss",
+    "registrable": false,
+    "active": true,
+    "address": "3800 Chemin Queen Mary, Montréal, QC H3V 1H6",
+    "formattedAddress": "3800 Chemin Queen Mary, Montréal, QC H3V 1H6, Canada",
+    "phone": "555-555-5555",
+    "logoImage": "logo_generic.png",
+    "sendEmail": true,
+    "ownPatientOnly": false,
+    "csstPatientOnly": false,
+    "childPlaces": [
+      "121"
+    ],
+    "parentPlaces": [],
+    "licenseType": "full",
+    "locale": "fr",
+    "timezone": "America/New_York",
+    "placeId": "120"
+  }
+]

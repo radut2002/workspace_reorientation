@@ -1,0 +1,75 @@
+extends _layout
+block topPageStyles
+    link(rel="stylesheet" type="text/css" href=getVersionedPath('assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+
+block vars
+
+block content
+    .page-container
+        .page-head
+            .container-fluid
+                <!-- BEGIN PAGE TITLE -->
+                .page-title
+                    h1= __('_PROFILE_HEADER_TITLE')
+                    small= __('_PROFILE_HEADER_DESCRIPTION')
+                <!-- END PAGE TITLE -->
+        <!-- END PAGE HEAD -->
+        .page-content
+            .container-fluid
+                <!-- BEGIN PAGE CONTENT INNER -->
+                .row
+                    .col-lg-3.col-sm-4.profile-sidebar
+                        .portlet.light#profile-sidebar-portlet
+                            #profile-picture
+                                img(src=getVersionedPath('/images/common/user_icon.png'))
+                            #profile-title.center-text.margin-top-20
+                                #profile-title-name.font-blue-hoki.margin-bottom-10 #{ user.prenom } #{ user.nom }
+                                #profile-title-role.bold.uppercase.font-green-sharp.margin-bottom-10 #{ localizedUserRole }
+                                #profile-title-lieu-pratique.bold.uppercase.font-green-sharp.margin-bottom-10 #{ user.workPlace ? user.workPlace.description : null }
+                            #profile-menu
+                                ul.nav
+                                    li#profile-settings-tab
+                                        a(href="/profileSettings")
+                                            i.icon-settings
+                                            | #{ __('_PROFILE_ACCOUNT_SETTINGS_MENU') }
+                                if (user.role !== roleTypes.ADMIN )
+                                    ul.nav
+                                        li#location-change-request-tab
+                                            a(href="/locationChangeRequest")
+                                                i.fa.fa-share
+                                                | #{ __('_PROFILE_ACCOUNT_CHANGE_LOCATION_REQUEST_MENU') }
+                    .col-lg-5.col-sm-8.profile-content
+                        block profile-content
+ 
+block pageScripts
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    if (locale !== 'en')
+        script(src=getVersionedPath('/assets/global/plugins/jquery-validation/js/localization/messages_' + locale + '.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js'))
+    script(src=getVersionedPath('/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    script.
+        var __preventReload = true;
+        var __phoneNumberRegex = !{ phoneNumber.regex };
+        var __phoneNumberMask = '#{ phoneNumber.mask }';
+        var __extensionRegEx = '#{ extensionRegEx }'.replace('/', '');
+        var __firstNameLastNameRegEx = !{ firstNameLastNameRegEx };
+        var __i18n = {
+            locale: "#{ locale }",
+            extensionValidationNumber: "#{ __('_AUTH_EXTENSION_VALIDATION_NUMBER') }",
+            extensionValidationLength: "#{ __('_AUTH_EXTENSION_VALIDATION_LENGTH') }",
+            authPhoneNumberValidation: "#{ __('_AUTH_PHONE_NUMBER_VALIDATION')}",
+            nameRegexValidationMessage: "#{ __('_AUTH_ONLY_LETTERS') }",
+            profileAccountUserProfilSaveMessage: "#{ __('_PROFILE_ACCOUNT_USER_PROFIL_SAVE_MESSAGE') }",
+            profileAccountUserProfilSaveTitle: "#{ __('_PROFILE_ACCOUNT_USER_PROFIL_SAVE_TITLE') }",
+        };
+    script(src=getVersionedPath('/scripts/utils.js'))
+    script(src=getVersionedPath('/scripts/placesCommonController.js'))
+    script(src=getVersionedPath('/scripts/userProfileController.js'))
+    script(src=getVersionedPath('/scripts/services/userService.js'))
+    script(src=getVersionedPath('/scripts/ajaxGlobalHandler.js'))
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- END JAVASCRIPTS -->

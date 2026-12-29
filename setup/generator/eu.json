@@ -1,0 +1,38 @@
+{
+    "name": "Whatever",
+    "timezone": "Europe/Paris",
+    "locale": "fr",
+    "userDomain": "test.logibec.com",
+    "excludeRoles": [
+        "infSearch"
+    ],
+    "sectors": [
+        {
+            "id": 1000,
+            "name": "Sud",
+            "clinicIds": ["1002" ]
+        }
+    ],
+    "institutions": [
+        {
+            "placeId": "1000",
+            "address": "25 Rue Lionnois, 54000 Nancy, France",
+            "formattedAddress": "25 Rue Lionnois, 54000 Nancy, France"
+        }
+    ],
+    "hospitals": [
+        {
+            "placeId": "1001",
+            "address": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France",
+            "formattedAddress": "Rue du Morvan, 54500 Vandœuvre-lès-Nancy, France"
+        }
+    ],
+    "clinics": [
+        {
+            "placeId": "1002",
+            "address": "31 Rue Lionnois, 54000 Nancy, France",
+            "formattedAddress": "31 Rue Lionnois, 54000 Nancy, France",
+            "phone": "755-5545-75"
+        }
+    ]
+}

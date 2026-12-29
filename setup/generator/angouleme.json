@@ -1,0 +1,61 @@
+{
+  "name": "Angoulême",
+  "timezone": "Europe/Paris",
+  "locale": "fr",
+  "userDomain": "ang.logibec.com",
+  "excludeRoles": [
+    "infSearch"
+  ],
+  "sectors": [
+    {
+      "id": 90,
+      "name": "Ouest",
+      "clinicIds": [ "92", "93" ]
+    },
+    {
+      "id": 91,
+      "name": "Sud",
+      "clinicIds": [ "94", "95" ]
+    }
+  ],
+  "institutions": [
+    {
+      "placeId": "90",
+      "address": "Rond point de Girac, 16959 Angoulême, France",
+      "formattedAddress": "Rond point de Girac, 16959 Angoulême, France"
+    }
+  ],
+  "hospitals": [
+    {
+      "placeId": "91",
+      "address": "Rond point de Girac, 16959 Angoulême, France",
+      "formattedAddress": "Rond point de Girac, 16959 Angoulême, France"
+    }
+  ],
+  "clinics": [
+    {
+      "placeId": "92",
+      "address": "51 Avenue du Président Wilson, 16000 Angoulême, France",
+      "formattedAddress": "51 Avenue du Président Wilson, 16000 Angoulême, France",
+      "phone": "755-5545-49"
+    },
+    {
+      "placeId": "93",
+      "address": "151 Rue de Paris, 16000 Angoulême, France",
+      "formattedAddress": "151 Rue de Paris, 16000 Angoulême, France",
+      "phone": "755-5545-50"
+    },
+    {
+      "placeId": "94",
+      "address": "38 Rue de l'Arsenal, 16000 Angoulême, France",
+      "formattedAddress": "38 Rue de l'Arsenal, 16000 Angoulême, France",
+      "phone": "755-5545-15"
+    },
+    {
+      "placeId": "95",
+      "address": "169 Rue Saint-Roch, 16000 Angoulême, France",
+      "formattedAddress": "169 Rue Saint-Roch, 16000 Angoulême, France",
+      "phone": "755-5545-88"
+    }
+  ]
+}

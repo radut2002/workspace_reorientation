@@ -1,0 +1,130 @@
+.row#preview-schedule-panel.hidden
+    .col-md-12
+        .portlet.light
+            .portlet-title.portlet-title-clickable
+                .caption
+                    i.fa.fa-eye.font-green-sharp
+                    span.caption-subject.font-green-sharp.bold.uppercase &nbsp;#{ __('_PLACEMANAGEMENT_PREVIEW_DESCRIPTION') }
+                    br
+                    span.id-selected-clinic.hidden
+                    span.automatic-closure-delay.hidden
+                    div.margin-top-5
+                        span.name-selected-clinic.bold= __('_PLACEMANAGEMENT_HOLIDAYS_LBL_WARN_SELECT')
+                .tools
+                    a.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+            .portlet-body.form
+                <!-- Begin form -->
+                form.form-horizontal.viewDaySchedule(action="" method="post")
+                    .form-body
+                        if error
+                            div.alert.alert-danger.display-hide(style="display: block;")
+                                button.close(data-close="alert")
+                                span= error
+                        <!-- BEGIN apercu journée -->
+                        div.holidays
+                            div
+                                div.form-group
+                                    input(type="hidden", name="nbrDays", value=1)
+                                    .col-md-12.col-sm12.col-xs-12.form-inline
+                                        button#schedule-list-back-button.btn.btn-lg.green-haze.center-block.pull-right.margin-bottom-20.hidden
+                                            i.fa.fa-arrow-circle-o-left
+                                            | &nbsp;#{  __('_PLACEMANAGEMENT_BASE_SCHEDULES_BTN_RETURN') }
+                                    .col-md-12.col-sm12.col-xs-12.margin-bottom-0.form-inline
+                                        label.font-lg.font-blue-hoki= __('_PLACEMANAGEMENT_PREVIEW_LBL_DATE_TO_VIEW')
+                                        .input-group.date.date-picker.date-picker-common#date-picker(style="width: 180px")
+                                            input#date-picker-preview.form-control(type="text", size="16", readonly, name="previewDate", value="" data-qa="place-management-date-picker-preview-date")
+                                            span.input-group-btn
+                                                button.btn.default(type="button")
+                                                    i.fa.fa-calendar
+                                        #preview-display-mode-group.pull-right
+                                            label.font-lg.font-blue-hoki #{ __('_PLACEMANAGEMENT_PREVIEW_DISPLAY_MODE_SWITCH_LABEL') }&nbsp;
+                                            input#preview-display-mode-switch(type="checkbox" name="preview-display-mode-switch")
+
+                <!-- End form -->
+                .row
+                    .col-md-12
+                        .portlet.box.green-haze#preview-whole-portlet
+                            .portlet-title.portlet-title-clickable
+                                .caption.caption-md#preview-date-title
+                                    i.fa.fa-eye
+                                    span &nbsp;#{ __('_PLACEMANAGEMENT_PREVIEW_FOR') }&nbsp;
+                                    span#preview-date-label.bold
+                                .tools
+                                    a#preview-panel-toggle.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+                                .actions(style='margin-right: 20px; padding-top:5px;')
+                                    button#download-schedule-html.btn.btn-circle.btn-icon-only.btn-white(href="javascript:;" title= __('_PLACEMANAGEMENT_REPORT_TOOLTIP_SCREEN') data-toggle="tooltip")
+                                        i.fa.fa-desktop
+                                    button#download-schedule-word.btn.btn-circle.btn-icon-only.btn-white(href="javascript:;" title= __('_PLACEMANAGEMENT_REPORT_TOOLTIP_DOCX') data-toggle="tooltip")
+                                        i.fa.fa-file-word-o
+                                    if (canProducePdf)
+                                        button#download-schedule-pdf.btn.btn-circle.btn-icon-only.btn-white(href="javascript:;" title= __('_PLACEMANAGEMENT_REPORT_TOOLTIP_PDF') data-toggle="tooltip")
+                                            i.fa.fa-file-pdf-o
+
+                            .portlet-body
+                                #portlet-body-preview-table
+                                    .row
+                                        .col-md-12.center-block
+                                            #preview-text
+                                    .row
+                                        .col-md-8.center-block.position-relative
+                                            table#previewTable.table.table-striped.table-bordered.rdvTable.smallPreview
+                                                thead
+                                                    tr.bg-blue-hoki
+                                                        th.rdvHour
+                                                            h4= __('_PLACEMANAGEMENT_PREVIEW_TABLE_LBL_HOUR')
+                                                        th
+                                                            h4.name-selected-clinic.clinic-name-th= __('_PLACEMANAGEMENT_PREVIEW_TABLE_LBL_WARN_SELECT')
+                                                tbody
+                                        .col-md-4.center-block
+                                            .row
+                                                .col-md-12.center-text
+                                                    h3= __('_PLACEMANAGEMENT_DAY_STATUS_TITLE')
+                                            .row
+                                                #holiday-day-label-col.col-md-12.center-text.margin-top-15.hidden
+                                                    span.label.label-default.label-badge.bg-blue-hoki.font-lg #{ __('_PLACEMANAGEMENT_DAY_STATUS_HOLIDAY_LABEL') }
+                                            .row
+                                                .col-md-12.center-text.margin-top-10
+                                                    h4#nb-normally-open-label
+                                            .row
+                                                .col-md-12.center-text
+                                                    h4#nb-punctual-openings-label
+                                            .row
+                                                .col-md-12.center-text
+                                                    h4#nb-punctual-closures-label
+                                            .row
+                                                .col-md-12.center-text
+                                                    h4#nb-currently-open-label
+                                        .col-md-4.center-block#patient-limit-container
+                                            .row
+                                                .col-md-12.center-text
+                                                    h3= __('_PLACEMANAGEMENT_DAY_LIMIT_CONFIGURED')
+                                            .row
+                                                .col-md-12.center-text
+                                                    h4#patient-limit-label
+                                            .row
+                                                .col-md-12.center-text
+                                                    h4#unknown-patient-limit-label
+                                        .col-md-4.center-block
+                                            .row
+                                                .col-md-12.center-text
+                                                    h3= __('_PLACEMANAGEMENT_QUICK_ACTIONS_TITLE')
+                                            .row
+                                                .col-md-12.center-block
+                                                    button#reset-schedule-button.btn.green-haze.center-block(title='' data-toggle="tooltip" data-qa="place-management-button-reset-schedule")
+                                                        i.fa.fa-refresh
+                                                        | &nbsp;#{ __('_PLACEMANAGEMENT_PREVIEW_TABLE_BTN_RESET_SCHEDULE') }
+                                            .row
+                                                .col-md-12.center-block
+                                                    button#close-all-button.btn.green-haze.center-block(title='' data-toggle="tooltip")
+                                                        i.fa.fa-calendar-times-o &nbsp;
+                                                        span #{ __('_PLACEMANAGEMENT_PREVIEW_TABLE_BTN_CLOSE_ALL_LABEL') }
+                                            .row
+                                                .col-md-12.center-block
+                                                    button#convert-holiday-button.btn.green-haze.center-block(title='' data-toggle="tooltip" data-qa="place-management-button-convert-to-holiday")
+                                                        i#convert-holiday-button-icon.fa.fa-calendar-plus-o &nbsp;
+                                                        span#convert-holiday-button-text #{ __('_PLACEMANAGEMENT_PREVIEW_TABLE_BTN_APPLY_DEFAULT_HOLIDAY_LABEL') }
+                                    .row
+                                        .col-md-8
+                                            #datepaginator
+
+include _modalScheduleCloseAll

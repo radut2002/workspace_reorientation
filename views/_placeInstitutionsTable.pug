@@ -1,0 +1,75 @@
+.row
+    .col-md-12
+        .portlet.light
+            .portlet-title.portlet-title-clickable
+                .caption
+                    i.fa.fa-bank.font-green-sharp
+                    span.caption-subject.font-green-sharp.bold.uppercase= __('_PLACEMANAGEMENT_PLACE_TABLE_TITLE')
+                .tools
+                    a#place-array-toggle.collapse.toggle(href="javascript:;" title= __('_COMMON_COLLAPSIBLE_PANEL_TOOLTIP') )
+            .portlet-body
+                table.table.table-striped.table-hover.table-bordered#places-table(data-qa="place-management-table-list-place")
+                    thead
+                        tr.blue-soft
+                            th.sorting= __('_PLACEMANAGEMENT_PLACE_TABLE_ID')
+                            th= __('_PLACEMANAGEMENT_PLACE_TABLE_NAME')
+                            th= __('_PLACEMANAGEMENT_PLACE_TABLE_DESCRIPTION')
+                            th= __('_PLACEMANAGEMENT_PLACE_TABLE_TYPE')
+                            if(canConfigurePlaces)
+                                th= __('_PLACEMANAGEMENT_PLACE_TABLE_CONFIGURATION_HEADER')
+                            th= __('_PLACEMANAGEMENT_PLACE_TABLE_SCHEDULE')
+                            th.hidden
+                            th.hidden
+                            th.hidden
+                            if(reorPandemicMode)
+                                th.hidden
+                            th.hidden
+                            th.hidden
+                            th.hidden
+                    tbody
+                        each tablePlace, index in allPlaces
+                            tr
+                                td.placeId
+                                    |#{tablePlace.placeId}
+                                td.place-table-name
+                                    |#{tablePlace.name}
+                                td.place-table-description
+                                    |#{tablePlace.description}
+                                td
+                                    if ( tablePlace.placeType === "clinic")
+                                        | #{ __('_PLACEMANAGEMENT_PLACE_TABLE_LBL_CLINIC') }
+                                    else if ( tablePlace.placeType === "hospital")
+                                        | #{ __('_PLACEMANAGEMENT_PLACE_TABLE_LBL_HOSPITAL') }
+                                    else if ( tablePlace.placeType === "ciusss")
+                                        | #{ __('_PLACEMANAGEMENT_PLACE_TABLE_LBL_ETAB') }
+                                if(canConfigurePlaces)
+                                    td.center-text
+                                        if (tablePlace.placeType === "clinic")
+                                            a.configuration-button.tooltips(href="javascript:;" data-qa="place-management-table-link-configure-place-" + tablePlace.placeId data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_PLACEMANAGEMENT_PLACE_TABLE_CLINIC_CONFIGURATION_TOOLTIP'))
+                                                i.fa.fa-cogs.font-green-haze
+                                        else if (tablePlace.placeType === "hospital")
+                                            a.configuration-button.tooltips(href="javascript:;" data-qa="place-management-table-link-configure-place-" + tablePlace.placeId data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_PLACEMANAGEMENT_PLACE_TABLE_HOSPITAL_CONFIGURATION_TOOLTIP'))
+                                                i.fa.fa-cogs.font-green-haze
+                                        else
+                                            | -
+                                td.center-text
+                                    if ( tablePlace.placeType === "clinic")
+                                        a.view-holidays.tooltips(href="javascript:;" data-qa="place-management-table-link-manage-schedule-place-" + tablePlace.placeId data-toggle="tooltip" data-placement="bottom" data-animation="false" title=__('_PLACEMANAGEMENT_PLACE_TABLE_MANAGE_SCHEDULE_TOOLTIP'))
+                                            i.fa.fa-calendar-check-o.font-green-haze
+                                    else
+                                        | -
+                                td.place-table-address.hidden
+                                    | #{tablePlace.address}
+                                td.place-table-active-status.hidden
+                                    | #{tablePlace.active}
+                                td.place-table-own-patient-status.hidden
+                                    | #{tablePlace.ownPatientOnly}
+                                if(reorPandemicMode)
+                                    td.place-table-support-pandemic-status.hidden
+                                        | #{tablePlace.supportPandemic}
+                                td.place-table-csst-patient-status.hidden
+                                    | #{tablePlace.sisterClinicType === sisterClinicTypes.cnesst}
+                                td.place-table-automatic-closure-delay.hidden
+                                    | #{tablePlace.automaticClosureDelay}
+                                td.place-type.hidden
+                                    | #{tablePlace.placeType}

@@ -1,0 +1,11 @@
+{
+    "_ABOUT_TITLE": "About this application",
+    "_ABOUT_LICENSES_TABLE_HEADER_COMPONENT": "Component",
+    "_ABOUT_LICENSES_TABLE_HEADER_VERSION": "Version",
+    "_ABOUT_LICENSES_TABLE_HEADER_URL": "URL address",
+    "_ABOUT_LICENSES_TABLE_HEADER_LICENSE_NAME": "License Name",
+    "_ABOUT_TECHNO_SECTION": "Technologies",
+    "_ABOUT_TECHNO_TEXT": "The application is hosted on high-availability cloud services. Therefore, its use only requires Internet access, a minimum resolution of 1280x800 and a supported web browser (Chrome, Firefox, Edge, etc.). Also, no personal data is used in the application.",
+    "_ABOUT_LIBRARIES_SECTION": "Libraries and licences",
+    "_ABOUT_LIBRARIES_BTN": "Obtain the list of open source libraries used"
+}
