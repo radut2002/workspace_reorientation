@@ -15,7 +15,7 @@ _(You need Win7+, 64bit. For Windows 7 users, you need an additionnal patch.)_
 `C:\[YOURPATH]\MongoDB\Server\3.6\bin`
 Press Ok on every window.
 
-You will now be able to execute the mongodb server (`mongod`) and mongodb client (`mongo`) from any directory.
+You will now be able to execute the mongodb server (`mongod`) from any directory. The legacy `mongo` shell has been replaced by `mongosh`; install MongoDB Shell separately if it was not included with your MongoDB installation, and make sure it is on your `Path`.
 
 ## Creating your database
 1. Choose a location where your database will be located. From this directory, open a command shell and run: `md data\db`
@@ -28,7 +28,7 @@ The server should now be up and running. Make sure you keep this shell alive.
 
 3. Open a new command shell and navigate to the application code base, ideally in the `setup` folder. If you open it from somewhere else, make sure you adjust the paths to the scripts.
 
-4. To create your new database and a connection user associated to it, type `mongo reorientation-local db_connector_createUser.js`.
+4. To create your new database and a connection user associated to it, type `mongosh reorientation-local db_connector_createUser.js`.
 
 Note: At this stage, you will need to run the application against it in order for the database to self discover the collections. The database doesn't full exist until it contains collections within it. You can also create the database from Compass's UI, but you will need to supply a dummy collection and remove it after. 
 
@@ -50,12 +50,12 @@ In order for the application to work in the current state, you will need at leas
 
 _Scripts are located in the `/setup` folder. Run the commands from that folder, or make sure you adjust the script's path accordingly._
 
-* To create the admin user, use: `mongo reorientation-local db_users_createAdmin.js`
-* To create establishments (hospitals and clinics), use: `mongo reorientation-local db_places_createHospitalsAndClinics.js`
-* To create complaints (the medical algorithm), use: `mongo reorientation-local db_complaints_createMedicalAlgorithm.js`
-* To create exclusion blocs (pathology exclusion bloc details), use: `mongo reorientation-local db_exclusionBlocs_createExclusionBlocs.js`
+* To create the admin user, use: `mongosh reorientation-local db_users_createAdmin.js`
+* To create establishments (hospitals and clinics), use: `mongosh reorientation-local db_places_createHospitalsAndClinics.js`
+* To create complaints (the medical algorithm), use: `mongosh reorientation-local db_complaints_createMedicalAlgorithm.js`
+* To create exclusion blocs (pathology exclusion bloc details), use: `mongosh reorientation-local db_exclusionBlocs_createExclusionBlocs.js`
 
-You can use additionnal parameters to the mongo command when not user the default database and ports, like `--port 11111` for instance.
+You can use additional parameters with `mongosh` when not using the default database or port, like `--port 11111` for instance.
 
 ## Access the application
 You need some basic data in order to connect within the app. An essential one is an `admin` user.
@@ -84,14 +84,14 @@ If you need generate test environments to play with or demo the application, tak
 
 ## Other useful commands
 
-If you type `mongo`, it should open an interactive terminal to send commands to mongo. Here are a few usefull ones:
+If you type `mongosh`, it should open an interactive terminal to send commands to MongoDB. Here are a few usefull ones:
 
 * Show all databases: `show dbs`
 * Show the database currently connected to: `db`
 
-You can also send commands directly to mongo.
+You can also send commands directly to MongoDB.
 
-* To delete the database: `mongo reorientation-local --eval "db.dropDatabase();"`
-* Get existing users for database access: `mongo reorientation-local --eval "db.getUsers();"`
-* Delete our usual user for database access: `mongo reorientation-local --eval "db.dropUser('local');"`
-* Delete all users for database access: `mongo reorientation-local --eval "db.dropAllUsers();"`
+* To delete the database: `mongosh reorientation-local --eval "db.dropDatabase();"`
+* Get existing users for database access: `mongosh reorientation-local --eval "db.getUsers();"`
+* Delete our usual user for database access: `mongosh reorientation-local --eval "db.dropUser('local');"`
+* Delete all users for database access: `mongosh reorientation-local --eval "db.dropAllUsers();"`

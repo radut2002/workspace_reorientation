@@ -17,6 +17,8 @@ download/
 locales/
 to-translate/
 .vscode/
+!.vscode/
+!.vscode/settings.json
 .scannerwork/
 setup/generator/generated
 setup/TestData/db_rdvs_createTestData.local.js

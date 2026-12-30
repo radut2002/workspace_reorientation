@@ -52,7 +52,7 @@ const httpLogger = require('./lib/httpLoggerMiddleware');
 
 const REOR_WORKER_NUMBER = process.env.REOR_WORKER_NUMBER || 1;
 
-if (cluster.isMaster) {
+if (cluster.isPrimary) {
 	logger.info('[App] Master cluster setting up ' + REOR_WORKER_NUMBER + ' workers...');
 
 	for (var i = 0; i < REOR_WORKER_NUMBER; i++) {
